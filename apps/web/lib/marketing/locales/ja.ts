@@ -265,7 +265,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "または、AIエージェントにデモや使い方動画の録画を頼めます",
-    worksWith: "{claude}、{openai}、{cursor}に対応しています。",
+    worksWith: "{claude}、{openai}、{opencode}、{cursor}に対応しています。",
     cta: "ガイドを読む",
     subtitle:
       "普段の言葉で頼むだけです。あなたのコンピューター上でブラウザー、画面、アプリを録画し、必要ならスライドとナレーションを加えて、リンクを渡します。",

@@ -272,7 +272,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Yoki demo va yoʻriqnomalarni SI agentingizga yozdiring",
-    worksWith: "{claude}, {openai} va {cursor} bilan ishlaydi.",
+    worksWith: "{claude}, {openai}, {opencode} va {cursor} bilan ishlaydi.",
     cta: "Qoʻllanmani oʻqish",
     subtitle:
       "Oddiy soʻzlar bilan soʻrang. U oʻz kompyuteringizda brauzer, ekran yoki ilovani yozib oladi, xohlasangiz slaydlar va ovozli sharh qoʻshadi hamda sizga havola beradi.",

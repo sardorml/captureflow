@@ -278,7 +278,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Eller be din AI-agent spela in dina demor och guider",
-    worksWith: "Fungerar med {claude}, {openai} och {cursor}.",
+    worksWith: "Fungerar med {claude}, {openai}, {opencode} och {cursor}.",
     cta: "Läs guiden",
     subtitle:
       "Be om det med vanliga ord. Den spelar in en webbläsare, din skärm eller en app på din egen dator, lägger till slides och berättarröst om du vill, och ger dig en länk.",

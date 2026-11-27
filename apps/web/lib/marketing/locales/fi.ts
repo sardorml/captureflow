@@ -278,7 +278,8 @@ const messages: Messages = {
   },
   agents: {
     heading: "Tai pyydä tekoälyagenttiasi tallentamaan demot ja ohjeet",
-    worksWith: "Toimii näiden kanssa: {claude}, {openai} ja {cursor}.",
+    worksWith:
+      "Toimii näiden kanssa: {claude}, {openai}, {opencode} ja {cursor}.",
     cta: "Lue opas",
     subtitle:
       "Pyydä omin sanoin. Se tallentaa selaimen, näyttösi tai sovelluksen omalla tietokoneellasi, lisää halutessasi diat ja selostuksen ja antaa sinulle linkin.",

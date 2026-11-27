@@ -275,7 +275,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Oppure chiedi al tuo agente AI di registrare le tue demo e i tuoi tutorial",
-    worksWith: "Funziona con {claude}, {openai} e {cursor}.",
+    worksWith: "Funziona con {claude}, {openai}, {opencode} e {cursor}.",
     cta: "Leggi la guida",
     subtitle:
       "Chiedilo con parole semplici. Registra un browser, il tuo schermo o un'app sul tuo computer, aggiunge slide e una voce narrante se vuoi, e ti consegna un link.",

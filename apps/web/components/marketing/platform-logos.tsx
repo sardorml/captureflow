@@ -97,6 +97,20 @@ export function CursorLogo({ className }: LogoProps) {
   );
 }
 
+export function OpenCodeLogo({ className }: LogoProps) {
+  return (
+    <svg
+      viewBox="0 0 240 300"
+      fill="currentColor"
+      aria-hidden
+      className={className}
+    >
+      <path d="M180 240H60V120H180V240Z" />
+      <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" />
+    </svg>
+  );
+}
+
 export function McpLogo({ className }: LogoProps) {
   return (
     <svg

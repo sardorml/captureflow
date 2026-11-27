@@ -272,7 +272,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "O pídele a tu agente de IA que grabe tus demos y tutoriales",
-    worksWith: "Funciona con {claude}, {openai} y {cursor}.",
+    worksWith: "Funciona con {claude}, {openai}, {opencode} y {cursor}.",
     cta: "Leer la guía",
     subtitle:
       "Pídelo con palabras sencillas. Graba un navegador, tu pantalla o una app en tu propia computadora, añade diapositivas y voz en off si quieres, y te entrega un enlace.",

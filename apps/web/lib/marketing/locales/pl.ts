@@ -262,7 +262,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Albo poproś agenta AI, żeby nagrał twoje dema i poradniki",
-    worksWith: "Działa z {claude}, {openai} i {cursor}.",
+    worksWith: "Działa z {claude}, {openai}, {opencode} i {cursor}.",
     cta: "Przeczytaj poradnik",
     subtitle:
       "Poproś zwykłymi słowami. Agent nagra przeglądarkę, ekran lub aplikację na twoim komputerze, doda slajdy i lektora, jeśli chcesz, i przekaże ci link.",

@@ -281,7 +281,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Oder lass deinen KI-Agenten deine Demos und Anleitungen aufnehmen",
-    worksWith: "Funktioniert mit {claude}, {openai} und {cursor}.",
+    worksWith: "Funktioniert mit {claude}, {openai}, {opencode} und {cursor}.",
     cta: "Anleitung lesen",
     subtitle:
       "Beschreib es in einfachen Worten. Er nimmt einen Browser, deinen Bildschirm oder eine App auf deinem eigenen Computer auf, fügt auf Wunsch Folien und ein Voiceover hinzu und gibt dir einen Link.",

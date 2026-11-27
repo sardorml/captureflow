@@ -267,7 +267,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Hoặc nhờ AI agent quay demo và video hướng dẫn cho bạn",
-    worksWith: "Dùng được với {claude}, {openai} và {cursor}.",
+    worksWith: "Dùng được với {claude}, {openai}, {opencode} và {cursor}.",
     cta: "Đọc hướng dẫn",
     subtitle:
       "Chỉ cần yêu cầu bằng lời thường. Agent quay trình duyệt, màn hình hoặc một ứng dụng trên máy tính của bạn, thêm slide và lời thuyết minh nếu bạn muốn, rồi đưa cho bạn một liên kết.",

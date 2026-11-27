@@ -272,7 +272,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Eller be AI-agenten din ta opp demoer og veiledninger",
-    worksWith: "Fungerer med {claude}, {openai} og {cursor}.",
+    worksWith: "Fungerer med {claude}, {openai}, {opencode} og {cursor}.",
     cta: "Les veiledningen",
     subtitle:
       "Spør med vanlige ord. Den tar opp en nettleser, skjermen din eller en app på din egen datamaskin, legger til lysbilder og fortellerstemme hvis du vil, og gir deg en lenke.",

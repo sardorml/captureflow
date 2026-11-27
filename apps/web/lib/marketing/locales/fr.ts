@@ -290,7 +290,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Ou demandez à votre agent IA d’enregistrer vos démos et tutoriels",
-    worksWith: "Fonctionne avec {claude}, {openai} et {cursor}.",
+    worksWith: "Fonctionne avec {claude}, {openai}, {opencode} et {cursor}.",
     cta: "Lire le guide",
     subtitle:
       "Demandez avec vos propres mots. Il enregistre un navigateur, votre écran ou une application sur votre propre ordinateur, ajoute des diapositives et une voix off si vous le souhaitez, et vous remet un lien.",

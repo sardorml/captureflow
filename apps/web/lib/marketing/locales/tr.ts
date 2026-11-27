@@ -278,7 +278,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Ya da demolarınızı ve nasıl yapılır videolarınızı yapay zeka ajanınıza kaydettirin",
-    worksWith: "{claude}, {openai} ve {cursor} ile çalışır.",
+    worksWith: "{claude}, {openai}, {opencode} ve {cursor} ile çalışır.",
     cta: "Kılavuzu okuyun",
     subtitle:
       "Sade bir dille isteyin. Kendi bilgisayarınızda bir tarayıcıyı, ekranınızı veya bir uygulamayı kaydeder, isterseniz slayt ve seslendirme ekler ve size bir bağlantı verir.",
