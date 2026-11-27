@@ -18,9 +18,16 @@ No, not for **public** recordings — they play in any browser. **Private** and
 
 ## What platforms does the recorder run on?
 
-The recorder is **macOS** today (Apple Silicon and Intel) — it uses native macOS
-capture APIs. The dashboard and share/screenshot pages are **cross-platform** and work
-in any modern browser on any OS.
+It depends on which recorder you use:
+
+- **Native desktop app**: macOS only (Apple Silicon and Intel).
+- **Chrome extension**: Chrome on macOS, Windows and Linux.
+- **Local MCP agent** (OpenCode, Claude Code, Codex, Cursor): browser recording
+  on macOS, Windows and Linux, including Wayland. Screen and window recording
+  works on Linux with X11; Wayland can still record the browser.
+- **Dashboard and share/screenshot pages**: any modern browser on any OS.
+
+See [Record with your AI agent](/guide/local-agent) for the agent setup.
 
 ## Where are my recordings stored?
 

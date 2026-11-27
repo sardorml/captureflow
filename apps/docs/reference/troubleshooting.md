@@ -19,6 +19,26 @@ Sign-in completes in the browser and returns via a `captureflow://` deep link.
 Make sure your default browser can open the link, and that your backend's
 `APP_DEEP_LINK_SCHEME` matches the scheme the app registers (`captureflow`).
 
+## Agent recording (MCP)
+
+**OpenCode doesn't show the CaptureFlow tools.** Run `opencode mcp list`; the
+server should say `connected`. If it doesn't, re-run
+`opencode mcp add captureflow -- npx -y @captureflow/mcp` from the project,
+then run `opencode reload`.
+
+**`/captureflow` isn't in OpenCode.** The command comes from
+`~/.config/opencode/commands/captureflow.md`. Reinstall with
+`npx -y @captureflow/mcp install-skill --opencode`, then run `opencode reload`.
+
+**Sign-in works in a terminal but not in OpenCode.** A desktop-launched MCP
+process may not see `HOME` or `XDG_CONFIG_HOME`. Add both to the MCP server's
+environment, or launch OpenCode from a terminal.
+
+**Linux screen recording fails.** Wayland isn't supported for screen or window
+capture. Log in with an X11 session, install `xrandr` and `wmctrl`, and check
+that `DISPLAY` points at that session. Browser recording works on either
+session type.
+
 ## Uploads & recording links
 
 **The recording link 404s or the video won't play.**
