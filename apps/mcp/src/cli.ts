@@ -10,18 +10,22 @@ Usage:
   captureflow-mcp login        Sign in to CaptureFlow in your browser.
   captureflow-mcp logout       Forget this computer's sign-in.
   captureflow-mcp status       Show where recordings go and who's signed in.
-  captureflow-mcp install-skill   Add the /captureflow skill, which records a demo
-                               of a pull request or a bug, to Claude Code.
+  captureflow-mcp install-skill   Add the /captureflow skill and command, which record
+                               a demo of a pull request or a bug, for your agent.
 
 Add it to Claude Code:
   claude mcp add captureflow -- npx -y @captureflow/mcp
+
+Add it to OpenCode:
+  opencode mcp add captureflow -- npx -y @captureflow/mcp
 
 Options:
   --show-browser      Show the browser window while recording (hidden by default).
   --no-browser        With login: print the sign-in link instead of opening it.
   --save-dir <dir>    Save recordings as MP4 files in <dir> instead of uploading.
   --url <url>         The CaptureFlow site (default https://captureflow.dev).
-  --project           With install-skill: add it to this project's .claude/skills.
+  --opencode          With install-skill: add it to OpenCode, with a /captureflow command.
+  --project           With install-skill: add it to this project instead of your user config.
   --dir <dir>         With install-skill: add it to another agent's skills folder.
 
 Environment:
@@ -78,9 +82,11 @@ async function main() {
     return;
   }
   if (command === "install-skill") {
-    const path = await installSkill(argv);
+    const installed = await installSkill(argv);
     console.log(
-      `Added the skill at ${path}.\nStart a new session, then type /captureflow on a branch to record its changes.`,
+      installed.command
+        ? `Added the skill at ${installed.skill} and the /captureflow command at ${installed.command}.\nStart a new session, then type /captureflow on a branch to record its changes.`
+        : `Added the skill at ${installed.skill}.\nStart a new session, then type /captureflow on a branch to record its changes.`,
     );
     return;
   }
