@@ -126,7 +126,7 @@ export const MESSAGES = {
   hero: {
     title: "Screen recorder {bubble}\nfor you and your AI agents",
     subtitle:
-      "Record demos and how-tos in {chrome}, or have {claude}, {chatgpt} or {cursor} record them for you. Share each one as a link anyone can watch.",
+      "Record demos and how-tos in {chrome}, or have {opencode}, {claude}, {chatgpt} or {cursor} record them for you. Share each one as a link anyone can watch.",
     ctaLabel: "Try CaptureFlow for free",
     installChrome: "Install Chrome extension",
     installMac: "Download for macOS",

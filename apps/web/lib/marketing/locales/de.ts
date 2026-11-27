@@ -118,7 +118,7 @@ const messages: Messages = {
   hero: {
     title: "Screen Recorder {bubble}\nfür dich und deine KI-Agenten",
     subtitle:
-      "Nimm Demos, Anleitungen und Walkthroughs selbst mit der {chrome}-Erweiterung auf oder lass {claude}, {chatgpt} oder {cursor} sie für dich aufnehmen. Teile jede Aufnahme als Link, den jeder ansehen kann.",
+      "Nimm Demos, Anleitungen und Walkthroughs selbst mit der {chrome}-Erweiterung auf oder lass {opencode}, {claude}, {chatgpt} oder {cursor} sie für dich aufnehmen. Teile jede Aufnahme als Link, den jeder ansehen kann.",
     ctaLabel: "CaptureFlow kostenlos testen",
     installChrome: "Chrome-Erweiterung installieren",
     installMac: "Für macOS herunterladen",

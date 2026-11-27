@@ -119,7 +119,7 @@ const messages: Messages = {
   hero: {
     title: "Skärminspelare {bubble}\nför dig och dina AI-agenter",
     subtitle:
-      "Spela in demor, guider och genomgångar själv med {chrome}-tillägget, eller låt {claude}, {chatgpt} eller {cursor} spela in dem åt dig. Dela var och en som en länk som vem som helst kan titta på.",
+      "Spela in demor, guider och genomgångar själv med {chrome}-tillägget, eller låt {opencode}, {claude}, {chatgpt} eller {cursor} spela in dem åt dig. Dela var och en som en länk som vem som helst kan titta på.",
     ctaLabel: "Prova CaptureFlow gratis",
     installChrome: "Installera Chrome-tillägget",
     installMac: "Ladda ner för macOS",

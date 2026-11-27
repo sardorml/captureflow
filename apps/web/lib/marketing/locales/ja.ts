@@ -118,7 +118,7 @@ const messages: Messages = {
   hero: {
     title: "あなたとAIエージェントの\nための画面録画ツール {bubble}",
     subtitle:
-      "デモ、使い方、操作手順を{chrome}拡張機能で自分で録画するか、{claude}、{chatgpt}、{cursor}に録画を任せられます。それぞれを誰でも見られるリンクとして共有できます。",
+      "デモ、使い方、操作手順を{chrome}拡張機能で自分で録画するか、{opencode}、{claude}、{chatgpt}、{cursor}に録画を任せられます。それぞれを誰でも見られるリンクとして共有できます。",
     ctaLabel: "CaptureFlowを無料で試す",
     installChrome: "Chrome拡張機能をインストール",
     installMac: "macOS版をダウンロード",

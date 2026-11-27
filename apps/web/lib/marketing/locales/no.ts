@@ -119,7 +119,7 @@ const messages: Messages = {
   hero: {
     title: "Skjermopptaker {bubble}\nfor deg og AI-agentene dine",
     subtitle:
-      "Ta opp demoer, veiledninger og gjennomganger selv med {chrome}-utvidelsen, eller la {claude}, {chatgpt} eller {cursor} ta dem opp for deg. Del hvert opptak som en lenke alle kan se.",
+      "Ta opp demoer, veiledninger og gjennomganger selv med {chrome}-utvidelsen, eller la {opencode}, {claude}, {chatgpt} eller {cursor} ta dem opp for deg. Del hvert opptak som en lenke alle kan se.",
     ctaLabel: "Prøv CaptureFlow gratis",
     installChrome: "Installer Chrome-utvidelsen",
     installMac: "Last ned for macOS",

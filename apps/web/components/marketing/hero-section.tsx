@@ -16,7 +16,9 @@ import {
   ChromeLogoColor,
   ClaudeLogo,
   CursorLogo,
+  McpLogo,
   OpenAILogo,
+  OpenCodeLogo,
 } from "./platform-logos";
 import { InstallButton } from "./install-button";
 import { useLocalizedHref, useMessages } from "./i18n-provider";
@@ -66,6 +68,11 @@ export function HeroSection() {
                     Chrome
                   </Brand>
                 ),
+                opencode: (
+                  <Brand icon={<OpenCodeLogo className={BRAND_ICON} />}>
+                    OpenCode
+                  </Brand>
+                ),
                 claude: (
                   <Brand icon={<ClaudeLogo className={BRAND_ICON} />}>
                     Claude
@@ -106,8 +113,8 @@ export function HeroSection() {
               href="#agents"
               label={m.hero.connectMcp}
               icon={
-                <span className="flex size-6 items-center justify-center rounded-full bg-[#0d0d10]">
-                  <ClaudeLogo className="size-3.5" />
+                <span className="flex size-6 items-center justify-center rounded-full bg-[#0d0d10] text-white">
+                  <McpLogo className="size-3.5" />
                 </span>
               }
               location="hero_mcp"

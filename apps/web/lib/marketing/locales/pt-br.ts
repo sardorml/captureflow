@@ -118,7 +118,7 @@ const messages: Messages = {
   hero: {
     title: "Gravador de tela {bubble}\npara você e seus agentes de IA",
     subtitle:
-      "Grave demos, tutoriais e guias passo a passo você mesmo com a extensão do {chrome}, ou deixe {claude}, {chatgpt} ou {cursor} gravarem para você. Compartilhe cada gravação como um link que qualquer pessoa pode assistir.",
+      "Grave demos, tutoriais e guias passo a passo você mesmo com a extensão do {chrome}, ou deixe {opencode}, {claude}, {chatgpt} ou {cursor} gravarem para você. Compartilhe cada gravação como um link que qualquer pessoa pode assistir.",
     ctaLabel: "Experimente o CaptureFlow grátis",
     installChrome: "Instalar extensão do Chrome",
     installMac: "Baixar para macOS",
