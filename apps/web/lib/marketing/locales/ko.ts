@@ -118,7 +118,7 @@ const messages: Messages = {
   hero: {
     title: "나와 AI 에이전트를 위한\n화면 녹화 프로그램 {bubble}",
     subtitle:
-      "{chrome} 확장 프로그램으로 데모, 사용법, 안내 영상을 직접 녹화하거나 {claude}, {chatgpt}, {cursor}에게 녹화를 맡기세요. 각 영상은 누구나 볼 수 있는 링크로 공유됩니다.",
+      "{chrome} 확장 프로그램으로 데모, 사용법, 안내 영상을 직접 녹화하거나 {opencode}, {claude}, {chatgpt}, {cursor}에게 녹화를 맡기세요. 각 영상은 누구나 볼 수 있는 링크로 공유됩니다.",
     ctaLabel: "CaptureFlow 무료로 사용해 보기",
     installChrome: "Chrome 확장 프로그램 설치",
     installMac: "macOS용 다운로드",
@@ -259,7 +259,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "또는 AI 에이전트에게 데모와 사용법 녹화를 맡기세요",
-    worksWith: "{claude}, {openai}, {cursor}와 함께 작동합니다.",
+    worksWith: "{claude}, {openai}, {opencode}, {cursor}와 함께 작동합니다.",
     cta: "가이드 읽기",
     subtitle:
       "평소 말하듯 요청하세요. 내 컴퓨터에서 브라우저, 화면 또는 앱을 녹화하고, 원하면 슬라이드와 보이스오버를 넣은 뒤 링크를 건네줍니다.",

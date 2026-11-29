@@ -119,7 +119,7 @@ const messages: Messages = {
     title:
       "Siz va SI agentlaringiz uchun\nekranni yozib olish dasturi {bubble}",
     subtitle:
-      "Demo, yoʻriqnoma va tanishtiruvlarni {chrome} kengaytmasi bilan oʻzingiz yozib oling yoki {claude}, {chatgpt} yoki {cursor} siz uchun yozib bersin. Har birini istalgan kishi koʻra oladigan havola sifatida ulashing.",
+      "Demo, yoʻriqnoma va tanishtiruvlarni {chrome} kengaytmasi bilan oʻzingiz yozib oling yoki {opencode}, {claude}, {chatgpt} yoki {cursor} siz uchun yozib bersin. Har birini istalgan kishi koʻra oladigan havola sifatida ulashing.",
     ctaLabel: "CaptureFlowni bepul sinab koʻring",
     installChrome: "Chrome kengaytmasini oʻrnatish",
     installMac: "macOS uchun yuklab olish",
@@ -272,7 +272,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Yoki demo va yoʻriqnomalarni SI agentingizga yozdiring",
-    worksWith: "{claude}, {openai} va {cursor} bilan ishlaydi.",
+    worksWith: "{claude}, {openai}, {opencode} va {cursor} bilan ishlaydi.",
     cta: "Qoʻllanmani oʻqish",
     subtitle:
       "Oddiy soʻzlar bilan soʻrang. U oʻz kompyuteringizda brauzer, ekran yoki ilovani yozib oladi, xohlasangiz slaydlar va ovozli sharh qoʻshadi hamda sizga havola beradi.",

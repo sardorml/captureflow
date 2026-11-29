@@ -1,9 +1,9 @@
 # What is CaptureFlow?
 
 **CaptureFlow is open-source, self-hostable screen recording with instant
-shareable links.** Think of it as a Loom-style workflow you fully own: a native
-screen recorder on your machine, plus a Cloudflare-hosted dashboard and share
-pages that you can run on your own account.
+shareable links.** Think of it as a Loom-style workflow you fully own: record
+from the native desktop app or ask a local AI agent, then manage and share it
+from a Cloudflare-hosted dashboard that you can run on your own account.
 
 The loop is deliberately short:
 
@@ -29,6 +29,9 @@ infrastructure, but it's just hosting, not a feature unlock.
 - **A native recorder** — full-screen, window, and region capture with an
   optional webcam bubble; the system cursor is recorded in-frame. (macOS today;
   see [Install the app](/guide/install).)
+- **Agent recording** — ask OpenCode, Claude Code, Codex or Cursor to record a
+  browser, your screen or one app window, with optional slides and voiceover.
+  See [Record with your AI agent](/guide/local-agent).
 - **Instant share links** — streaming upload means the link is ready on stop.
 - **A share viewer** — plays in any browser, with reactions, comments, view
   counts, auto-generated summary chapters, and a free transcript with captions

@@ -119,7 +119,7 @@ const messages: Messages = {
   hero: {
     title: "Skärminspelare {bubble}\nför dig och dina AI-agenter",
     subtitle:
-      "Spela in demor, guider och genomgångar själv med {chrome}-tillägget, eller låt {claude}, {chatgpt} eller {cursor} spela in dem åt dig. Dela var och en som en länk som vem som helst kan titta på.",
+      "Spela in demor, guider och genomgångar själv med {chrome}-tillägget, eller låt {opencode}, {claude}, {chatgpt} eller {cursor} spela in dem åt dig. Dela var och en som en länk som vem som helst kan titta på.",
     ctaLabel: "Prova CaptureFlow gratis",
     installChrome: "Installera Chrome-tillägget",
     installMac: "Ladda ner för macOS",
@@ -278,7 +278,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Eller be din AI-agent spela in dina demor och guider",
-    worksWith: "Fungerar med {claude}, {openai} och {cursor}.",
+    worksWith: "Fungerar med {claude}, {openai}, {opencode} och {cursor}.",
     cta: "Läs guiden",
     subtitle:
       "Be om det med vanliga ord. Den spelar in en webbläsare, din skärm eller en app på din egen dator, lägger till slides och berättarröst om du vill, och ger dig en länk.",

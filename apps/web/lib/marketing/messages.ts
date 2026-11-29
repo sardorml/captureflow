@@ -66,7 +66,7 @@ export const MESSAGES = {
     agentRecorder: {
       title: "MCP server: your AI agent records videos",
       description:
-        "Connect Claude Code, Codex, Cursor or ChatGPT to CaptureFlow over MCP. Your agent records a web app, your screen or one window and hands you a link to share.",
+        "Connect OpenCode, Claude Code, Codex, Cursor or ChatGPT to CaptureFlow over MCP. Your agent records a web app, your screen or one window and hands you a link to share.",
     },
   },
   nav: {
@@ -126,7 +126,7 @@ export const MESSAGES = {
   hero: {
     title: "Screen recorder {bubble}\nfor you and your AI agents",
     subtitle:
-      "Record demos and how-tos in {chrome}, or have {claude}, {chatgpt} or {cursor} record them for you. Share each one as a link anyone can watch.",
+      "Record demos and how-tos in {chrome}, or have {opencode}, {claude}, {chatgpt} or {cursor} record them for you. Share each one as a link anyone can watch.",
     ctaLabel: "Try CaptureFlow for free",
     installChrome: "Install Chrome extension",
     installMac: "Download for macOS",
@@ -212,7 +212,7 @@ export const MESSAGES = {
   mcpFeatures: {
     heading: "MCP features",
     subtitle:
-      "What your AI agent can do once it's connected. It records on your own computer, with Claude Code, Codex, Cursor or any MCP client.",
+      "What your AI agent can do once it's connected. It records on your own computer, with OpenCode, Claude Code, Codex, Cursor or any MCP client.",
     cta: "Read the guide",
     items: {
       webApp: { title: "Record a web app", body: "Including localhost" },
@@ -269,14 +269,14 @@ export const MESSAGES = {
   },
   agents: {
     heading: "Or ask your AI agent to record your demos and how-tos",
-    worksWith: "Works with {claude}, {openai} and {cursor}.",
+    worksWith: "Works with {claude}, {openai}, {opencode} and {cursor}.",
     cta: "Read the guide",
     subtitle:
       "Ask in plain words. It records a browser, your screen or an app on your own computer, adds slides and a voiceover if you want, and hands you a link.",
     steps: [
       {
         title: "Connect your agent",
-        body: "Add CaptureFlow to Claude Code, Codex or Cursor with one line. You need Node.js 20 or newer, and your agent signs in once. In Claude or ChatGPT, add it by URL.",
+        body: "Add CaptureFlow to OpenCode, Claude Code, Codex or Cursor with one line. You need Node.js 20 or newer, and your agent signs in once. In OpenCode, `npx -y @captureflow/mcp install-skill --opencode` adds the `/captureflow` command. In Claude or ChatGPT, add it by URL.",
       },
       {
         title: "Ask for a video",
@@ -625,7 +625,7 @@ export const MESSAGES = {
       },
       agents: {
         title: "Agent recording",
-        body: "Claude, ChatGPT or Cursor record demos and bugs for you.",
+        body: "OpenCode, Claude Code, Codex, Claude, ChatGPT or Cursor record demos and bugs for you.",
       },
       mac: {
         title: "Mac app",
@@ -1194,7 +1194,7 @@ export const MESSAGES = {
       {
         question: "How do I make a recording?",
         answer:
-          "There are two ways, and the difference is who does the recording.\n\nWith the Chrome extension, you record it yourself. You click through your screen and can talk over it with your own voice and camera. Use it for quick updates, feedback or anything that needs you in it.\n\nWith an AI agent, you describe the video and the agent clicks through and records it for you, so you can keep working. It can add slides and an AI voiceover. Use it for product demos, how-tos and bug reports.\n\nTo record it yourself:\n1. Install the CaptureFlow extension from the Chrome Web Store.\n2. Click its icon in your browser's toolbar and sign in.\n3. Click the icon again. Choose This tab, Window or Full screen, and turn on your camera and microphone if you want them.\n4. Press Start Recording. A bar on the page lets you pause or stop.\n5. Press stop. Your recording's page opens, with a link you can share with anyone.\n\nTo have an agent record it:\n1. Connect CaptureFlow to the AI app you use. The Agents section of the home page has the steps for Claude, ChatGPT, Claude Code, Codex and Cursor.\n2. Sign in when a browser tab opens. You only do this once.\n3. Ask for the video in plain words, such as: Record a demo of how to sign up on our website, with a voiceover.\n4. The agent records it and gives you a link you can share with anyone.",
+          "There are two ways, and the difference is who does the recording.\n\nWith the Chrome extension, you record it yourself. You click through your screen and can talk over it with your own voice and camera. Use it for quick updates, feedback or anything that needs you in it.\n\nWith an AI agent, you describe the video and the agent clicks through and records it for you, so you can keep working. It can add slides and an AI voiceover. Use it for product demos, how-tos and bug reports.\n\nTo record it yourself:\n1. Install the CaptureFlow extension from the Chrome Web Store.\n2. Click its icon in your browser's toolbar and sign in.\n3. Click the icon again. Choose This tab, Window or Full screen, and turn on your camera and microphone if you want them.\n4. Press Start Recording. A bar on the page lets you pause or stop.\n5. Press stop. Your recording's page opens, with a link you can share with anyone.\n\nTo have an agent record it:\n1. Connect CaptureFlow to the AI app you use. The Agents section of the home page has the steps for OpenCode, Claude Code, Codex, Claude, ChatGPT and Cursor.\n2. Sign in when a browser tab opens. You only do this once.\n3. Ask for the video in plain words, such as: Record a demo of how to sign up on our website, with a voiceover.\n4. The agent records it and gives you a link you can share with anyone.",
       },
       {
         question: "Can I self-host CaptureFlow?",
@@ -1204,7 +1204,7 @@ export const MESSAGES = {
       {
         question: "Can my AI agent record videos for me?",
         answer:
-          "Yes. Add CaptureFlow to Claude Code, Codex or Cursor with one line, or add it in Claude or ChatGPT, then ask for a video in plain words. It records a browser, your screen or an app on your own computer, adds slides and a voiceover if you want, and gives you a link to share.\n\nLocal agent recordings are included on every plan. Cloud agent recordings come with a monthly allowance that depends on your plan.",
+          "Yes. Add CaptureFlow to OpenCode, Claude Code, Codex or Cursor with one line, or add it in Claude or ChatGPT, then ask for a video in plain words. It records a browser, your screen or an app on your own computer, adds slides and a voiceover if you want, and gives you a link to share.\n\nLocal agent recordings are included on every plan. Cloud agent recordings come with a monthly allowance that depends on your plan.",
       },
       {
         question: "How does paid pricing work?",

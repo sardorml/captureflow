@@ -121,7 +121,7 @@ const messages: Messages = {
   hero: {
     title: "Näytön tallennus {bubble}\nsinulle ja tekoälyagenteillesi",
     subtitle:
-      "Tallenna demot, ohjeet ja läpikäynnit itse {chrome}-laajennuksella, tai anna tekoälyn, kuten {claude}, {chatgpt} tai {cursor}, tallentaa ne puolestasi. Jaa jokainen linkkinä, jonka kuka tahansa voi katsoa.",
+      "Tallenna demot, ohjeet ja läpikäynnit itse {chrome}-laajennuksella, tai anna tekoälyn, kuten {opencode}, {claude}, {chatgpt} tai {cursor}, tallentaa ne puolestasi. Jaa jokainen linkkinä, jonka kuka tahansa voi katsoa.",
     ctaLabel: "Kokeile CaptureFlow'ta ilmaiseksi",
     installChrome: "Asenna Chrome-laajennus",
     installMac: "Lataa macOS:lle",
@@ -278,7 +278,8 @@ const messages: Messages = {
   },
   agents: {
     heading: "Tai pyydä tekoälyagenttiasi tallentamaan demot ja ohjeet",
-    worksWith: "Toimii näiden kanssa: {claude}, {openai} ja {cursor}.",
+    worksWith:
+      "Toimii näiden kanssa: {claude}, {openai}, {opencode} ja {cursor}.",
     cta: "Lue opas",
     subtitle:
       "Pyydä omin sanoin. Se tallentaa selaimen, näyttösi tai sovelluksen omalla tietokoneellasi, lisää halutessasi diat ja selostuksen ja antaa sinulle linkin.",

@@ -119,7 +119,7 @@ const messages: Messages = {
   hero: {
     title: "Phần mềm quay màn hình {bubble}\ncho bạn và AI agent của bạn",
     subtitle:
-      "Tự quay demo, video hướng dẫn và video giải thích từng bước bằng tiện ích {chrome}, hoặc để {claude}, {chatgpt} hay {cursor} quay thay bạn. Chia sẻ mỗi video bằng một liên kết mà ai cũng xem được.",
+      "Tự quay demo, video hướng dẫn và video giải thích từng bước bằng tiện ích {chrome}, hoặc để {opencode}, {claude}, {chatgpt} hay {cursor} quay thay bạn. Chia sẻ mỗi video bằng một liên kết mà ai cũng xem được.",
     ctaLabel: "Dùng thử CaptureFlow miễn phí",
     installChrome: "Cài tiện ích Chrome",
     installMac: "Tải cho macOS",
@@ -267,7 +267,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Hoặc nhờ AI agent quay demo và video hướng dẫn cho bạn",
-    worksWith: "Dùng được với {claude}, {openai} và {cursor}.",
+    worksWith: "Dùng được với {claude}, {openai}, {opencode} và {cursor}.",
     cta: "Đọc hướng dẫn",
     subtitle:
       "Chỉ cần yêu cầu bằng lời thường. Agent quay trình duyệt, màn hình hoặc một ứng dụng trên máy tính của bạn, thêm slide và lời thuyết minh nếu bạn muốn, rồi đưa cho bạn một liên kết.",
