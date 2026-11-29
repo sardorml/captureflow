@@ -89,7 +89,8 @@ npx -y @captureflow/mcp install-skill --opencode # OpenCode
 
 For Claude Code it goes into `~/.claude/skills/captureflow`. For OpenCode it
 writes `~/.config/opencode/skills/captureflow/SKILL.md` and adds the
-`/captureflow` command at `~/.config/opencode/commands/captureflow.md`. Add
+`/captureflow` command at `~/.config/opencode/commands/captureflow.md` (or
+under `$XDG_CONFIG_HOME/opencode` when that variable is set). Add
 `--project` to install into the repository instead: `.claude/skills` for
 Claude Code, or `.opencode/skills` and `.opencode/commands` for OpenCode. Use
 `--dir <skills folder>` for another location.

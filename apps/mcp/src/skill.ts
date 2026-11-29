@@ -18,9 +18,11 @@ function customSkillsDir(argv: string[], cwd: string): string | null {
 }
 
 function opencodeRoot(argv: string[], cwd: string): string {
-  return argv.includes("--project")
-    ? join(cwd, ".opencode")
-    : join(homedir(), ".config", "opencode");
+  if (argv.includes("--project")) return join(cwd, ".opencode");
+  return join(
+    process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
+    "opencode",
+  );
 }
 
 export function skillDir(argv: string[], cwd = process.cwd()): string {

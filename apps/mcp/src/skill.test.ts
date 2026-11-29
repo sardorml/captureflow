@@ -1,8 +1,16 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { commandFile, installSkill, skillDir } from "./skill";
+
+beforeEach(() => {
+  vi.stubEnv("XDG_CONFIG_HOME", "");
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("skillDir", () => {
   it("defaults to the user's Claude Code skills", () => {
@@ -26,6 +34,16 @@ describe("skillDir", () => {
   it("defaults to the user's OpenCode skills with --opencode", () => {
     expect(skillDir(["--opencode"], "/repo")).toBe(
       join(homedir(), ".config", "opencode", "skills", "captureflow"),
+    );
+  });
+
+  it("uses XDG_CONFIG_HOME for the OpenCode config folder", () => {
+    vi.stubEnv("XDG_CONFIG_HOME", "/xdg");
+    expect(skillDir(["--opencode"], "/repo")).toBe(
+      "/xdg/opencode/skills/captureflow",
+    );
+    expect(commandFile(["--opencode"], "/repo")).toBe(
+      "/xdg/opencode/commands/captureflow.md",
     );
   });
 

@@ -27,7 +27,8 @@ server should say `connected`. If it doesn't, re-run
 then run `opencode reload`.
 
 **`/captureflow` isn't in OpenCode.** The command comes from
-`~/.config/opencode/commands/captureflow.md`. Reinstall with
+`~/.config/opencode/commands/captureflow.md` (or
+`$XDG_CONFIG_HOME/opencode/commands/captureflow.md`). Reinstall with
 `npx -y @captureflow/mcp install-skill --opencode`, then run `opencode reload`.
 
 **Sign-in works in a terminal but not in OpenCode.** A desktop-launched MCP
