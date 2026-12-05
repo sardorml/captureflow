@@ -18,6 +18,7 @@ import {
   Video,
   type LucideIcon,
 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
 import {
   can,
@@ -216,6 +217,7 @@ export default async function UserPage({
   if (!user) notFound();
   const usage = await listWorkspaceUsage(env.DB, id, workspaces, Date.now());
   const canWrite = can(operator.role, "users.write");
+  const canMail = can(operator.role, "mail.send");
   const now = Date.now();
   const displayName = user.name || user.email;
 
@@ -574,6 +576,18 @@ export default async function UserPage({
                 {p === "credential" ? "password" : p}
               </Tone>
             ))}
+            {canMail && (
+              <NextLink
+                href={`/emails/new?to=${encodeURIComponent(user.email)}`}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                })}
+              >
+                <Mail aria-hidden />
+                Email
+              </NextLink>
+            )}
           </>
         }
       >
