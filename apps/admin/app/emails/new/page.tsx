@@ -5,10 +5,21 @@ import { PageHeader } from "../../_ui";
 import { Composer } from "../_forms";
 import { createCampaignAction } from "../actions";
 
-export default async function NewEmailPage() {
+// `?to=` comes from a user page's Email button; only a reachable member is
+// preselected, so a stray or unsubscribed address falls back to a blank draft.
+export default async function NewEmailPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ to?: string | string[] }>;
+}) {
   await requirePermission("mail.send");
   const env = await getAdminEnv();
   const members = env?.DB ? await listAudience(env.DB) : [];
+  const { to } = await searchParams;
+  const wanted = typeof to === "string" ? to.trim().toLowerCase() : "";
+  const recipient = members.find(
+    (m) => !m.unsubscribed && m.email.toLowerCase() === wanted,
+  );
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
@@ -20,7 +31,12 @@ export default async function NewEmailPage() {
         action={createCampaignAction}
         submit="Save draft"
         members={members}
-        initial={{ subject: "", body: "", audience: "all", emails: [] }}
+        initial={{
+          subject: "",
+          body: "",
+          audience: recipient ? "selected" : "all",
+          emails: recipient ? [recipient.email] : [],
+        }}
       />
     </div>
   );
