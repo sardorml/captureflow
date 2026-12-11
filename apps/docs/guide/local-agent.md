@@ -1,11 +1,14 @@
 # Record with your AI agent
 
-CaptureFlow's local MCP server lets an AI agent (Claude Code, Codex, Cursor, or
-any MCP client) record videos on your own computer: the web app you're running on
-`localhost`, your whole screen, or one app's window. It can add title slides
-and a voiceover, then hands you a link you can share with anyone.
+CaptureFlow's local MCP server lets an AI agent (OpenCode, Claude Code, Codex,
+Cursor, or any MCP client) record videos on your own computer: the web app
+you're running on `localhost`, your whole screen, or one app's window. It can
+add title slides and a voiceover, then hands you a link you can share with
+anyone.
 
 Everything runs on your machine: the browser, the screen capture and the voice.
+OpenCode is a first-class client: the setup below connects the MCP server and
+can install its `/captureflow` command.
 
 ## Set it up
 
@@ -16,6 +19,16 @@ You need Node.js 20 or newer.
 ```sh
 claude mcp add captureflow -- npx -y @captureflow/mcp
 ```
+
+**OpenCode**
+
+```sh
+opencode mcp add captureflow -- npx -y @captureflow/mcp
+```
+
+Check the connection with `opencode mcp list`. Add `--global` before `--` to
+make the server available in every project; without it, OpenCode adds it to the
+current project only.
 
 **Codex**
 
@@ -67,15 +80,23 @@ chapters. You can edit both on the recording's page.
 
 ## Record a pull request or a bug
 
-Install the `/captureflow` skill once:
+Install the `/captureflow` skill once, for Claude Code or OpenCode:
 
 ```sh
-npx -y @captureflow/mcp install-skill
+npx -y @captureflow/mcp install-skill            # Claude Code
+npx -y @captureflow/mcp install-skill --opencode # OpenCode
 ```
 
-It goes into Claude Code's skills for your user. Add `--project` to keep it in
-the repository's `.claude/skills` for the whole team, or `--dir <folder>` for
-another agent's skills folder.
+For Claude Code it goes into `~/.claude/skills/captureflow`. For OpenCode it
+writes `~/.config/opencode/skills/captureflow/SKILL.md` and adds the
+`/captureflow` command at `~/.config/opencode/commands/captureflow.md` (or
+under `$XDG_CONFIG_HOME/opencode` when that variable is set). Add
+`--project` to install into the repository instead: `.claude/skills` for
+Claude Code, or `.opencode/skills` and `.opencode/commands` for OpenCode. Use
+`--dir <skills folder>` for another location.
+
+If `/captureflow` doesn't appear in OpenCode, run `opencode reload` or start a
+new session.
 
 Then, on a branch:
 
@@ -113,7 +134,22 @@ Narration is free on every plan and runs on your computer.
 Pass settings to the server in your client's config, for example
 `claude mcp add captureflow -e CAPTUREFLOW_TTS=system -- npx -y @captureflow/mcp`.
 
-## Permissions by platform
+## Platform support
+
+The MCP server runs wherever Node.js runs. What it can capture depends on the
+operating system:
+
+| Target                       | macOS | Windows | Linux                    |
+| ---------------------------- | ----- | ------- | ------------------------ |
+| Browser, including localhost | Yes   | Yes     | Yes, including Wayland   |
+| Whole screen                 | Yes   | Yes     | X11 only                 |
+| One app's window             | Yes   | Yes     | X11 only, needs `wmctrl` |
+| Native desktop app           | Yes   | No      | No                       |
+
+Browser recording uses a hidden Chromium, so it does not need screen-recording
+permissions. Screen and window recording use the desktop session directly.
+
+### Permissions by platform
 
 **macOS**: browser recordings need nothing extra. The first screen or window
 recording asks you to allow **Screen & System Audio Recording** for the app
@@ -156,3 +192,27 @@ presentations made in the cloud.
 
 To disconnect a computer, run `npx @captureflow/mcp logout` and revoke its token
 on the [Devices](https://captureflow.dev/devices) page.
+
+## Troubleshooting
+
+**OpenCode doesn't list the CaptureFlow tools.** Run `opencode mcp list`; the
+server should say `connected`. If it doesn't, re-run the setup command from the
+project where OpenCode is running. A local server started by a desktop launcher
+may not inherit `HOME` or `XDG_CONFIG_HOME`; add them explicitly to the MCP
+entry if sign-in works in a terminal but not in OpenCode.
+
+**`/captureflow` doesn't appear in OpenCode.** Run `opencode reload` or start a
+new session. Confirm `~/.config/opencode/commands/captureflow.md` exists, or
+reinstall with `npx -y @captureflow/mcp install-skill --opencode`.
+
+**Sign-in loops, or the agent can't see a recording it just made.** Run
+`npx @captureflow/mcp status` and `npx @captureflow/mcp login` in a terminal.
+Credentials live in `~/.config/captureflow/credentials.json`; keep `HOME` and
+`XDG_CONFIG_HOME` consistent between the terminal and the MCP process.
+
+**Linux screen recording fails.** Check `echo $XDG_SESSION_TYPE`. Wayland is not
+supported for screen or window capture, so log in with an X11 session, install
+`xrandr` and `wmctrl`, and make sure `DISPLAY` points at that session. Browser
+recording works on either session type.
+
+**No voice on Linux.** Install `espeak-ng`, or set `CAPTUREFLOW_TTS=system`.

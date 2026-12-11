@@ -121,7 +121,7 @@ const messages: Messages = {
   hero: {
     title: "Siz ve yapay zeka ajanlarınız\niçin ekran kaydedici {bubble}",
     subtitle:
-      "Demoları, nasıl yapılır videolarını ve adım adım anlatımları {chrome} uzantısıyla kendiniz kaydedin ya da {claude}, {chatgpt} veya {cursor} sizin için kaydetsin. Her birini herkesin izleyebileceği bir bağlantı olarak paylaşın.",
+      "Demoları, nasıl yapılır videolarını ve adım adım anlatımları {chrome} uzantısıyla kendiniz kaydedin ya da {opencode}, {claude}, {chatgpt} veya {cursor} sizin için kaydetsin. Her birini herkesin izleyebileceği bir bağlantı olarak paylaşın.",
     ctaLabel: "CaptureFlow'u ücretsiz deneyin",
     installChrome: "Chrome uzantısını yükleyin",
     installMac: "macOS için indirin",
@@ -278,7 +278,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Ya da demolarınızı ve nasıl yapılır videolarınızı yapay zeka ajanınıza kaydettirin",
-    worksWith: "{claude}, {openai} ve {cursor} ile çalışır.",
+    worksWith: "{claude}, {openai}, {opencode} ve {cursor} ile çalışır.",
     cta: "Kılavuzu okuyun",
     subtitle:
       "Sade bir dille isteyin. Kendi bilgisayarınızda bir tarayıcıyı, ekranınızı veya bir uygulamayı kaydeder, isterseniz slayt ve seslendirme ekler ve size bir bağlantı verir.",

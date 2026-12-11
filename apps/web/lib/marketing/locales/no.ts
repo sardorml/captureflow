@@ -119,7 +119,7 @@ const messages: Messages = {
   hero: {
     title: "Skjermopptaker {bubble}\nfor deg og AI-agentene dine",
     subtitle:
-      "Ta opp demoer, veiledninger og gjennomganger selv med {chrome}-utvidelsen, eller la {claude}, {chatgpt} eller {cursor} ta dem opp for deg. Del hvert opptak som en lenke alle kan se.",
+      "Ta opp demoer, veiledninger og gjennomganger selv med {chrome}-utvidelsen, eller la {opencode}, {claude}, {chatgpt} eller {cursor} ta dem opp for deg. Del hvert opptak som en lenke alle kan se.",
     ctaLabel: "Prøv CaptureFlow gratis",
     installChrome: "Installer Chrome-utvidelsen",
     installMac: "Last ned for macOS",
@@ -272,7 +272,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Eller be AI-agenten din ta opp demoer og veiledninger",
-    worksWith: "Fungerer med {claude}, {openai} og {cursor}.",
+    worksWith: "Fungerer med {claude}, {openai}, {opencode} og {cursor}.",
     cta: "Les veiledningen",
     subtitle:
       "Spør med vanlige ord. Den tar opp en nettleser, skjermen din eller en app på din egen datamaskin, legger til lysbilder og fortellerstemme hvis du vil, og gir deg en lenke.",

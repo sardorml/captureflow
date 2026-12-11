@@ -120,7 +120,7 @@ const messages: Messages = {
   hero: {
     title: "Enregistreur d’écran {bubble}\npour vous et vos agents IA",
     subtitle:
-      "Enregistrez vous-même vos démos, tutoriels et pas-à-pas avec l'extension {chrome}, ou laissez {claude}, {chatgpt} ou {cursor} les enregistrer pour vous. Partagez chaque vidéo par un lien que tout le monde peut regarder.",
+      "Enregistrez vous-même vos démos, tutoriels et pas-à-pas avec l'extension {chrome}, ou laissez {opencode}, {claude}, {chatgpt} ou {cursor} les enregistrer pour vous. Partagez chaque vidéo par un lien que tout le monde peut regarder.",
     ctaLabel: "Essayer CaptureFlow gratuitement",
     installChrome: "Installer l’extension Chrome",
     installMac: "Télécharger pour macOS",
@@ -290,7 +290,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Ou demandez à votre agent IA d’enregistrer vos démos et tutoriels",
-    worksWith: "Fonctionne avec {claude}, {openai} et {cursor}.",
+    worksWith: "Fonctionne avec {claude}, {openai}, {opencode} et {cursor}.",
     cta: "Lire le guide",
     subtitle:
       "Demandez avec vos propres mots. Il enregistre un navigateur, votre écran ou une application sur votre propre ordinateur, ajoute des diapositives et une voix off si vous le souhaitez, et vous remet un lien.",

@@ -5,7 +5,12 @@ import { Check, Copy } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { MARKETING_SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { ClaudeLogo, CursorLogo, OpenAILogo } from "./platform-logos";
+import {
+  ClaudeLogo,
+  CursorLogo,
+  OpenAILogo,
+  OpenCodeLogo,
+} from "./platform-logos";
 import { useMessages } from "./i18n-provider";
 
 const NPX_ARGS = ["-y", "@captureflow/mcp"];
@@ -26,6 +31,11 @@ const AGENTS: {
     name: "Claude Code",
     logo: <ClaudeLogo className="size-4" />,
     command: `claude mcp add captureflow -- ${NPX_COMMAND}`,
+  },
+  {
+    name: "OpenCode",
+    logo: <OpenCodeLogo className="size-4" />,
+    command: `opencode mcp add captureflow -- ${NPX_COMMAND}`,
   },
   {
     name: "Codex",

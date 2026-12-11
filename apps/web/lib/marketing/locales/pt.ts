@@ -118,7 +118,7 @@ const messages: Messages = {
   hero: {
     title: "Gravador de ecrã {bubble}\npara si e para os seus agentes de IA",
     subtitle:
-      "Grave demos, tutoriais e visitas guiadas com a extensão do {chrome}, ou deixe o {claude}, o {chatgpt} ou o {cursor} gravá-los por si. Partilhe cada gravação como um link que qualquer pessoa pode ver.",
+      "Grave demos, tutoriais e visitas guiadas com a extensão do {chrome}, ou deixe o {opencode}, o {claude}, o {chatgpt} ou o {cursor} gravá-los por si. Partilhe cada gravação como um link que qualquer pessoa pode ver.",
     ctaLabel: "Experimentar o CaptureFlow grátis",
     installChrome: "Instalar extensão do Chrome",
     installMac: "Transferir para macOS",
@@ -277,7 +277,7 @@ const messages: Messages = {
   },
   agents: {
     heading: "Ou peça ao seu agente de IA que grave as suas demos e tutoriais",
-    worksWith: "Funciona com {claude}, {openai} e {cursor}.",
+    worksWith: "Funciona com {claude}, {openai}, {opencode} e {cursor}.",
     cta: "Ler o guia",
     subtitle:
       "Peça por palavras simples. Grava um browser, o seu ecrã ou uma aplicação no seu próprio computador, adiciona diapositivos e narração se quiser, e entrega-lhe um link.",

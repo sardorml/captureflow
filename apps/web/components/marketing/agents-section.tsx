@@ -15,7 +15,12 @@ import {
   FrameSection,
   PillLink,
 } from "./frame";
-import { ClaudeLogo, CursorLogo, OpenAILogo } from "./platform-logos";
+import {
+  ClaudeLogo,
+  CursorLogo,
+  OpenAILogo,
+  OpenCodeLogo,
+} from "./platform-logos";
 import { useMessages } from "./i18n-provider";
 import { McpConnectDetails } from "./mcp-connect";
 
@@ -47,6 +52,12 @@ export function AgentsSection({
                     <>
                       <OpenAILogo className={AGENT_LOGO} />
                       Codex, ChatGPT
+                    </>
+                  ),
+                  opencode: (
+                    <>
+                      <OpenCodeLogo className={AGENT_LOGO} />
+                      OpenCode
                     </>
                   ),
                   cursor: (

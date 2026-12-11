@@ -5,7 +5,8 @@ app you're running on localhost, your screen, or one app's window, with slides
 and a voiceover, and gives you a CaptureFlow link to share.
 
 ```sh
-claude mcp add captureflow -- npx -y @captureflow/mcp
+claude mcp add captureflow -- npx -y @captureflow/mcp  # Claude Code
+opencode mcp add captureflow -- npx -y @captureflow/mcp # OpenCode
 ```
 
 Then ask: "Record a demo of the signup flow on localhost:3000, with a voiceover."
@@ -14,8 +15,9 @@ Then ask: "Record a demo of the signup flow on localhost:3000, with a voiceover.
   this the first time it records).
 - `--save-dir <folder>` saves MP4 files instead of uploading, with no sign-in.
 - `npx @captureflow/mcp install-skill` adds the `/captureflow` skill to Claude
-  Code: type `/captureflow` on a branch to record a demo of its changes and
-  attach it to the pull request, or `/captureflow bug <issue>` to record a
+  Code, and `--opencode` adds it to OpenCode with a `/captureflow` command:
+  type `/captureflow` on a branch to record a demo of its changes and attach
+  it to the pull request, or `/captureflow bug <issue>` to record a
   reproduction.
 - `npx @captureflow/mcp --help` lists every option.
 

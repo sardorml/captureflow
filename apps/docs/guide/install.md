@@ -1,22 +1,25 @@
 # Install the app
 
-The CaptureFlow recorder is a native **macOS** app (it relies on macOS screen,
-window, and cursor APIs via bundled Swift helpers). Apple Silicon and Intel are
-both supported.
+The CaptureFlow **native desktop recorder** is a macOS app (it relies on macOS
+screen, window, and cursor APIs via bundled Swift helpers). Apple Silicon and
+Intel are both supported.
 
 > [!NOTE]
-> Windows/Linux recorders aren't shipped yet. The **web backend, dashboard, and
-> recording pages are fully cross-platform** — anyone can view and manage recordings
-> in a browser on any OS.
+> The native desktop recorder is macOS-only today. The **web backend,
+> dashboard, recording pages, Chrome extension, and local MCP agent** are
+> cross-platform. On Windows or Linux, use the
+> [Chrome extension](https://captureflow.dev/chrome-extension) or
+> [record with your AI agent](/guide/local-agent). Browser recording works on
+> Linux including Wayland; screen and window recording needs X11.
 
-## Option A — download a release
+## Option A — download the native app
 
 If your instance publishes builds, grab the latest `.dmg` from the
 [Releases page](https://github.com/sardorml/captureflow/releases), open it, and
 drag **CaptureFlow** into `/Applications`. The app auto-updates via
 `electron-updater` when new releases are published.
 
-## Option B — build it yourself
+## Option B — build the native app yourself
 
 From a checkout of the repo:
 
@@ -47,7 +50,7 @@ again (a known macOS quirk) and restart the app.
 
 ## Sign in
 
-The recorder needs an account on a CaptureFlow backend to upload and create
+The native app needs an account on a CaptureFlow backend to upload and create
 recording links.
 
 - **Managed hosting:** sign in with the account from your provider.

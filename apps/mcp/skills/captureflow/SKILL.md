@@ -12,11 +12,14 @@ share link, attached to the pull request or issue.
 
 Recording runs through the CaptureFlow MCP server on this computer
 (`@captureflow/mcp`). Its tools are named below without a prefix because the
-prefix depends on what the user called the server. If only the hosted server
-is connected (it has `start_presentation` but no `start_recording`), it cannot
-open localhost: make a slides-only walkthrough and say so. If neither is
-connected, tell the user to run
-`claude mcp add captureflow -- npx -y @captureflow/mcp` and stop.
+prefix depends on the agent: Claude Code often shows
+`mcp__captureflow__start_recording`, and OpenCode can show
+`captureflow_start_recording` or group the tools under the server. If only the
+hosted server is connected (it has `start_presentation` but no
+`start_recording`), it cannot open localhost: make a slides-only walkthrough
+and say so. If neither is connected, tell the user how to add it and stop:
+`claude mcp add captureflow -- npx -y @captureflow/mcp` in Claude Code, or
+`opencode mcp add captureflow -- npx -y @captureflow/mcp` in OpenCode.
 
 ## What the user can ask for
 
@@ -38,10 +41,10 @@ Before anything else, say in one or two lines what you are about to record and
 that the link will follow, for example: "Recording a demo of PR #182. It takes
 a few minutes, so keep working and I'll post the link here."
 
-Then, if you can start a background agent (the Agent tool in Claude Code),
-hand it the request and tell it to read this file and follow steps 1 to 5, so
-the user is not blocked while it records. Without background agents, do every
-step yourself.
+Then, if you can start a background subagent (Claude Code's Agent tool or
+OpenCode's subagent tool), hand it the request and tell it to read this file
+and follow steps 1 to 5, so the user is not blocked while it records. Without
+background agents, do every step yourself.
 
 As soon as the background agent has started, always tell the user so, in two
 or three lines: that it is recording in the background, what you asked it to

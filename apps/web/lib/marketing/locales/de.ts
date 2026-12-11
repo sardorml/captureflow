@@ -118,7 +118,7 @@ const messages: Messages = {
   hero: {
     title: "Screen Recorder {bubble}\nfür dich und deine KI-Agenten",
     subtitle:
-      "Nimm Demos, Anleitungen und Walkthroughs selbst mit der {chrome}-Erweiterung auf oder lass {claude}, {chatgpt} oder {cursor} sie für dich aufnehmen. Teile jede Aufnahme als Link, den jeder ansehen kann.",
+      "Nimm Demos, Anleitungen und Walkthroughs selbst mit der {chrome}-Erweiterung auf oder lass {opencode}, {claude}, {chatgpt} oder {cursor} sie für dich aufnehmen. Teile jede Aufnahme als Link, den jeder ansehen kann.",
     ctaLabel: "CaptureFlow kostenlos testen",
     installChrome: "Chrome-Erweiterung installieren",
     installMac: "Für macOS herunterladen",
@@ -281,7 +281,7 @@ const messages: Messages = {
   agents: {
     heading:
       "Oder lass deinen KI-Agenten deine Demos und Anleitungen aufnehmen",
-    worksWith: "Funktioniert mit {claude}, {openai} und {cursor}.",
+    worksWith: "Funktioniert mit {claude}, {openai}, {opencode} und {cursor}.",
     cta: "Anleitung lesen",
     subtitle:
       "Beschreib es in einfachen Worten. Er nimmt einen Browser, deinen Bildschirm oder eine App auf deinem eigenen Computer auf, fügt auf Wunsch Folien und ein Voiceover hinzu und gibt dir einen Link.",
