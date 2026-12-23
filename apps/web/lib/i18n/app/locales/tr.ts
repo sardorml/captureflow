@@ -819,6 +819,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Görseller en fazla 5 MB olabilir",
     backgroundBadType: "PNG, JPEG veya WebP görsel kullan",
     backgroundFailed: "Görsel yüklenemedi. Tekrar dene.",
+    originalNotReady:
+      "Bitir'e bas ve bulanık videonun hazır olmasını bekle, sonra tekrar dene.",
     invalidVisibility: "Geçersiz görünürlük",
     deleteVideoFailed: "Video dosyası silinemedi: {reason}",
     transcriptNotFound: "Transkript bulunamadı",
@@ -903,6 +905,22 @@ const messages: AppMessages = {
       failedDescription:
         "Bağlantı oluşturuldu ama video hiç ulaşmadı. Bağlantıyı bir dakika sonra tekrar deneyin veya yeni bir kayıt yapın.",
       comment: "Yorum yap",
+    },
+    processing: {
+      title: "Bu video işleniyor",
+      description: "Hazır olduğunda burada görünecek.",
+      making: "Bulanık video hazırlanıyor… %{percent}",
+      nowNothing: "Bu bitene kadar izleyiciler videoyu izleyemez.",
+      nowEarlier:
+        "İzleyiciler şimdilik önceki sürümü görüyor. O sürüm de bulanıklaştırdığın her şeyi gizliyor.",
+      keepOpen: "Bu sekmeyi açık tut.",
+      failed: "Bulanık video oluşturulamadı",
+      unsupported:
+        "Bu tarayıcı videoyu oluşturamıyor. Bu sayfayı bilgisayarda Chrome veya Edge ile aç.",
+      limit:
+        "Son bir saatte çok fazla kez oluşturuldu. Daha sonra tekrar dene.",
+      elsewhere: "Bulanık video başka bir sekmede hazırlanıyor",
+      retry: "Tekrar dene",
     },
     upgradeBanner: {
       message:
@@ -1230,6 +1248,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transkript",
         design: "Tasarım",
+        blur: "Efektler",
         camera: "Kamera",
         audio: "Ses",
         details: "Ayrıntılar",
@@ -1237,6 +1256,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Transkripti gizle",
         design: "Tasarımı gizle",
+        blur: "Efektler panelini kapat",
         camera: "Kamerayı gizle",
         audio: "Sesi gizle",
         details: "Ayrıntıları gizle",
@@ -1244,6 +1264,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Transkripti göster",
         design: "Tasarımı göster",
+        blur: "Efektler panelini aç",
         camera: "Kamerayı göster",
         audio: "Sesi göster",
         details: "Ayrıntıları göster",
@@ -1294,6 +1315,55 @@ const messages: AppMessages = {
       padding: "Boşluk",
       corners: "Köşeler",
       shadow: "Gölge",
+    },
+    blur: {
+      title: "Efektler",
+      add: { blur: "Bulanıklık ekle", highlight: "Vurgu ekle" },
+      draw: "Sürükleyerek çiz",
+      hint: "Kutu çizmek için videoda sürükle. Bulanıklık altındakini gizler, vurgu çevresine kenarlık koyar. Ne zaman görüneceğini değiştirmek için zaman çizelgesindeki çubuğu sürükle.",
+      follow: "İçeriği takip et",
+      following: "Takip ediliyor… %{percent}",
+      followFailed: "Bu takip edilemedi, kutu tek yerde kalıyor.",
+      retry: "Tekrar dene",
+      lostHint: {
+        blur: "İçerik burada bulunamadı. Bulanıklık onu son gördüğü yerde kalır ve orası görüntünün dışındaysa hiçbir şeyi gizlemez. Bir anı aç ve kutuyu geri taşı.",
+        highlight:
+          "İçerik burada bulunamadı, vurgu gizlendi. Bir anı aç ve kutuyu geri taşı.",
+      },
+      putBack: "Kutuyu geri getir",
+      playPause: "Oynat veya duraklat",
+      items: { blur: "Bulanıklık {n}", highlight: "Vurgu {n}" },
+      remove: "Sil",
+      kinds: { blur: "Bulanıklık", highlight: "Vurgu" },
+      strength: "Güç",
+      fill: "Dolgu",
+      fillColor: "Dolgu rengi",
+      opacity: "Opaklık",
+      border: "Kenarlık",
+      off: "Kapalı",
+      borderColor: "Kenarlık rengi",
+      borderWidth: "Kalınlık",
+      start: "Başlangıç",
+      end: "Bitiş",
+      here: { start: "Burada başlat", end: "Burada bitir" },
+      hereHint: {
+        start: "Videonun şu an bulunduğu yerde başlat",
+        end: "Videonun şu an bulunduğu yerde bitir",
+      },
+      privacyNote:
+        "Bitir'e bastıktan sonra izleyiciler, bulanık alanların kaldırıldığı yeni bir video görür. Hazır olana kadar videonun işlendiğini görürler. Bulanık metin bazen tahmin edilebildiği için şifrelerde dolguyu %100 kullan. Ses ve transkript gizlenmez, daha önce indirilen kopyalar da geri alınamaz.",
+      original: {
+        kept: "Orijinali yalnızca sen açabilirsin, bu yüzden bulanıklıkları hâlâ değiştirebilir veya kaldırabilirsin.",
+        delete: "Orijinali sil",
+        notReady:
+          "Orijinali silmek için önce Bitir'e bas ve bulanık videonun hazır olmasını bekle.",
+        confirmTitle: "Orijinal video silinsin mi?",
+        confirmBody:
+          "Bu işlem geri alınamaz. Yalnızca bulanık video kalır ve bulanıklıkları artık değiştirilemez veya kaldırılamaz.",
+        cancel: "İptal",
+        deleted:
+          "Orijinal silindi. Önceden eklenen bulanıklıklar videonun parçası oldu ve değiştirilemez.",
+      },
     },
     camera: {
       title: "Kamera",

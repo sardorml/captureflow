@@ -7,6 +7,8 @@ import {
   formatRelativeShort,
   formatTimestamp,
   initials,
+  formatTimestampTenths,
+  parseTimestampInput,
 } from "./format";
 
 describe("formatBytes", () => {
@@ -124,5 +126,22 @@ describe("formatPostedAt", () => {
         timeZone: "America/New_York",
       }),
     ).toBe("Yesterday at 9:00 PM");
+  });
+});
+
+describe("editable timestamps", () => {
+  it("shows tenths of a second", () => {
+    expect(formatTimestampTenths(2552)).toBe("0:02.6");
+    expect(formatTimestampTenths(59_960)).toBe("1:00.0");
+    expect(formatTimestampTenths(3_661_200)).toBe("1:01:01.2");
+  });
+
+  it("reads what people type", () => {
+    expect(parseTimestampInput("2.5")).toBe(2500);
+    expect(parseTimestampInput(" 0:02,5 ")).toBe(2500);
+    expect(parseTimestampInput("1:02:03")).toBe(3_723_000);
+    for (const junk of ["", "abc", "-1", "1:", "1:2:3:4", "1.2:3"]) {
+      expect(parseTimestampInput(junk)).toBeNull();
+    }
   });
 });

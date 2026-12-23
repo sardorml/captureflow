@@ -35,6 +35,9 @@ export type RecordingEditorProps = {
   transcriptStatus: TranscriptStatus;
   transcriptHasEdits: boolean;
   initialState: RecordingState;
+  originalDeleted: boolean;
+  // Viewers have a copy with the saved blurs painted in.
+  canDeleteOriginal: boolean;
   workspaceName: string | null;
   allowPublicLinks: boolean;
   initialTheme: Theme;

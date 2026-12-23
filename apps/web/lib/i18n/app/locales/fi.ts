@@ -812,6 +812,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Kuvan enimmäiskoko on 5 Mt",
     backgroundBadType: "Käytä PNG-, JPEG- tai WebP-kuvaa",
     backgroundFailed: "Kuvaa ei voitu ladata. Yritä uudelleen.",
+    originalNotReady:
+      "Paina Valmis ja odota, että sumennettu video valmistuu. Yritä sitten uudelleen.",
     invalidVisibility: "Virheellinen näkyvyys",
     deleteVideoFailed: "Videotiedoston poisto ei onnistunut: {reason}",
     transcriptNotFound: "Litterointia ei löytynyt",
@@ -899,6 +901,23 @@ const messages: AppMessages = {
       failedDescription:
         "Linkki luotiin, mutta video ei koskaan saapunut. Kokeile linkkiä uudelleen minuutin kuluttua tai tee uusi tallenne.",
       comment: "Kommentoi",
+    },
+    processing: {
+      title: "Videota käsitellään",
+      description: "Se tulee näkyviin tähän, kun se on valmis.",
+      making: "Tehdään sumennettua videota… {percent} %",
+      nowNothing:
+        "Katsojat eivät voi katsoa videota ennen kuin tämä on valmis.",
+      nowEarlier:
+        "Katsojat näkevät toistaiseksi aiemman version. Sekin piilottaa kaiken, minkä sumensit.",
+      keepOpen: "Pidä tämä välilehti auki.",
+      failed: "Sumennettua videota ei voitu tehdä",
+      unsupported:
+        "Tämä selain ei pysty tekemään sitä. Avaa sivu tietokoneella Chromessa tai Edgessä.",
+      limit:
+        "Video on tehty liian monta kertaa viimeisen tunnin aikana. Yritä myöhemmin uudelleen.",
+      elsewhere: "Sumennettua videota tehdään toisessa välilehdessä",
+      retry: "Yritä uudelleen",
     },
     upgradeBanner: {
       message:
@@ -1227,6 +1246,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Litterointi",
         design: "Ulkoasu",
+        blur: "Tehosteet",
         camera: "Kamera",
         audio: "Ääni",
         details: "Tiedot",
@@ -1234,6 +1254,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Piilota litterointi",
         design: "Piilota ulkoasu",
+        blur: "Sulje tehostepaneeli",
         camera: "Piilota kamera",
         audio: "Piilota ääni",
         details: "Piilota tiedot",
@@ -1241,6 +1262,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Näytä litterointi",
         design: "Näytä ulkoasu",
+        blur: "Avaa tehostepaneeli",
         camera: "Näytä kamera",
         audio: "Näytä ääni",
         details: "Näytä tiedot",
@@ -1291,6 +1313,55 @@ const messages: AppMessages = {
       padding: "Reunus",
       corners: "Kulmat",
       shadow: "Varjo",
+    },
+    blur: {
+      title: "Tehosteet",
+      add: { blur: "Lisää sumennus", highlight: "Lisää korostus" },
+      draw: "Piirrä vetämällä",
+      hint: "Piirrä ruutu vetämällä videon päällä. Sumennus piilottaa alla olevan kohdan, korostus piirtää sen ympärille reunuksen. Muuta ajankohtaa vetämällä palkkia aikajanalla.",
+      follow: "Seuraa sisältöä",
+      following: "Seurataan… {percent} %",
+      followFailed: "Seuraaminen ei onnistunut, joten ruutu pysyy paikallaan.",
+      retry: "Yritä uudelleen",
+      lostHint: {
+        blur: "Sisältöä ei löytynyt tässä. Sumennus jää kohtaan, jossa se viimeksi näkyi, eikä peitä mitään, jos kohta on kuvan ulkopuolella. Avaa hetki ja siirrä ruutu takaisin.",
+        highlight:
+          "Sisältöä ei löytynyt tässä, joten korostus on piilotettu. Avaa hetki ja siirrä ruutu takaisin.",
+      },
+      putBack: "Tuo ruutu takaisin",
+      playPause: "Toista tai keskeytä",
+      items: { blur: "Sumennus {n}", highlight: "Korostus {n}" },
+      remove: "Poista",
+      kinds: { blur: "Sumennus", highlight: "Korostus" },
+      strength: "Voimakkuus",
+      fill: "Täyttö",
+      fillColor: "Täyttöväri",
+      opacity: "Peittävyys",
+      border: "Reunus",
+      off: "Pois",
+      borderColor: "Reunuksen väri",
+      borderWidth: "Leveys",
+      start: "Alku",
+      end: "Loppu",
+      here: { start: "Ala tästä", end: "Lopeta tähän" },
+      hereHint: {
+        start: "Ala kohdasta, jossa video on nyt",
+        end: "Lopeta kohtaan, jossa video on nyt",
+      },
+      privacyNote:
+        "Kun painat Valmis, katsojat saavat uuden videon, josta sumennetut alueet on poistettu. Siihen asti he näkevät, että videota käsitellään. Käytä salasanoihin täyttöä 100 %:n peittävyydellä, sillä sumennetun tekstin voi joskus arvata. Ääntä ja litterointia ei piiloteta, eikä jo ladattuja kopioita voi perua.",
+      original: {
+        kept: "Vain sinä voit avata alkuperäisen, joten voit yhä muuttaa tai poistaa sumennuksia.",
+        delete: "Poista alkuperäinen",
+        notReady:
+          "Jos haluat poistaa alkuperäisen, paina ensin Valmis ja odota, että sumennettu video valmistuu.",
+        confirmTitle: "Poistetaanko alkuperäinen video?",
+        confirmBody:
+          "Tätä ei voi kumota. Vain sumennettu video jää jäljelle, eikä sen sumennuksia voi enää muuttaa tai poistaa.",
+        cancel: "Peruuta",
+        deleted:
+          "Alkuperäinen on poistettu. Sitä ennen tehdyt sumennukset ovat osa videota, eikä niitä voi muuttaa.",
+      },
     },
     camera: {
       title: "Kamera",

@@ -816,6 +816,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Las imágenes pueden ocupar hasta 5 MB",
     backgroundBadType: "Usa una imagen PNG, JPEG o WebP",
     backgroundFailed: "No se pudo subir la imagen. Inténtalo de nuevo.",
+    originalNotReady:
+      "Pulsa Finalizar y espera a que esté listo el vídeo desenfocado. Después, inténtalo de nuevo.",
     invalidVisibility: "Visibilidad no válida",
     deleteVideoFailed: "No se pudo eliminar el archivo de video: {reason}",
     transcriptNotFound: "Transcripción no encontrada",
@@ -904,6 +906,22 @@ const messages: AppMessages = {
       failedDescription:
         "El enlace se creó, pero el video nunca llegó. Prueba el enlace de nuevo en un minuto o haz una grabación nueva.",
       comment: "Comentar",
+    },
+    processing: {
+      title: "Este vídeo se está procesando",
+      description: "Aparecerá aquí cuando esté listo.",
+      making: "Creando el vídeo desenfocado… {percent} %",
+      nowNothing: "Nadie más podrá verlo hasta que termine.",
+      nowEarlier:
+        "Por ahora se ve la versión anterior, que también oculta todo lo que has desenfocado.",
+      keepOpen: "Deja esta pestaña abierta.",
+      failed: "No se pudo crear el vídeo desenfocado",
+      unsupported:
+        "Este navegador no puede crearlo. Abre esta página en Chrome o Edge en un ordenador.",
+      limit:
+        "Se ha creado demasiadas veces en la última hora. Inténtalo más tarde.",
+      elsewhere: "El vídeo desenfocado se está creando en otra pestaña",
+      retry: "Reintentar",
     },
     upgradeBanner: {
       message:
@@ -1235,6 +1253,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transcripción",
         design: "Diseño",
+        blur: "Efectos",
         camera: "Cámara",
         audio: "Sonido",
         details: "Detalles",
@@ -1242,6 +1261,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Ocultar transcripción",
         design: "Ocultar diseño",
+        blur: "Cerrar el panel Efectos",
         camera: "Ocultar cámara",
         audio: "Ocultar sonido",
         details: "Ocultar detalles",
@@ -1249,6 +1269,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Mostrar transcripción",
         design: "Mostrar diseño",
+        blur: "Abrir el panel Efectos",
         camera: "Mostrar cámara",
         audio: "Mostrar sonido",
         details: "Mostrar detalles",
@@ -1299,6 +1320,56 @@ const messages: AppMessages = {
       padding: "Margen",
       corners: "Esquinas",
       shadow: "Sombra",
+    },
+    blur: {
+      title: "Efectos",
+      add: { blur: "Añadir desenfoque", highlight: "Añadir resaltado" },
+      draw: "Arrastra para dibujar",
+      hint: "Arrastra sobre el vídeo para dibujar un recuadro. Un desenfoque oculta lo que hay debajo y un resaltado le pone un borde alrededor. Arrastra su barra en la línea de tiempo para cambiar cuándo aparece.",
+      follow: "Seguir el contenido",
+      following: "Siguiendo… {percent} %",
+      followFailed:
+        "No se pudo seguir, así que el recuadro se queda en un sitio.",
+      retry: "Reintentar",
+      lostHint: {
+        blur: "Aquí no se encontró el contenido. El desenfoque se queda donde lo vio por última vez y no oculta nada si eso está fuera de la imagen. Abre un momento y vuelve a colocar el recuadro.",
+        highlight:
+          "Aquí no se encontró el contenido, así que el resaltado está oculto. Abre un momento y vuelve a colocar el recuadro.",
+      },
+      putBack: "Volver a colocar el recuadro",
+      playPause: "Reproducir o pausar",
+      items: { blur: "Desenfoque {n}", highlight: "Resaltado {n}" },
+      remove: "Eliminar",
+      kinds: { blur: "Desenfoque", highlight: "Resaltado" },
+      strength: "Intensidad",
+      fill: "Relleno",
+      fillColor: "Color de relleno",
+      opacity: "Opacidad",
+      border: "Borde",
+      off: "No",
+      borderColor: "Color del borde",
+      borderWidth: "Grosor",
+      start: "Inicio",
+      end: "Fin",
+      here: { start: "Empezar aquí", end: "Terminar aquí" },
+      hereHint: {
+        start: "Empezar en el momento en que está el vídeo ahora",
+        end: "Terminar en el momento en que está el vídeo ahora",
+      },
+      privacyNote:
+        "Al pulsar Finalizar, quienes lo vean reciben un vídeo nuevo sin las zonas desenfocadas. Hasta que esté listo, verán que se está procesando. Para contraseñas, activa el relleno al 100 %, porque a veces se puede adivinar un texto desenfocado. El sonido y la transcripción no se ocultan, y las copias ya descargadas no se pueden recuperar.",
+      original: {
+        kept: "Solo tú puedes abrir el original, así que aún puedes cambiar o quitar los desenfoques.",
+        delete: "Eliminar el original",
+        notReady:
+          "Para eliminar el original, pulsa antes Finalizar y espera a que esté listo el vídeo desenfocado.",
+        confirmTitle: "¿Eliminar el vídeo original?",
+        confirmBody:
+          "Esta acción no se puede deshacer. Solo quedará el vídeo desenfocado, y sus desenfoques ya no se podrán cambiar ni quitar.",
+        cancel: "Cancelar",
+        deleted:
+          "El original se eliminó. Los desenfoques anteriores forman parte del vídeo y no se pueden cambiar.",
+      },
     },
     camera: {
       title: "Cámara",

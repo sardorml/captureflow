@@ -25,6 +25,8 @@ import {
   recordingWallpaperUrl,
   type RecordingConfig,
 } from "@/lib/recording-config";
+import { createBlurPainter } from "@/lib/recording/blur-canvas";
+import type { RecordingBlur } from "@/lib/recording/blurs";
 import {
   bubbleRect,
   coverRect,
@@ -179,6 +181,7 @@ export async function renderEditedVideo(
         )
       : null;
 
+    const blurred = config.blurs.length ? blurredFrame(config.blurs) : null;
     let lastMain: WrappedCanvas | null = null;
     let lastCam: WrappedCanvas | null = null;
     let index = 0;
@@ -190,7 +193,13 @@ export async function renderEditedVideo(
         if (camFrames) lastCam = (await camFrames.next()).value ?? lastCam;
         paintBackground(ctx);
         if (framed) drawShadow(ctx, layout.rect, radius, shadow);
-        if (lastMain) screen.draw(ctx, lastMain.canvas, "contain");
+        if (lastMain) {
+          const ms = sourceTimeAt(index / FPS, segments) * 1000;
+          const frame =
+            blurred?.(lastMain.canvas, ms, lastMain.timestamp * 1000) ??
+            lastMain.canvas;
+          screen.draw(ctx, frame, "contain");
+        }
         if (bubble && lastCam) bubble.draw(ctx, lastCam.canvas, "cover");
         await videoSource.add(index / FPS, 1 / FPS);
         onProgress(index / frameCount);
@@ -362,6 +371,26 @@ function maskedLayer(rect: Rect, shape: number | "circle") {
       lctx.drawImage(mask, 0, 0);
       ctx.drawImage(layer, rect.x, rect.y);
     },
+  };
+}
+
+// A copy, since the sink can hand the same decoded canvas out again.
+function blurredFrame(blurs: readonly RecordingBlur[]) {
+  const copy = new OffscreenCanvas(1, 1);
+  const ctx = copy.getContext("2d")!;
+  const paint = createBlurPainter();
+  return (
+    src: OffscreenCanvas | HTMLCanvasElement,
+    ms: number,
+    frameMs: number,
+  ): OffscreenCanvas => {
+    if (copy.width !== src.width || copy.height !== src.height) {
+      copy.width = src.width;
+      copy.height = src.height;
+    }
+    ctx.drawImage(src, 0, 0);
+    paint(ctx, blurs, ms, frameMs);
+    return copy;
   };
 }
 

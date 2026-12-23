@@ -20,7 +20,7 @@ import {
   type VerifiedSession,
 } from "@/lib/recording/verify-session";
 import { canViewResource } from "@/lib/visibility";
-import type { RecordingVisibility } from "@/lib/recording/types";
+import type { RecordingRow, RecordingVisibility } from "@/lib/recording/types";
 import {
   posterMimeOf,
   backgroundImageUrlFor,
@@ -28,6 +28,8 @@ import {
   viewerMediaUrl,
   withVersion,
 } from "@/lib/recording/media-url";
+import { mediaKeyOf, viewerRecording } from "@/lib/recording/safe-copy";
+import { safeStatusOf } from "@/lib/recording/safe-job";
 import { parseRecordingConfigJson } from "@/lib/recording-config";
 import { parseSummaryChaptersJson } from "@/lib/recording/summary-chapters";
 import { isValidSlug } from "@/lib/recording/slug";
@@ -38,6 +40,7 @@ import { fmt } from "@/lib/i18n/format";
 import {
   APP_WEB_SITE_URL,
   PRODUCT_NAME,
+  RECORDING_SITE_URL,
   embedUrlFor,
   viewUrlFor,
 } from "@/lib/site";
@@ -50,6 +53,7 @@ import {
 import { getWorkspaceForUpload } from "@/lib/recording/quota";
 import { AuthSync } from "./AuthSync";
 import { PendingRecording } from "./PendingRecording";
+import { SafeCopyMaker } from "./SafeCopyMaker";
 import { RequestAccess } from "./RequestAccess";
 import { SessionLoadingShell } from "./SessionLoadingShell";
 import { AuthPrompt } from "./AuthPrompt";
@@ -109,38 +113,52 @@ export async function generateMetadata({
         product: PRODUCT_NAME,
       })
     : fmt(meta.description, { product: PRODUCT_NAME });
-  const [videoUrlRaw, posterUrlRaw] = await Promise.all([
-    viewerMediaUrl(row, row.storageKey),
-    row.posterKey
-      ? viewerMediaUrl(row, row.posterKey)
-      : Promise.resolve(undefined),
-  ]);
-  // Content-version query so a post-finalize mutation of the same R2 key
-  // (e.g. poster regeneration) yields a distinct URL and bypasses caching.
-  const videoUrl = withVersion(videoUrlRaw, row.sizeBytes);
-  const posterUrl = posterUrlRaw
-    ? withVersion(posterUrlRaw, row.sizeBytes)
-    : undefined;
-  const pageUrl = viewUrlFor(id);
-
-  // Facebook/Instagram skip the image without explicit og:image dimensions.
-  const framed = await shareImageLinkFor(row);
-  const imageUrl = framed?.url ?? posterUrl;
-  const posterType = framed ? "image/jpeg" : posterMimeOf(row.posterKey);
-  const imageWidth = framed?.width ?? row.width ?? 1280;
-  const imageHeight = framed?.height ?? row.height ?? 720;
-
-  return {
+  const page = {
     title,
     description,
     // noindex: user-generated recordings must never surface in organic search.
     robots: { index: false, follow: false },
+  };
+  const openGraph = {
+    type: "video.other" as const,
+    url: viewUrlFor(id),
+    title,
+    description,
+    siteName: PRODUCT_NAME,
+  };
+  const media = viewerRecording(row);
+  if (!media) {
+    return {
+      ...page,
+      openGraph,
+      twitter: { card: "summary", title, description },
+    };
+  }
+
+  const [videoUrlRaw, posterUrlRaw] = await Promise.all([
+    viewerMediaUrl(media, mediaKeyOf(media)),
+    media.posterKey
+      ? viewerMediaUrl(media, media.posterKey)
+      : Promise.resolve(undefined),
+  ]);
+  // Content-version query so a post-finalize mutation of the same R2 key
+  // (e.g. poster regeneration) yields a distinct URL and bypasses caching.
+  const versioned = (url: string) =>
+    new URL(withVersion(url, media.sizeBytes), RECORDING_SITE_URL).href;
+  const videoUrl = versioned(videoUrlRaw);
+  const posterUrl = posterUrlRaw ? versioned(posterUrlRaw) : undefined;
+
+  // Facebook/Instagram skip the image without explicit og:image dimensions.
+  const framed = await shareImageLinkFor(media);
+  const imageUrl = framed?.url ?? posterUrl;
+  const posterType = framed ? "image/jpeg" : posterMimeOf(media.posterKey);
+  const imageWidth = framed?.width ?? row.width ?? 1280;
+  const imageHeight = framed?.height ?? row.height ?? 720;
+
+  return {
+    ...page,
     openGraph: {
-      type: "video.other",
-      url: pageUrl,
-      title,
-      description,
-      siteName: PRODUCT_NAME,
+      ...openGraph,
       images: imageUrl
         ? [
             {
@@ -204,52 +222,13 @@ export default async function RecordingPage({
   // and the loading shell polls /api/r/state to reload on flip.
   if (row.state === "pending") {
     const pendingVisitor = await verifySession(cookieHeader);
-    const visitor = pendingVisitor === "unknown" ? null : pendingVisitor;
-    const isOwner = !!(visitor && row.userId && visitor.userId === row.userId);
-    const [ownerName, workspaceRow, env] = await Promise.all([
-      row.userId ? getOwnerName(row.userId) : Promise.resolve(null),
-      row.workspaceId
-        ? getWorkspaceForUpload(row.workspaceId)
-        : Promise.resolve(null),
-      getAppWebEnv(),
-    ]);
     return (
-      <div className="flex min-h-screen flex-col bg-panel text-fg lg:h-screen lg:overflow-hidden">
-        <RecordingNav
-          slug={id}
-          title={row.title ?? PRODUCT_NAME}
-          visitor={visitor}
-          theme={theme}
-          themePreference={themePreference}
-          selfHosted={isSelfHosted(env)}
-          loginUrl={loginUrlFor(id)}
-          visibility={row.visibility}
-          isOwner={isOwner}
-          workspaceName={workspaceRow?.name ?? null}
-          allowPublicLinks={workspaceRow?.allow_public_links ?? true}
-        />
-        <PendingRecording
-          slug={id}
-          titleLine={row.title ?? PRODUCT_NAME}
-          ownerName={ownerName}
-          createdAt={row.createdAt}
-          viewCount={row.viewCount}
-          isOwner={isOwner}
-          viewer={
-            visitor
-              ? {
-                  userId: visitor.userId,
-                  name: visitor.name,
-                  email: visitor.email,
-                  image: visitor.image,
-                }
-              : null
-          }
-          width={row.width ?? null}
-          height={row.height ?? null}
-          generated={row.client === "agent"}
-        />
-      </div>
+      <WaitingPage
+        row={row}
+        visitor={pendingVisitor === "unknown" ? null : pendingVisitor}
+        theme={theme}
+        themePreference={themePreference}
+      />
     );
   }
   if (row.state !== "ready") notFound();
@@ -284,6 +263,20 @@ export default async function RecordingPage({
     }
   }
 
+  const media = viewerRecording(row);
+  const safe = safeStatusOf(row);
+  if (!media) {
+    return (
+      <WaitingPage
+        row={row}
+        visitor={visitor}
+        theme={theme}
+        themePreference={themePreference}
+        processing={{ failed: safe.failed }}
+      />
+    );
+  }
+
   const isOwner = !!(visitor && row.userId && visitor.userId === row.userId);
   // The owner's own visits are not views.
   void (
@@ -305,9 +298,9 @@ export default async function RecordingPage({
     viewers,
     freePlanUsage,
   ] = await Promise.all([
-    viewerMediaUrl(row, row.storageKey),
-    row.posterKey
-      ? viewerMediaUrl(row, row.posterKey)
+    viewerMediaUrl(media, mediaKeyOf(media)),
+    media.posterKey
+      ? viewerMediaUrl(media, media.posterKey)
       : Promise.resolve(undefined),
     listReactions(id),
     listComments(id),
@@ -322,19 +315,19 @@ export default async function RecordingPage({
       ? getFreePlanUsage(visitor).catch(() => null)
       : Promise.resolve(null),
   ]);
-  const recordingConfig = parseRecordingConfigJson(row.configJson);
+  const recordingConfig = parseRecordingConfigJson(media.configJson);
   const [backgroundImageUrl, exportSources] = await Promise.all([
     backgroundImageUrlFor(row, recordingConfig.background),
     isOwner
-      ? exportSourcesFor(row, recordingConfig.background)
+      ? exportSourcesFor(media, recordingConfig.background)
       : Promise.resolve(null),
   ]);
   const summaryChapters = parseSummaryChaptersJson(row.summaryChaptersJson);
   const { transcript, status: transcriptStatus } =
     resolveTranscript(transcriptRow);
-  const videoUrl = withVersion(videoUrlRaw, row.sizeBytes);
+  const videoUrl = withVersion(videoUrlRaw, media.sizeBytes);
   const posterUrl = posterUrlRaw
-    ? withVersion(posterUrlRaw, row.sizeBytes)
+    ? withVersion(posterUrlRaw, media.sizeBytes)
     : undefined;
   const webcamUrl =
     webcamUrlRaw && row.webcamSizeBytes > 0
@@ -378,12 +371,15 @@ export default async function RecordingPage({
         workspaceName={workspaceName}
         allowPublicLinks={allowPublicLinks}
       />
+      {isOwner && safe.state === "outdated" && (
+        <SafeCopyMaker slug={id} failed={safe.failed} variant="bar" />
+      )}
       <RecordingViewer
         slug={id}
         startAtSeconds={startAtSeconds}
         videoUrl={videoUrl}
         posterUrl={posterUrl}
-        posterBlur={row.posterBlur}
+        posterBlur={media.posterBlur}
         webcamUrl={webcamUrl}
         serverDurationMs={row.durationMs}
         serverWidth={row.width}
@@ -415,6 +411,69 @@ export default async function RecordingPage({
         initialTranscript={transcript}
         initialTranscriptStatus={transcriptStatus}
         editUrl={editUrl}
+      />
+    </div>
+  );
+}
+
+// The share page before there is a video a viewer may watch.
+async function WaitingPage({
+  row,
+  visitor,
+  theme,
+  themePreference,
+  processing,
+}: {
+  row: RecordingRow;
+  visitor: VerifiedSession | null;
+  theme: ReturnType<typeof readThemeFromCookieHeader>;
+  themePreference: ReturnType<typeof readThemePreferenceFromCookieHeader>;
+  processing?: { failed: boolean };
+}) {
+  const isOwner = !!(visitor && row.userId && visitor.userId === row.userId);
+  const [ownerName, workspaceRow, env] = await Promise.all([
+    row.userId ? getOwnerName(row.userId) : Promise.resolve(null),
+    row.workspaceId
+      ? getWorkspaceForUpload(row.workspaceId)
+      : Promise.resolve(null),
+    getAppWebEnv(),
+  ]);
+  return (
+    <div className="flex min-h-screen flex-col bg-panel text-fg lg:h-screen lg:overflow-hidden">
+      <RecordingNav
+        slug={row.slug}
+        title={row.title ?? PRODUCT_NAME}
+        visitor={visitor}
+        theme={theme}
+        themePreference={themePreference}
+        selfHosted={isSelfHosted(env)}
+        loginUrl={loginUrlFor(row.slug)}
+        visibility={row.visibility}
+        isOwner={isOwner}
+        workspaceName={workspaceRow?.name ?? null}
+        allowPublicLinks={workspaceRow?.allow_public_links ?? true}
+      />
+      <PendingRecording
+        slug={row.slug}
+        titleLine={row.title ?? PRODUCT_NAME}
+        ownerName={ownerName}
+        createdAt={row.createdAt}
+        viewCount={row.viewCount}
+        isOwner={isOwner}
+        viewer={
+          visitor
+            ? {
+                userId: visitor.userId,
+                name: visitor.name,
+                email: visitor.email,
+                image: visitor.image,
+              }
+            : null
+        }
+        width={row.width ?? null}
+        height={row.height ?? null}
+        generated={row.client === "agent"}
+        processing={processing}
       />
     </div>
   );

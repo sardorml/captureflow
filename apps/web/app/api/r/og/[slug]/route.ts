@@ -2,6 +2,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getRecording } from "@/lib/recording/db";
+import { viewerRecording } from "@/lib/recording/safe-copy";
 import { isValidSlug } from "@/lib/recording/slug";
 import { getCloudflareEnv } from "@/lib/recording/cf-env";
 import { shareImageLinkFor } from "@/lib/recording/share-image-link";
@@ -26,7 +27,8 @@ export async function GET(
 ) {
   const { slug } = await params;
   if (!isValidSlug(slug)) return notFound();
-  const row = await getRecording(slug);
+  const found = await getRecording(slug);
+  const row = found && viewerRecording(found);
   if (!row) return notFound();
   const link = await shareImageLinkFor(row);
   if (!link || !row.posterKey) return notFound();
@@ -47,6 +49,7 @@ export async function GET(
   const bytes = composeShareImage({
     poster,
     frame: link.config,
+    blurs: link.config.blurs,
     backgroundImage: await loadBackground(req, bucket, link.config.background),
     width: link.width,
     height: link.height,

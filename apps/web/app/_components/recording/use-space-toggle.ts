@@ -12,7 +12,7 @@ const CLAIMS_SPACE =
 // way it does inside the player, so clicking away from it does not lose the
 // shortcut.
 export function useSpaceTogglesPlayback(
-  playerRef: RefObject<RecordingPlayerHandle | null>,
+  playerRef: RefObject<Pick<RecordingPlayerHandle, "togglePlay"> | null>,
 ): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {

@@ -27,6 +27,12 @@ import {
 } from "@/lib/recording/cuts";
 import { fmt } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
+import {
+  BLUR_ROW_PX,
+  EditorBlurLane,
+  blurLaneRows,
+  type EditorBlurLaneProps,
+} from "./EditorBlurLane";
 import { EditorWaveform } from "./EditorWaveform";
 import { useWaveform } from "./use-waveform";
 
@@ -43,6 +49,7 @@ type Props = {
   onCutsChange?: (cuts: RecordingCut[]) => void;
   onTrimPreview?: (preview: TrimPreview | null) => void;
   onHoverMs?: (ms: number | null) => void;
+  blur: EditorBlurLaneProps;
 };
 
 export type TrimPreview = { cuts: RecordingCut[]; edgeMs: number };
@@ -56,6 +63,9 @@ const SPLIT_MERGE_MS = 50;
 // A press that travels further than this is a scrub, not a segment pick.
 const PICK_SLOP_PX = 3;
 const TRIM_KEY_STEP_MS = 250;
+const TIMELINE_PX = 160;
+// More rows than this scroll.
+const MAX_BLUR_ROWS = 3;
 const PLAYHEAD_GLIDE_MS = 180;
 
 export function EditorTimeline({
@@ -71,6 +81,7 @@ export function EditorTimeline({
   onCutsChange,
   onTrimPreview,
   onHoverMs,
+  blur,
 }: Props) {
   const t = useAppMessages().recordingEditor.timeline;
   const [showWaveform, setShowWaveform] = useState(true);
@@ -336,10 +347,16 @@ export function EditorTimeline({
   return (
     <div
       data-timeline
-      className={cn(
-        "flex shrink-0 flex-col border-t border-line bg-panel",
-        showWaveform && "h-40",
-      )}
+      className="flex shrink-0 flex-col border-t border-line bg-panel"
+      style={
+        showWaveform
+          ? {
+              height:
+                TIMELINE_PX +
+                Math.min(MAX_BLUR_ROWS, blurLaneRows(blur.blurs)) * BLUR_ROW_PX,
+            }
+          : undefined
+      }
     >
       <div
         className={cn(
@@ -419,9 +436,12 @@ export function EditorTimeline({
       {showWaveform ? (
         <div
           ref={scrollRef}
-          className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden px-4 pb-3"
+          className="min-h-0 flex-1 overflow-x-auto overflow-y-auto px-4 pb-3"
         >
-          <div className="relative h-full" style={{ width: `${zoom * 100}%` }}>
+          <div
+            className="relative min-h-full"
+            style={{ width: `${zoom * 100}%` }}
+          >
             <div
               onPointerDown={scrubFrom(false)}
               className="relative h-6 cursor-pointer touch-none text-[11px] text-fg-muted tabular-nums select-none"
@@ -573,6 +593,8 @@ export function EditorTimeline({
                   ))
                 : null}
             </div>
+
+            <EditorBlurLane {...blur} totalMs={totalMs} />
 
             {/* Live playhead, mirrored from the player, from the ruler down. */}
             <div

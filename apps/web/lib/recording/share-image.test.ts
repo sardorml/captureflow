@@ -9,6 +9,7 @@ import {
   shareImageVersion,
   type Rgba,
 } from "./share-image";
+import { DEFAULT_BLUR_STYLES } from "./blurs";
 
 function solid(
   width: number,
@@ -55,6 +56,7 @@ describe("share image", () => {
     const jpeg = composeShareImage({
       poster: solid(160, 90, [255, 255, 255]),
       frame: { background: "#ff0000", padding: 10, radius: 100, shadow: 0 },
+      blurs: [],
       backgroundImage: null,
       width: 160,
       height: 90,
@@ -71,6 +73,7 @@ describe("share image", () => {
     const jpeg = composeShareImage({
       poster: solid(8, 8, [255, 255, 255]),
       frame: { background: "#ff0000", padding: 0, radius: 0, shadow: 0 },
+      blurs: [],
       backgroundImage: null,
       width: 160,
       height: 90,
@@ -87,6 +90,7 @@ describe("share image", () => {
       width: 1280,
       height: 720,
       frame: { background: "violet", padding: 4, radius: 8, shadow: 50 },
+      blurs: [],
     };
     const a = await shareImageVersion(base);
     expect(a).toMatch(/^[0-9a-f]{16}$/);
@@ -94,6 +98,144 @@ describe("share image", () => {
     expect(
       await shareImageVersion({ ...base, frame: { ...base.frame, radius: 9 } }),
     ).not.toBe(a);
+  });
+
+  it("blurs its boxes and nothing around them", () => {
+    const poster = solid(160, 90, [255, 255, 255]);
+    for (let y = 0; y < 90; y++) {
+      for (let x = 0; x < 160; x++) {
+        if ((x >> 1) % 2) poster.data.set([0, 0, 0], (y * 160 + x) * 4);
+      }
+    }
+    const blur = {
+      ...DEFAULT_BLUR_STYLES.blur,
+      id: "a",
+      kind: "blur" as const,
+      x: 0,
+      y: 0,
+      width: 0.5,
+      height: 1,
+      startMs: 5000,
+      endMs: 6000,
+      strength: 100,
+    };
+    const out = decodeJpeg(
+      composeShareImage({
+        poster,
+        frame: { background: "transparent", padding: 0, radius: 0, shadow: 0 },
+        blurs: [blur],
+        backgroundImage: null,
+        width: 160,
+        height: 90,
+      }),
+    )!;
+    const contrast = (x0: number) => {
+      const row = Array.from({ length: 24 }, (_, i) => at(out, x0 + i, 45)[0]!);
+      return Math.max(...row) - Math.min(...row);
+    };
+    expect(contrast(24)).toBeLessThan(40);
+    expect(contrast(112)).toBeGreaterThan(180);
+  });
+
+  it("covers with a fill, its border on top", () => {
+    const filled = {
+      ...DEFAULT_BLUR_STYLES.blur,
+      id: "a",
+      kind: "blur" as const,
+      filled: true,
+      x: 0.25,
+      y: 0.25,
+      width: 0.5,
+      height: 0.5,
+      startMs: 5000,
+      endMs: 6000,
+      fill: "#ff0000",
+      border: true,
+      borderColor: "#0000ff",
+      borderWidth: 20,
+      radius: 100,
+    };
+    const out = decodeJpeg(
+      composeShareImage({
+        poster: solid(800, 450, [255, 255, 255]),
+        frame: { background: "transparent", padding: 0, radius: 0, shadow: 0 },
+        blurs: [filled],
+        backgroundImage: null,
+        width: 800,
+        height: 450,
+      }),
+    )!;
+    const near = (x: number, y: number, want: number[]) =>
+      at(out, x, y).forEach((v, i) => {
+        if (i < 3) expect(Math.abs(v - want[i]!)).toBeLessThan(25);
+      });
+    near(400, 225, [255, 0, 0]);
+    near(400, 120, [0, 0, 255]);
+    near(204, 117, [255, 255, 255]);
+    near(100, 225, [255, 255, 255]);
+  });
+
+  it("only draws the border of a highlight", () => {
+    const highlight = {
+      ...DEFAULT_BLUR_STYLES.highlight,
+      id: "a",
+      kind: "highlight" as const,
+      x: 0.25,
+      y: 0.25,
+      width: 0.5,
+      height: 0.5,
+      startMs: 0,
+      endMs: 1000,
+      borderColor: "#0000ff",
+      borderWidth: 20,
+    };
+    const poster = solid(800, 450, [255, 255, 255]);
+    for (let y = 200; y < 250; y++) {
+      for (let x = 380; x < 420; x++) {
+        poster.data.set([0, 0, 0], (y * 800 + x) * 4);
+      }
+    }
+    const out = decodeJpeg(
+      composeShareImage({
+        poster,
+        frame: { background: "transparent", padding: 0, radius: 0, shadow: 0 },
+        blurs: [highlight],
+        backgroundImage: null,
+        width: 800,
+        height: 450,
+      }),
+    )!;
+    expect(at(out, 208, 225)[2]).toBeGreaterThan(200);
+    expect(at(out, 208, 225)[0]).toBeLessThan(40);
+    expect(at(out, 300, 225)[0]).toBeGreaterThan(230);
+    expect(at(out, 400, 225)[0]).toBeLessThan(25);
+    expect(at(out, 100, 225)[0]).toBeGreaterThan(230);
+  });
+
+  it("changes version when a blur is added", async () => {
+    const base = {
+      posterKey: "posters/a.jpg",
+      posterThumbKey: null,
+      sizeBytes: 1,
+      width: 1280,
+      height: 720,
+      frame: { background: "violet", padding: 4, radius: 8, shadow: 50 },
+    };
+    const blur = {
+      ...DEFAULT_BLUR_STYLES.blur,
+      id: "a",
+      kind: "blur" as const,
+      x: 0,
+      y: 0,
+      width: 1,
+      height: 1,
+      startMs: 0,
+      endMs: 1,
+      strength: 1,
+    };
+    expect(await shareImageVersion({ ...base, blurs: [] })).not.toBe(
+      await shareImageVersion({ ...base, blurs: [blur] }),
+    );
   });
 
   it("parses short and long hex", () => {

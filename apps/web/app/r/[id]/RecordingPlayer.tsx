@@ -29,11 +29,13 @@ import {
   type RecordingFrame,
   sizeStyleForAspect,
 } from "../../_components/recording/layout";
+import { BlurLayer } from "../../_components/recording/BlurLayer";
 import { PosterLayer } from "../../_components/recording/PosterLayer";
 import { useAppMessages } from "@/components/app-i18n-provider";
 import { withSplitLoaded } from "@/components/dev/split-loaded";
 import type { AppMessages } from "@/lib/i18n/app/messages";
 import type { RecordingConfig } from "@/lib/recording-config";
+import type { RecordingBlur } from "@/lib/recording/blurs";
 import { DEFAULT_REACTIONS, reactionColor } from "@/lib/recording/reactions";
 import { cn } from "@/lib/utils";
 import type { RecordingChapter } from "@/lib/recording/summary-chapters";
@@ -93,6 +95,8 @@ type ShellProps = {
   posterUrl?: string;
   posterBlur?: string | null;
   frame: RecordingFrame;
+  blurs: readonly RecordingBlur[];
+  aspect: number;
   sizeStyle: CSSProperties;
   compact: boolean;
   className?: string;
@@ -137,6 +141,8 @@ function PlayerShell({
   posterUrl,
   posterBlur,
   frame,
+  blurs,
+  aspect,
   sizeStyle,
   compact,
   className,
@@ -164,6 +170,7 @@ function PlayerShell({
           {posterUrl ? (
             <PosterLayer posterUrl={posterUrl} posterBlur={posterBlur} />
           ) : null}
+          <BlurLayer blurs={blurs} aspect={aspect} />
           <span
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center"
@@ -323,6 +330,7 @@ export function RecordingPlayer({
       ) : null}
     </div>
   );
+  const aspect = aspectFromPlaceholder(serverWidth, serverHeight);
   const shell: ShellProps = {
     posterUrl,
     posterBlur,
@@ -333,10 +341,9 @@ export function RecordingPlayer({
       shadow: config.shadow,
       imageUrl: backgroundImageUrl ?? null,
     },
-    sizeStyle: sizeStyleForAspect(
-      aspectFromPlaceholder(serverWidth, serverHeight),
-      landscapeMaxHeightCss,
-    ),
+    blurs: config.blurs,
+    aspect,
+    sizeStyle: sizeStyleForAspect(aspect, landscapeMaxHeightCss),
     compact: embedded,
     className,
     below,

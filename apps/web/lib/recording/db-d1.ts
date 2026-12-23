@@ -51,6 +51,12 @@ type D1Row = {
   config_json: string | null;
   summary_chapters_json: string | null;
   capture_json: string | null;
+  source_key: string | null;
+  originals_id: string | null;
+  hide_due_at: number | null;
+  safe_copy_json: string | null;
+  safe_job_json: string | null;
+  original_deleted_at: number | null;
 };
 
 type D1ReactionRow = {
@@ -117,6 +123,12 @@ function rowFromD1(r: D1Row): RecordingRow {
     configJson: r.config_json ?? null,
     summaryChaptersJson: r.summary_chapters_json ?? null,
     captureJson: r.capture_json ?? null,
+    sourceKey: r.source_key ?? null,
+    originalsId: r.originals_id ?? null,
+    hideDueAt: r.hide_due_at ?? null,
+    safeCopyJson: r.safe_copy_json ?? null,
+    safeJobJson: r.safe_job_json ?? null,
+    originalDeletedAt: r.original_deleted_at ?? null,
   };
 }
 
@@ -204,7 +216,8 @@ const COLUMNS_SELECT =
   "size_bytes, duration_ms, width, height, source, preset, client, capture_source, quality, " +
   "created_at, last_viewed_at, view_count, title, state, user_id, workspace_id, visibility, " +
   "webcam_storage_key, webcam_upload_id, webcam_size_bytes, webcam_state, " +
-  "config_json, summary_chapters_json, capture_json";
+  "config_json, summary_chapters_json, capture_json, source_key, originals_id, " +
+  "hide_due_at, safe_copy_json, safe_job_json, original_deleted_at";
 
 export function createD1Db(d1: D1Database): RecordingDb {
   /*
@@ -490,6 +503,7 @@ export function createD1Db(d1: D1Database): RecordingDb {
         configJson: "config_json",
         summaryChaptersJson: "summary_chapters_json",
         captureJson: "capture_json",
+        safeJobJson: "safe_job_json",
       };
       let placeholder = 1;
       for (const key of Object.keys(patch) as (keyof RecordingRow)[]) {

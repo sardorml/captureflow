@@ -8,6 +8,8 @@
  * the cron bundle can't resolve @opennextjs/cloudflare.
  */
 
+import { parseSafeCopy } from "./safe-copy";
+
 export type PurgeEnv = {
   DB: D1Database;
   CLOUDFLARE_ZONE_ID?: string;
@@ -20,6 +22,8 @@ export type CachedMedia = {
   sizeBytes: number;
   webcamStorageKey: string | null;
   webcamSizeBytes: number;
+  sourceKey?: string | null;
+  safeCopyJson?: string | null;
 };
 
 const DEFAULT_BASE = "https://cdn.captureflow.dev";
@@ -37,6 +41,13 @@ export function cachedMediaUrls(base: string, row: CachedMedia): string[] {
   };
   add(row.storageKey, row.sizeBytes);
   add(row.webcamStorageKey, row.webcamSizeBytes);
+  add(row.sourceKey ?? null, row.sizeBytes);
+  const copy = parseSafeCopy(row.safeCopyJson);
+  if (copy) {
+    add(copy.key, copy.sizeBytes);
+    add(copy.posterKey, copy.sizeBytes);
+    add(copy.thumbKey, 0);
+  }
   return urls;
 }
 
@@ -88,18 +99,46 @@ export async function purgeRecordingMedia(
   row: CachedMedia,
   fetchImpl: typeof fetch = fetch,
 ): Promise<void> {
-  if (!canPurge(env)) return;
-  const urls = cachedMediaUrls(env.R2_PUBLIC_BASE_URL ?? DEFAULT_BASE, row);
-  if (await purge(env, urls, fetchImpl)) return;
-  console.error(`[cdn] purge failed, queued for retry: ${urls[0]}`);
-  const now = Date.now();
-  await env.DB.batch(
-    urls.map((url) =>
-      env.DB.prepare(
-        "INSERT INTO cdn_purge_queue (url, created_at) VALUES (?, ?) ON CONFLICT (url) DO NOTHING",
-      ).bind(url, now),
-    ),
+  await purgeAll(
+    env,
+    cachedMediaUrls(env.R2_PUBLIC_BASE_URL ?? DEFAULT_BASE, row),
+    fetchImpl,
   );
+}
+
+// The same for files of a recording that stays, under every address they had.
+export async function purgeUrls(
+  env: PurgeEnv,
+  files: readonly { key: string; sizeBytes: number }[],
+  fetchImpl: typeof fetch = fetch,
+): Promise<void> {
+  const base = env.R2_PUBLIC_BASE_URL ?? DEFAULT_BASE;
+  const urls = files.flatMap(({ key, sizeBytes }) => [
+    `${base}/${key}`,
+    ...(sizeBytes > 0 ? [`${base}/${key}?v=${sizeBytes}`] : []),
+  ]);
+  await purgeAll(env, urls, fetchImpl);
+}
+
+async function purgeAll(
+  env: PurgeEnv,
+  all: string[],
+  fetchImpl: typeof fetch,
+): Promise<void> {
+  if (!canPurge(env)) return;
+  for (let i = 0; i < all.length; i += PURGE_BATCH) {
+    const urls = all.slice(i, i + PURGE_BATCH);
+    if (await purge(env, urls, fetchImpl)) continue;
+    console.error(`[cdn] purge failed, queued for retry: ${urls[0]}`);
+    const now = Date.now();
+    await env.DB.batch(
+      urls.map((url) =>
+        env.DB.prepare(
+          "INSERT INTO cdn_purge_queue (url, created_at) VALUES (?, ?) ON CONFLICT (url) DO NOTHING",
+        ).bind(url, now),
+      ),
+    );
+  }
 }
 
 export async function retryQueuedPurges(

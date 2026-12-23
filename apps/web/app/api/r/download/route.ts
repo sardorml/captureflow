@@ -5,6 +5,7 @@ import { isValidSlug } from "@/lib/recording/slug";
 import { getCloudflareEnv } from "@/lib/recording/cf-env";
 import { verifySessionOrNull } from "@/lib/recording/verify-session";
 import { canViewResource } from "@/lib/visibility";
+import { mediaKeyOf, viewerRecording } from "@/lib/recording/safe-copy";
 import type { RecordingApiError } from "@/lib/recording/types";
 
 // `<a download>` is silently ignored on cross-origin links unless the origin
@@ -23,12 +24,17 @@ export async function GET(req: NextRequest) {
     return notFoundJson("Recording not found", "not_found");
   }
 
+  const shown = viewerRecording(row);
+  if (!shown) {
+    return jsonError("The video is still being processed", 409, "processing");
+  }
+
   const env = await getCloudflareEnv();
   if (!env?.BUCKET) {
     return jsonError("R2 unavailable", 500, "r2_unavailable");
   }
 
-  const obj = await env.BUCKET.get(row.storageKey);
+  const obj = await env.BUCKET.get(mediaKeyOf(shown));
   if (!obj) {
     return notFoundJson("Object missing", "object_missing");
   }

@@ -2,8 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAppWebEnv } from "@/lib/cf-env";
 import { callerOwns } from "@/lib/recording/caller";
 import { getRecording } from "@/lib/recording/db";
-import { waveformKeyFor } from "@captureflow/shared/object-keys";
+import { isPrivateKey, waveformKeyFor } from "@captureflow/shared/object-keys";
 import { publicUrlFor } from "@/lib/recording/r2";
+import { mediaKeyOf } from "@/lib/recording/safe-copy";
 import { isValidSlug } from "@/lib/recording/slug";
 import {
   hydratePeaks,
@@ -38,7 +39,10 @@ function peaksResponse(body: BodyInit) {
 async function ownedMediaKey(
   req: NextRequest,
   { params }: Params,
-): Promise<{ key: string; silent: boolean } | { failure: NextResponse }> {
+): Promise<
+  | { key: string; url: string | null; silent: boolean }
+  | { failure: NextResponse }
+> {
   const { id } = await params;
   if (!isValidSlug(id)) return { failure: error("invalid_slug", 400) };
   const track = req.nextUrl.searchParams.get("track");
@@ -56,7 +60,10 @@ async function ownedMediaKey(
       parseCaptureJson(row.captureJson),
       track === "webcam" ? "webcam" : "screen",
     ) === false;
-  return { key, silent };
+  // Its peaks stay where they were; the container can't read a private original.
+  const file = track === "webcam" ? key : mediaKeyOf(row);
+  const url = isPrivateKey(file) ? null : await publicUrlFor(file);
+  return { key, url, silent };
 }
 
 export async function GET(req: NextRequest, ctx: Params) {
@@ -72,11 +79,7 @@ export async function GET(req: NextRequest, ctx: Params) {
   const saved = await env.BUCKET.get(waveformKeyFor(media.key));
   if (saved) return peaksResponse(saved.body);
 
-  const peaks = await computePeaks(
-    env,
-    media.key,
-    await publicUrlFor(media.key),
-  );
+  const peaks = media.url && (await computePeaks(env, media.key, media.url));
   if (!peaks) return error("waveform_unavailable", 503);
   await env.BUCKET.put(waveformKeyFor(media.key), peaks);
   return peaksResponse(peaks);

@@ -816,6 +816,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "As imagens podem ter até 5 MB",
     backgroundBadType: "Use uma imagem PNG, JPEG ou WebP",
     backgroundFailed: "Não foi possível carregar a imagem. Tente novamente.",
+    originalNotReady:
+      "Clica em Concluir e espera que o vídeo desfocado fique pronto. Depois, tenta novamente.",
     invalidVisibility: "Visibilidade inválida",
     deleteVideoFailed:
       "Não foi possível eliminar o ficheiro de vídeo: {reason}",
@@ -905,6 +907,21 @@ const messages: AppMessages = {
       failedDescription:
         "O link foi criado, mas o vídeo nunca chegou. Tente abrir o link novamente dentro de um minuto ou faça uma nova gravação.",
       comment: "Comentar",
+    },
+    processing: {
+      title: "Este vídeo está a ser processado",
+      description: "Vai aparecer aqui quando estiver pronto.",
+      making: "A criar o vídeo desfocado… {percent}%",
+      nowNothing: "Mais ninguém o pode ver até isto terminar.",
+      nowEarlier:
+        "Para já, quem vê tem a versão anterior, que também esconde tudo o que desfocaste.",
+      keepOpen: "Mantém este separador aberto.",
+      failed: "Não foi possível criar o vídeo desfocado",
+      unsupported:
+        "Este navegador não o consegue criar. Abre esta página no Chrome ou no Edge num computador.",
+      limit: "Foi criado demasiadas vezes na última hora. Tenta mais tarde.",
+      elsewhere: "O vídeo desfocado está a ser criado noutro separador",
+      retry: "Tentar novamente",
     },
     upgradeBanner: {
       message:
@@ -1239,6 +1256,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transcrição",
         design: "Design",
+        blur: "Efeitos",
         camera: "Câmara",
         audio: "Som",
         details: "Detalhes",
@@ -1246,6 +1264,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Ocultar transcrição",
         design: "Ocultar design",
+        blur: "Fechar o painel Efeitos",
         camera: "Ocultar câmara",
         audio: "Ocultar som",
         details: "Ocultar detalhes",
@@ -1253,6 +1272,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Mostrar transcrição",
         design: "Mostrar design",
+        blur: "Abrir o painel Efeitos",
         camera: "Mostrar câmara",
         audio: "Mostrar som",
         details: "Mostrar detalhes",
@@ -1303,6 +1323,55 @@ const messages: AppMessages = {
       padding: "Margem",
       corners: "Cantos",
       shadow: "Sombra",
+    },
+    blur: {
+      title: "Efeitos",
+      add: { blur: "Adicionar desfocagem", highlight: "Adicionar destaque" },
+      draw: "Arrasta para desenhar",
+      hint: "Arrasta sobre o vídeo para desenhar uma caixa. Uma desfocagem esconde o que está por baixo, um destaque põe um contorno à volta. Arrasta a barra na linha de tempo para mudar quando aparece.",
+      follow: "Seguir o conteúdo",
+      following: "A seguir… {percent}%",
+      followFailed: "Não foi possível seguir, por isso a caixa fica parada.",
+      retry: "Tentar novamente",
+      lostHint: {
+        blur: "O conteúdo não foi encontrado aqui. A desfocagem fica onde o viu pela última vez e não esconde nada se isso estiver fora da imagem. Abre um momento e volta a pôr a caixa no sítio.",
+        highlight:
+          "O conteúdo não foi encontrado aqui, por isso o destaque fica oculto. Abre um momento e volta a pôr a caixa no sítio.",
+      },
+      putBack: "Voltar a pôr a caixa",
+      playPause: "Reproduzir ou pausar",
+      items: { blur: "Desfocagem {n}", highlight: "Destaque {n}" },
+      remove: "Eliminar",
+      kinds: { blur: "Desfocagem", highlight: "Destaque" },
+      strength: "Intensidade",
+      fill: "Preenchimento",
+      fillColor: "Cor de preenchimento",
+      opacity: "Opacidade",
+      border: "Contorno",
+      off: "Não",
+      borderColor: "Cor do contorno",
+      borderWidth: "Espessura",
+      start: "Início",
+      end: "Fim",
+      here: { start: "Começar aqui", end: "Terminar aqui" },
+      hereHint: {
+        start: "Começar no momento em que o vídeo está agora",
+        end: "Terminar no momento em que o vídeo está agora",
+      },
+      privacyNote:
+        "Quando clicas em Concluir, quem vê recebe um novo vídeo sem as áreas desfocadas. Até ficar pronto, aparece que está a ser processado. Para palavras-passe, ativa o preenchimento a 100%, porque por vezes é possível adivinhar um texto desfocado. O som e a transcrição não são escondidos, e as cópias já transferidas não podem ser recolhidas.",
+      original: {
+        kept: "Só tu podes abrir o original, por isso ainda podes alterar ou remover as desfocagens.",
+        delete: "Eliminar o original",
+        notReady:
+          "Para eliminar o original, primeiro clica em Concluir e espera que o vídeo desfocado fique pronto.",
+        confirmTitle: "Eliminar o vídeo original?",
+        confirmBody:
+          "Esta ação não pode ser anulada. Só vai restar o vídeo desfocado, e as desfocagens já não poderão ser alteradas nem removidas.",
+        cancel: "Cancelar",
+        deleted:
+          "O original foi eliminado. As desfocagens feitas antes fazem parte do vídeo e não podem ser alteradas.",
+      },
     },
     camera: {
       title: "Câmara",

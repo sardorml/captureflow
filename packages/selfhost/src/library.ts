@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   audioPartPrefixFor,
   objectKeysFor,
+  originalsPrefixFor,
   screenshotObjectKeysFor,
   segmentPrefixFor,
   shareImagePrefixFor,
@@ -72,6 +73,9 @@ type RecordingObjectsRow = {
   webcam_storage_key: string | null;
   upload_id: string | null;
   webcam_upload_id: string | null;
+  source_key: string | null;
+  safe_copy_json: string | null;
+  originals_id: string | null;
 };
 
 export async function removeInstanceRecording(
@@ -82,7 +86,8 @@ export async function removeInstanceRecording(
   const row = await db
     .prepare(
       `SELECT storage_key, poster_key, poster_thumb_key, webcam_storage_key,
-              upload_id, webcam_upload_id
+              upload_id, webcam_upload_id, source_key, safe_copy_json,
+              originals_id
          FROM recordings WHERE slug = ?1`,
     )
     .bind(slug)
@@ -106,11 +111,16 @@ export async function removeInstanceRecording(
       posterKey: row.poster_key,
       posterThumbKey: row.poster_thumb_key,
       webcamStorageKey: row.webcam_storage_key,
+      sourceKey: row.source_key,
+      safeCopyJson: row.safe_copy_json,
     }),
   );
   await deletePrefix(bucket, audioPartPrefixFor(row.storage_key));
   await deletePrefix(bucket, segmentPrefixFor(row.storage_key));
   await deletePrefix(bucket, shareImagePrefixFor(row.storage_key));
+  if (row.originals_id) {
+    await deletePrefix(bucket, originalsPrefixFor(row.originals_id));
+  }
   if (row.webcam_storage_key) {
     await deletePrefix(bucket, segmentPrefixFor(row.webcam_storage_key));
   }

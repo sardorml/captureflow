@@ -16,6 +16,7 @@ export type UserEventAction =
   | "recording.transcript_edit"
   | "recording.transcript_reset"
   | "recording.delete"
+  | "recording.delete_original"
   | "recording.discard"
   | "recording.chapters_edit"
   | "comment.delete"

@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRecording, updateRecording } from "@/lib/recording/db";
-import { posterThumbKeyFor } from "@captureflow/shared/object-keys";
+import {
+  originalKeyFor,
+  posterThumbKeyFor,
+} from "@captureflow/shared/object-keys";
 import {
   THUMB_CACHE_CONTROL,
   posterDigest,
   posterThumbnail,
 } from "@/lib/recording/poster-blur";
+import { isOriginalPrivate, sourceUrl } from "@/lib/recording/safe-copy";
 import { isValidSlug } from "@/lib/recording/slug";
 import { deleteObject, putObject, publicUrlFor } from "@/lib/recording/r2";
 import { optionsResponse, withCors, jsonError } from "@/lib/recording/cors";
@@ -94,7 +98,10 @@ export async function POST(req: NextRequest) {
   const storageId = row.storageKey
     .replace(/^videos\//, "")
     .replace(/\.[^.]+$/, "");
-  const posterKey = `posters/${storageId}.${ext}`;
+  const hidden = isOriginalPrivate(row) && row.originalsId;
+  const posterKey = hidden
+    ? originalKeyFor(hidden, ext)
+    : `posters/${storageId}.${ext}`;
 
   if (kind === "card") {
     const posterThumbKey = posterThumbKeyFor(
@@ -140,7 +147,7 @@ export async function POST(req: NextRequest) {
   return withCors(
     NextResponse.json({
       posterKey,
-      url: await publicUrlFor(posterKey),
+      url: hidden ? sourceUrl(slug, "poster") : await publicUrlFor(posterKey),
     }),
   );
 }

@@ -10,6 +10,7 @@ export type FrameStrip = {
   height: number;
 };
 
+export const FRAME_OFFSET_SECONDS = 0.05;
 const TILE_WIDTH = 256;
 // Lets the main video get going before a second element pulls at the file.
 // A caller that already knows the player is ready passes 0 instead.
@@ -48,7 +49,7 @@ export function useFrameStrip(
       const height = Math.round((video.videoHeight * width) / video.videoWidth);
       for (const t of times) {
         if (cancelled) return;
-        video.currentTime = t + 0.05;
+        video.currentTime = t + FRAME_OFFSET_SECONDS;
         await nextEvent(video, "seeked", SEEK_TIMEOUT_MS);
         if (cancelled) return;
         tiles.push(

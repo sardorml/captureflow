@@ -2,6 +2,7 @@ import {
   backgroundImageFileOf,
   backgroundImageKeyFor,
 } from "@captureflow/shared/object-keys";
+import { normalizeBlurs, type RecordingBlur } from "@/lib/recording/blurs";
 import { normalizeCuts, type RecordingCut } from "@/lib/recording/cuts";
 
 export type RecordingCameraCorner =
@@ -29,6 +30,7 @@ export type RecordingConfig = {
   micMuted: boolean;
   systemMuted: boolean;
   cuts: RecordingCut[];
+  blurs: RecordingBlur[];
 };
 
 export const DEFAULT_RECORDING_CONFIG: RecordingConfig = {
@@ -43,6 +45,7 @@ export const DEFAULT_RECORDING_CONFIG: RecordingConfig = {
   micMuted: false,
   systemMuted: false,
   cuts: [],
+  blurs: [],
 };
 
 export const RECORDING_GRADIENT_KEYS = [
@@ -320,6 +323,7 @@ export function hydrateRecordingConfig(raw: unknown): RecordingConfig {
     micMuted: obj.micMuted === true,
     systemMuted: obj.systemMuted === true,
     cuts: normalizeCuts(obj.cuts),
+    blurs: normalizeBlurs(obj.blurs),
   };
 }
 

@@ -45,6 +45,10 @@ export type DashboardRecordingRow = {
   configJson: string | null;
   summaryChaptersJson: string | null;
   client: RecordingClient | null;
+  sourceKey: string | null;
+  originalsId: string | null;
+  safeCopyJson: string | null;
+  originalDeletedAt: number | null;
 };
 
 type D1Row = {
@@ -75,13 +79,18 @@ type D1Row = {
   config_json: string | null;
   summary_chapters_json: string | null;
   client: string | null;
+  source_key: string | null;
+  originals_id: string | null;
+  safe_copy_json: string | null;
+  original_deleted_at: number | null;
 };
 
 const COLUMNS_SELECT =
   "slug, user_id, storage_key, poster_key, poster_blur, poster_thumb_key, size_bytes, duration_ms, width, height, " +
   "source, preset, created_at, last_viewed_at, view_count, title, state, " +
   "visibility, webcam_storage_key, webcam_size_bytes, webcam_state, workspace_id, " +
-  "config_json, summary_chapters_json, client, " +
+  "config_json, summary_chapters_json, client, source_key, originals_id, " +
+  "safe_copy_json, original_deleted_at, " +
   "(SELECT COUNT(*) FROM recording_activity WHERE recording_activity.slug = recordings.slug AND recording_activity.kind = 'comment') AS comment_count, " +
   "(SELECT COUNT(*) FROM recording_activity WHERE recording_activity.slug = recordings.slug AND recording_activity.kind = 'reaction') AS reaction_count";
 
@@ -115,6 +124,10 @@ function rowFromD1(r: D1Row): DashboardRecordingRow {
     configJson: r.config_json ?? null,
     summaryChaptersJson: r.summary_chapters_json ?? null,
     client: (r.client as RecordingClient | null) ?? null,
+    sourceKey: r.source_key ?? null,
+    originalsId: r.originals_id ?? null,
+    safeCopyJson: r.safe_copy_json ?? null,
+    originalDeletedAt: r.original_deleted_at ?? null,
   };
 }
 
@@ -224,18 +237,23 @@ export async function updateRecordingTitleForUser(
   return (res.meta?.changes ?? 0) > 0;
 }
 
+// `hides` when the config has a blur: files that show what it covers have to go.
 export async function updateRecordingConfigForUser(
   userId: string,
   slug: string,
   configJson: string,
+  hides: boolean,
 ): Promise<boolean> {
   const db = await getDb();
   const res = await db
     .prepare(
-      `UPDATE recordings SET config_json = ?3
-         WHERE slug = ?1 AND user_id = ?2`,
+      `UPDATE recordings
+          SET config_json = ?3,
+              hide_due_at = CASE
+                WHEN ?4 THEN COALESCE(hide_due_at, 0) ELSE hide_due_at END
+        WHERE slug = ?1 AND user_id = ?2`,
     )
-    .bind(slug, userId, configJson)
+    .bind(slug, userId, configJson, hides ? 1 : 0)
     .run();
   return (res.meta?.changes ?? 0) > 0;
 }

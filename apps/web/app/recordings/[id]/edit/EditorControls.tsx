@@ -203,8 +203,6 @@ function ColorSwatches({
   onChange: (bg: string) => void;
 }) {
   const t = useAppMessages().recordingEditor.background;
-  const isSolid = (hex: string): boolean =>
-    background.toLowerCase() === hex.toLowerCase();
   return (
     <>
       <SwatchGroup label={t.gradients}>
@@ -230,39 +228,71 @@ function ColorSwatches({
           />
         ))}
       </SwatchGroup>
-      <SwatchGroup label={t.solid}>
-        {SOLID_PALETTE.map((hex) => (
-          <Swatch
-            key={hex}
-            selected={isSolid(hex)}
-            onClick={() => onChange(hex)}
-            label={fmt(t.solidColor, { color: hex })}
-            style={{ backgroundColor: hex }}
-          />
-        ))}
-        <label
-          className={cn(
-            SWATCH_CLASS,
-            "cursor-pointer",
-            isRecordingHexColor(background) &&
-              !SOLID_PALETTE.some(isSolid) &&
-              SWATCH_SELECTED_CLASS,
-          )}
-          style={{
-            background:
-              "conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)",
-          }}
-          aria-label={t.customColor}
-        >
-          <input
-            type="color"
-            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-            value={isRecordingHexColor(background) ? background : "#000000"}
-            onChange={(e) => onChange(e.target.value)}
-          />
-        </label>
-      </SwatchGroup>
+      <SolidSwatches label={t.solid} color={background} onChange={onChange} />
     </>
+  );
+}
+
+/*
+ * The palette and a picker for any other colour. The picker reports every
+ * colour it passes over: with `onPreview` those go there, and `onChange` gets
+ * the one it closes on.
+ */
+export function SolidSwatches({
+  label,
+  color,
+  onChange,
+  onPreview,
+}: {
+  label: string;
+  color: string;
+  onChange: (hex: string) => void;
+  onPreview?: (hex: string) => void;
+}) {
+  const t = useAppMessages().recordingEditor.background;
+  const isSolid = (hex: string): boolean =>
+    color.toLowerCase() === hex.toLowerCase();
+  // React's onChange is the input event; this is the native change.
+  const watchClose = (input: HTMLInputElement | null) => {
+    if (!input || !onPreview) return;
+    const commit = (): void => onChange(input.value);
+    input.addEventListener("change", commit);
+    return () => input.removeEventListener("change", commit);
+  };
+  return (
+    <SwatchGroup label={label}>
+      {SOLID_PALETTE.map((hex) => (
+        <Swatch
+          key={hex}
+          selected={isSolid(hex)}
+          onClick={() => onChange(hex)}
+          label={fmt(t.solidColor, { color: hex })}
+          style={{ backgroundColor: hex }}
+        />
+      ))}
+      <label
+        className={cn(
+          SWATCH_CLASS,
+          "cursor-pointer",
+          isRecordingHexColor(color) &&
+            !SOLID_PALETTE.some(isSolid) &&
+            SWATCH_SELECTED_CLASS,
+        )}
+        style={{
+          background:
+            "conic-gradient(from 0deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444)",
+        }}
+        aria-label={t.customColor}
+      >
+        <input
+          ref={watchClose}
+          type="color"
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          value={isRecordingHexColor(color) ? color : "#000000"}
+          onChange={(e) => (onPreview ?? onChange)(e.target.value)}
+        />
+      </label>
+    </SwatchGroup>
   );
 }
 
@@ -596,7 +626,7 @@ function CameraPad({
   );
 }
 
-function OptionRow<T extends string>({
+export function OptionRow<T extends string>({
   label,
   value,
   options,
@@ -636,7 +666,7 @@ function OptionRow<T extends string>({
   );
 }
 
-function ToggleRow({
+export function ToggleRow({
   label,
   on,
   onChange,

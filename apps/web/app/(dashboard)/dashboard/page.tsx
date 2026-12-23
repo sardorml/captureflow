@@ -28,6 +28,7 @@ import { getAppI18n } from "@/lib/i18n/app/server";
 import { fmt, plural } from "@/lib/i18n/format";
 import { formatNumber } from "@/lib/i18n/intl";
 import { viewerMediaUrl } from "@/lib/recording/media-url";
+import { viewerRecording } from "@/lib/recording/safe-copy";
 import { countUserRecordingsInWorkspace } from "@/lib/recording/quota";
 import {
   listRecordingsForWorkspace,
@@ -236,12 +237,14 @@ async function toRecent(
   row: DashboardRecordingRow,
   author: WorkspaceMember | undefined,
 ): Promise<RecentRecording> {
-  const posterSource = row.posterThumbKey ?? row.posterKey;
+  // Members browse here too, so a card shows what viewers get.
+  const shown = viewerRecording(row);
+  const posterSource = shown && (shown.posterThumbKey ?? shown.posterKey);
   return {
     slug: row.slug,
     title: row.title,
-    posterUrl: posterSource ? await viewerMediaUrl(row, posterSource) : null,
-    posterBlur: row.posterBlur,
+    posterUrl: posterSource ? await viewerMediaUrl(shown, posterSource) : null,
+    posterBlur: shown?.posterBlur ?? null,
     width: row.width,
     height: row.height,
     durationMs: row.durationMs,

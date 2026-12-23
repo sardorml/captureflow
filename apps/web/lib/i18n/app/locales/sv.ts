@@ -802,6 +802,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Bilder får vara högst 5 MB",
     backgroundBadType: "Använd en PNG-, JPEG- eller WebP-bild",
     backgroundFailed: "Bilden kunde inte laddas upp. Försök igen.",
+    originalNotReady:
+      "Klicka på Slutför och vänta tills videon med oskärpa är klar. Försök sedan igen.",
     invalidVisibility: "Ogiltig synlighet",
     deleteVideoFailed: "Det gick inte att radera videofilen: {reason}",
     transcriptNotFound: "Transkriptionen hittades inte",
@@ -888,6 +890,22 @@ const messages: AppMessages = {
       failedDescription:
         "Länken skapades men videon kom aldrig fram. Prova länken igen om en minut, eller gör en ny inspelning.",
       comment: "Kommentera",
+    },
+    processing: {
+      title: "Videon bearbetas",
+      description: "Den visas här när den är klar.",
+      making: "Skapar videon med oskärpa … {percent} %",
+      nowNothing: "Tittare kan inte se videon förrän det är klart.",
+      nowEarlier:
+        "Tittare ser den tidigare versionen så länge. Den döljer också allt som du har gjort oskarpt.",
+      keepOpen: "Håll den här fliken öppen.",
+      failed: "Det gick inte att skapa videon med oskärpa",
+      unsupported:
+        "Den här webbläsaren kan inte skapa den. Öppna sidan i Chrome eller Edge på en dator.",
+      limit:
+        "Den har skapats för många gånger den senaste timmen. Försök igen senare.",
+      elsewhere: "Videon med oskärpa skapas i en annan flik",
+      retry: "Försök igen",
     },
     upgradeBanner: {
       message:
@@ -1218,6 +1236,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transkription",
         design: "Design",
+        blur: "Effekter",
         camera: "Kamera",
         audio: "Ljud",
         details: "Detaljer",
@@ -1225,6 +1244,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Dölj transkription",
         design: "Dölj design",
+        blur: "Stäng panelen Effekter",
         camera: "Dölj kamera",
         audio: "Dölj ljud",
         details: "Dölj detaljer",
@@ -1232,6 +1252,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Visa transkription",
         design: "Visa design",
+        blur: "Öppna panelen Effekter",
         camera: "Visa kamera",
         audio: "Visa ljud",
         details: "Visa detaljer",
@@ -1282,6 +1303,56 @@ const messages: AppMessages = {
       padding: "Marginal",
       corners: "Hörn",
       shadow: "Skugga",
+    },
+    blur: {
+      title: "Effekter",
+      add: { blur: "Lägg till oskärpa", highlight: "Lägg till markering" },
+      draw: "Dra för att rita",
+      hint: "Dra på videon för att rita en ruta. Oskärpa döljer det som är under, en markering sätter en kantlinje runt det. Dra i dess stapel på tidslinjen för att ändra när den visas.",
+      follow: "Följ innehållet",
+      following: "Följer… {percent} %",
+      followFailed:
+        "Det gick inte att följa, så rutan står kvar på ett ställe.",
+      retry: "Försök igen",
+      lostHint: {
+        blur: "Innehållet hittades inte här. Oskärpan står kvar där det senast syntes och döljer inget om det är utanför bilden. Öppna ett ögonblick och flytta tillbaka rutan.",
+        highlight:
+          "Innehållet hittades inte här, så markeringen är dold. Öppna ett ögonblick och flytta tillbaka rutan.",
+      },
+      putBack: "Hämta tillbaka rutan",
+      playPause: "Spela upp eller pausa",
+      items: { blur: "Oskärpa {n}", highlight: "Markering {n}" },
+      remove: "Ta bort",
+      kinds: { blur: "Oskärpa", highlight: "Markering" },
+      strength: "Styrka",
+      fill: "Fyllning",
+      fillColor: "Fyllningsfärg",
+      opacity: "Opacitet",
+      border: "Kantlinje",
+      off: "Av",
+      borderColor: "Kantlinjens färg",
+      borderWidth: "Bredd",
+      start: "Start",
+      end: "Slut",
+      here: { start: "Börja här", end: "Sluta här" },
+      hereHint: {
+        start: "Börja där videon är nu",
+        end: "Sluta där videon är nu",
+      },
+      privacyNote:
+        "När du klickar på Slutför får tittarna en ny video där de oskarpa områdena är borttagna. Tills den är klar ser de att videon bearbetas. Använd fyllning på 100 % för lösenord, eftersom oskarp text ibland går att gissa. Ljud och transkription döljs inte, och kopior som redan har laddats ner kan inte återkallas.",
+      original: {
+        kept: "Bara du kan öppna originalet, så du kan fortfarande ändra eller ta bort oskärpa.",
+        delete: "Radera originalet",
+        notReady:
+          "Om du vill radera originalet klickar du först på Slutför och väntar tills videon med oskärpa är klar.",
+        confirmTitle: "Vill du radera originalvideon?",
+        confirmBody:
+          "Det går inte att ångra. Bara videon med oskärpa blir kvar, och oskärpan kan inte längre ändras eller tas bort.",
+        cancel: "Avbryt",
+        deleted:
+          "Originalet har raderats. Oskärpa som lades till innan dess är en del av videon och kan inte ändras.",
+      },
     },
     camera: {
       title: "Kamera",

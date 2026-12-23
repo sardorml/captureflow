@@ -789,6 +789,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "이미지는 최대 5MB까지 가능합니다",
     backgroundBadType: "PNG, JPEG 또는 WebP 이미지를 사용하세요",
     backgroundFailed: "이미지를 업로드하지 못했습니다. 다시 시도하세요.",
+    originalNotReady:
+      "완료를 누르고 블러 처리된 동영상이 준비된 뒤 다시 시도하세요.",
     invalidVisibility: "올바르지 않은 공개 범위입니다",
     deleteVideoFailed: "영상 파일을 삭제하지 못했습니다: {reason}",
     transcriptNotFound: "스크립트를 찾을 수 없습니다",
@@ -871,6 +873,22 @@ const messages: AppMessages = {
       failedDescription:
         "링크는 만들어졌지만 영상이 도착하지 않았습니다. 잠시 후 링크를 다시 열거나 새로 녹화하세요.",
       comment: "댓글",
+    },
+    processing: {
+      title: "동영상을 처리하는 중입니다",
+      description: "준비되면 여기에 표시됩니다.",
+      making: "블러 처리된 동영상 만드는 중… {percent}%",
+      nowNothing: "완료될 때까지 시청자는 동영상을 볼 수 없습니다.",
+      nowEarlier:
+        "지금은 시청자에게 이전 버전이 표시됩니다. 블러 처리한 부분은 이전 버전에서도 모두 가려져 있습니다.",
+      keepOpen: "이 탭을 열어 두세요.",
+      failed: "블러 처리된 동영상을 만들지 못했습니다",
+      unsupported:
+        "이 브라우저에서는 만들 수 없습니다. 컴퓨터의 Chrome 또는 Edge에서 이 페이지를 여세요.",
+      limit:
+        "지난 한 시간 동안 너무 여러 번 만들었습니다. 나중에 다시 시도하세요.",
+      elsewhere: "다른 탭에서 블러 처리된 동영상을 만드는 중입니다",
+      retry: "다시 시도",
     },
     upgradeBanner: {
       message:
@@ -1195,6 +1213,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "스크립트",
         design: "디자인",
+        blur: "효과",
         camera: "카메라",
         audio: "사운드",
         details: "세부 정보",
@@ -1202,6 +1221,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "스크립트 숨기기",
         design: "디자인 숨기기",
+        blur: "효과 패널 닫기",
         camera: "카메라 숨기기",
         audio: "사운드 숨기기",
         details: "세부 정보 숨기기",
@@ -1209,6 +1229,7 @@ const messages: AppMessages = {
       show: {
         transcript: "스크립트 표시",
         design: "디자인 표시",
+        blur: "효과 패널 열기",
         camera: "카메라 표시",
         audio: "사운드 표시",
         details: "세부 정보 표시",
@@ -1259,6 +1280,55 @@ const messages: AppMessages = {
       padding: "여백",
       corners: "모서리",
       shadow: "그림자",
+    },
+    blur: {
+      title: "효과",
+      add: { blur: "블러 추가", highlight: "강조 추가" },
+      draw: "드래그로 그리기",
+      hint: "동영상 위를 드래그해 상자를 그리세요. 블러는 상자 안을 가리고, 강조는 테두리를 둘러 줍니다. 표시 시간을 바꾸려면 타임라인의 막대를 드래그하세요.",
+      follow: "내용 따라가기",
+      following: "따라가는 중… {percent}%",
+      followFailed: "따라갈 수 없어 상자가 한곳에 머무릅니다.",
+      retry: "다시 시도",
+      lostHint: {
+        blur: "여기서는 내용을 찾지 못했습니다. 블러는 마지막으로 본 위치에 머무르며, 그곳이 화면 밖이면 아무것도 가리지 않습니다. 시점을 열어 상자를 다시 옮기세요.",
+        highlight:
+          "여기서는 내용을 찾지 못해 강조가 숨겨집니다. 시점을 열어 상자를 다시 옮기세요.",
+      },
+      putBack: "상자 되돌리기",
+      playPause: "재생 또는 일시정지",
+      items: { blur: "블러 {n}", highlight: "강조 {n}" },
+      remove: "삭제",
+      kinds: { blur: "블러", highlight: "강조" },
+      strength: "강도",
+      fill: "채우기",
+      fillColor: "채우기 색상",
+      opacity: "불투명도",
+      border: "테두리",
+      off: "끔",
+      borderColor: "테두리 색상",
+      borderWidth: "두께",
+      start: "시작",
+      end: "끝",
+      here: { start: "여기서 시작", end: "여기서 끝" },
+      hereHint: {
+        start: "동영상의 현재 위치에서 시작",
+        end: "동영상의 현재 위치에서 끝",
+      },
+      privacyNote:
+        "완료를 누르면 시청자에게는 블러 처리한 부분이 제거된 새 동영상이 제공됩니다. 준비될 때까지는 처리 중이라고 표시됩니다. 블러 처리된 글자는 추측될 수 있으니 비밀번호에는 채우기를 100%로 사용하세요. 소리와 스크립트는 가려지지 않으며, 이미 다운로드된 파일은 회수할 수 없습니다.",
+      original: {
+        kept: "원본은 나만 열 수 있으므로 블러를 계속 바꾸거나 삭제할 수 있습니다.",
+        delete: "원본 삭제",
+        notReady:
+          "원본을 삭제하려면 먼저 완료를 누르고 블러 처리된 동영상이 준비될 때까지 기다리세요.",
+        confirmTitle: "원본 동영상을 삭제할까요?",
+        confirmBody:
+          "이 작업은 되돌릴 수 없습니다. 블러 처리된 동영상만 남으며, 그 블러는 더 이상 바꾸거나 삭제할 수 없습니다.",
+        cancel: "취소",
+        deleted:
+          "원본이 삭제되었습니다. 그 전에 추가한 블러는 동영상의 일부가 되어 바꿀 수 없습니다.",
+      },
     },
     camera: {
       title: "카메라",

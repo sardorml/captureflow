@@ -1,19 +1,19 @@
-import { NextResponse } from "next/server";
-import { headers as requestHeaders } from "next/headers";
+import { NextResponse, type NextRequest } from "next/server";
 import { getCloudflareEnv } from "@/lib/recording/cf-env";
+import { callerOwns } from "@/lib/recording/caller";
 import { getRecording } from "@/lib/recording/db";
+import { mediaKeyOf } from "@/lib/recording/safe-copy";
 import { isValidSlug } from "@/lib/recording/slug";
-import { verifySessionOrNull } from "@/lib/recording/verify-session";
-import { canViewResource } from "@/lib/visibility";
 
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string }> };
 
-// The editor reads the audio here rather than from the CDN: script can only read
+// Only the editor uses this, and the file is the whole original, so it is the
+// owner's alone. It reads the audio here rather than from the CDN: script can only read
 // a cross-origin file carrying CORS headers, and the copy the player leaves in
 // the CDN's and the browser's caches is not guaranteed to have them.
-export async function GET(req: Request, { params }: Params) {
+export async function GET(req: NextRequest, { params }: Params) {
   const { id } = await params;
   if (!isValidSlug(id)) {
     return NextResponse.json({ error: "invalid_slug" }, { status: 400 });
@@ -24,14 +24,11 @@ export async function GET(req: Request, { params }: Params) {
   }
 
   const row = await getRecording(id);
-  const visitor = await verifySessionOrNull(
-    (await requestHeaders()).get("cookie"),
-  );
-  if (!row || row.state !== "ready" || !canViewResource(visitor, row)) {
+  if (!row || row.state !== "ready" || !(await callerOwns(req, row))) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
 
-  const key = track === "webcam" ? row.webcamStorageKey : row.storageKey;
+  const key = track === "webcam" ? row.webcamStorageKey : mediaKeyOf(row);
   if (!key) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
   const env = await getCloudflareEnv();

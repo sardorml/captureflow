@@ -58,12 +58,33 @@ export function posterThumbKeyFor(posterKey: string, digest: string): string {
   return `${posterKey.replace(/\.[^.]+$/, "")}.${digest}${THUMB_SUFFIX}`;
 }
 
+/*
+ * Where a blurred recording's original goes. Nothing hands these keys out and
+ * the routes that serve objects by key refuse them; only the check in
+ * /api/r/source reads them.
+ */
+const ORIGINALS = "originals/";
+
+export function isPrivateKey(key: string): boolean {
+  return key.startsWith(ORIGINALS);
+}
+
+export function originalKeyFor(originalsId: string, ext: string): string {
+  return `${originalsPrefixFor(originalsId)}.${ext}`;
+}
+
+export function originalsPrefixFor(originalsId: string): string {
+  return `${ORIGINALS}${originalsId}`;
+}
+
 type RecordingObjects = {
   storageKey: string;
   posterKey: string | null;
   posterThumbKey: string | null;
   webcamStorageKey: string | null;
   configJson?: string | null;
+  sourceKey?: string | null;
+  safeCopyJson?: string | null;
 };
 
 const BACKGROUND_IMAGE = /^image:([0-9a-f]{32}\.(?:png|jpg|webp))$/;
@@ -89,6 +110,19 @@ function backgroundImageKeyIn(configJson: string | null | undefined) {
   }
 }
 
+// The video, poster and thumbnail of the blurred copy viewers get.
+function safeCopyKeysIn(json: string | null | undefined): string[] {
+  if (!json) return [];
+  try {
+    const copy = JSON.parse(json);
+    return [copy?.key, copy?.posterKey, copy?.thumbKey].filter(
+      (key) => typeof key === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
 /*
  * The config/summary sidecar keys outlive migration 0007 (which moved those
  * payloads into the row) so deleting a pre-migration recording still clears
@@ -106,6 +140,8 @@ export function objectKeysFor(row: RecordingObjects): string[] {
     waveformKeyFor(row.storageKey),
     row.webcamStorageKey && waveformKeyFor(row.webcamStorageKey),
     backgroundImageKeyIn(row.configJson),
+    row.sourceKey ?? null,
+    ...safeCopyKeysIn(row.safeCopyJson),
   ];
   return keys.filter((k): k is string => k !== null);
 }

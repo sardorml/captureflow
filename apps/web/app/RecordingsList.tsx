@@ -25,7 +25,13 @@ import { embedUrlFor, viewUrlFor } from "@/lib/site";
 // Storage keys stay on the server; cards get ready-made URLs.
 export type RecordingCardRow = Omit<
   DashboardRecordingRow,
-  "storageKey" | "posterKey" | "posterThumbKey" | "webcamStorageKey"
+  | "storageKey"
+  | "sourceKey"
+  | "originalsId"
+  | "safeCopyJson"
+  | "posterKey"
+  | "posterThumbKey"
+  | "webcamStorageKey"
 > & {
   posterUrl: string | null;
   videoUrl: string | null;

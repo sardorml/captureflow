@@ -820,6 +820,8 @@ const messages: AppMessages = {
     backgroundBadType: "Verwende ein PNG-, JPEG- oder WebP-Bild",
     backgroundFailed:
       "Das Bild konnte nicht hochgeladen werden. Versuch es noch einmal.",
+    originalNotReady:
+      "Klicke auf „Fertig“ und warte auf das Video mit Unschärfe. Versuche es dann noch einmal.",
     invalidVisibility: "Ungültige Sichtbarkeit",
     deleteVideoFailed: "Die Videodatei konnte nicht gelöscht werden: {reason}",
     transcriptNotFound: "Transkript nicht gefunden",
@@ -909,6 +911,22 @@ const messages: AppMessages = {
       failedDescription:
         "Der Link wurde erstellt, aber das Video ist nie angekommen. Versuch den Link in einer Minute noch einmal oder nimm neu auf.",
       comment: "Kommentieren",
+    },
+    processing: {
+      title: "Dieses Video wird verarbeitet",
+      description: "Es erscheint hier, sobald es fertig ist.",
+      making: "Video mit Unschärfe wird erstellt… {percent} %",
+      nowNothing: "Bis dahin kann es niemand ansehen.",
+      nowEarlier:
+        "Zuschauer sehen vorerst die frühere Version. Auch sie verbirgt alles, was du unscharf gemacht hast.",
+      keepOpen: "Lass diesen Tab geöffnet.",
+      failed: "Das Video mit Unschärfe konnte nicht erstellt werden",
+      unsupported:
+        "Dieser Browser kann es nicht erstellen. Öffne diese Seite in Chrome oder Edge auf einem Computer.",
+      limit:
+        "Es wurde in der letzten Stunde zu oft erstellt. Versuche es später noch einmal.",
+      elsewhere: "Das Video mit Unschärfe wird in einem anderen Tab erstellt",
+      retry: "Erneut versuchen",
     },
     upgradeBanner: {
       message:
@@ -1242,6 +1260,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transkript",
         design: "Design",
+        blur: "Effekte",
         camera: "Kamera",
         audio: "Ton",
         details: "Details",
@@ -1249,6 +1268,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Transkript ausblenden",
         design: "Design ausblenden",
+        blur: "Bereich „Effekte“ schließen",
         camera: "Kamera ausblenden",
         audio: "Ton ausblenden",
         details: "Details ausblenden",
@@ -1256,6 +1276,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Transkript einblenden",
         design: "Design einblenden",
+        blur: "Bereich „Effekte“ öffnen",
         camera: "Kamera einblenden",
         audio: "Ton einblenden",
         details: "Details einblenden",
@@ -1306,6 +1327,59 @@ const messages: AppMessages = {
       padding: "Abstand",
       corners: "Ecken",
       shadow: "Schatten",
+    },
+    blur: {
+      title: "Effekte",
+      add: {
+        blur: "Unschärfe hinzufügen",
+        highlight: "Hervorhebung hinzufügen",
+      },
+      draw: "Ziehen zeichnet",
+      hint: "Ziehe im Video einen Rahmen. Unschärfe verbirgt, was darunter liegt, eine Hervorhebung umrandet es. Ziehe den Balken auf der Zeitleiste, um den Zeitraum zu ändern.",
+      follow: "Inhalt folgen",
+      following: "Wird verfolgt… {percent} %",
+      followFailed:
+        "Das ließ sich nicht verfolgen, der Rahmen bleibt an einer Stelle.",
+      retry: "Erneut versuchen",
+      lostHint: {
+        blur: "Der Inhalt wurde hier nicht gefunden. Die Unschärfe bleibt an der letzten bekannten Stelle und verdeckt nichts, wenn diese außerhalb des Bildes liegt. Öffne einen Moment und schiebe den Rahmen zurück.",
+        highlight:
+          "Der Inhalt wurde hier nicht gefunden, daher ist die Hervorhebung ausgeblendet. Öffne einen Moment und schiebe den Rahmen zurück.",
+      },
+      putBack: "Rahmen zurückholen",
+      playPause: "Abspielen oder pausieren",
+      items: { blur: "Unschärfe {n}", highlight: "Hervorhebung {n}" },
+      remove: "Löschen",
+      kinds: { blur: "Unschärfe", highlight: "Hervorhebung" },
+      strength: "Stärke",
+      fill: "Füllung",
+      fillColor: "Füllfarbe",
+      opacity: "Deckkraft",
+      border: "Rahmen",
+      off: "Aus",
+      borderColor: "Rahmenfarbe",
+      borderWidth: "Breite",
+      start: "Anfang",
+      end: "Ende",
+      here: { start: "Hier beginnen", end: "Hier enden" },
+      hereHint: {
+        start: "An der Stelle beginnen, an der das Video gerade steht",
+        end: "An der Stelle enden, an der das Video gerade steht",
+      },
+      privacyNote:
+        "Nachdem du auf „Fertig“ geklickt hast, bekommen Zuschauer ein neues Video, aus dem die unscharfen Bereiche entfernt sind. Bis es fertig ist, sehen sie, dass es verarbeitet wird. Nutze für Passwörter die Füllung mit 100 %, denn unscharfer Text lässt sich manchmal erraten. Ton und Transkript werden nicht verborgen, und bereits heruntergeladene Kopien lassen sich nicht zurückholen.",
+      original: {
+        kept: "Nur du kannst das Original öffnen. So kannst du Unschärfen weiterhin ändern oder entfernen.",
+        delete: "Original löschen",
+        notReady:
+          "Um das Original zu löschen, klicke zuerst auf „Fertig“ und warte auf das Video mit Unschärfe.",
+        confirmTitle: "Originalvideo löschen?",
+        confirmBody:
+          "Das kann nicht rückgängig gemacht werden. Danach gibt es nur noch das Video mit Unschärfe, und seine Unschärfen lassen sich nicht mehr ändern oder entfernen.",
+        cancel: "Abbrechen",
+        deleted:
+          "Das Original wurde gelöscht. Die Unschärfen von davor sind Teil des Videos und lassen sich nicht mehr ändern.",
+      },
     },
     camera: {
       title: "Kamera",

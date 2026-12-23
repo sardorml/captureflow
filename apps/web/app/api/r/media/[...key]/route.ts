@@ -1,6 +1,7 @@
 /// <reference types="@cloudflare/workers-types" />
 
 import { NextRequest, NextResponse } from "next/server";
+import { isPrivateKey } from "@captureflow/shared/object-keys";
 import { getCloudflareEnv } from "@/lib/recording/cf-env";
 
 /*
@@ -42,7 +43,9 @@ export async function GET(
 
   const { key: segments } = await params;
   const key = (segments ?? []).map((s) => decodeURIComponent(s)).join("/");
-  if (!key) return new NextResponse("Not found", { status: 404 });
+  if (!key || isPrivateKey(key)) {
+    return new NextResponse("Not found", { status: 404 });
+  }
 
   const env = await getCloudflareEnv();
   if (!env?.BUCKET) {

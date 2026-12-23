@@ -823,6 +823,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Les images peuvent faire jusqu’à 5 Mo",
     backgroundBadType: "Utilisez une image PNG, JPEG ou WebP",
     backgroundFailed: "Impossible d’importer l’image. Réessayez.",
+    originalNotReady:
+      "Cliquez sur Terminer et attendez que la vidéo floutée soit prête, puis réessayez.",
     invalidVisibility: "Visibilité non valide",
     deleteVideoFailed: "Impossible de supprimer le fichier vidéo : {reason}",
     transcriptNotFound: "Transcription introuvable",
@@ -913,6 +915,23 @@ const messages: AppMessages = {
       failedDescription:
         "Le lien a été créé, mais la vidéo n’est jamais arrivée. Réessayez le lien dans une minute ou faites un nouvel enregistrement.",
       comment: "Commenter",
+    },
+    processing: {
+      title: "Cette vidéo est en cours de traitement",
+      description: "Elle s'affichera ici dès qu'elle sera prête.",
+      making: "Création de la vidéo floutée… {percent} %",
+      nowNothing: "Personne d'autre ne peut la regarder d'ici là.",
+      nowEarlier:
+        "Pour l'instant, la version précédente reste visible. Elle masque aussi tout ce que vous avez flouté.",
+      keepOpen: "Gardez cet onglet ouvert.",
+      failed: "Impossible de créer la vidéo floutée",
+      unsupported:
+        "Ce navigateur ne peut pas la créer. Ouvrez cette page dans Chrome ou Edge sur un ordinateur.",
+      limit:
+        "Elle a été créée trop de fois au cours de la dernière heure. Réessayez plus tard.",
+      elsewhere:
+        "La vidéo floutée est en cours de création dans un autre onglet",
+      retry: "Réessayer",
     },
     upgradeBanner: {
       message:
@@ -1250,6 +1269,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transcription",
         design: "Design",
+        blur: "Effets",
         camera: "Caméra",
         audio: "Son",
         details: "Détails",
@@ -1257,6 +1277,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Masquer la transcription",
         design: "Masquer le design",
+        blur: "Fermer le panneau Effets",
         camera: "Masquer la caméra",
         audio: "Masquer le son",
         details: "Masquer les détails",
@@ -1264,6 +1285,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Afficher la transcription",
         design: "Afficher le design",
+        blur: "Ouvrir le panneau Effets",
         camera: "Afficher la caméra",
         audio: "Afficher le son",
         details: "Afficher les détails",
@@ -1314,6 +1336,56 @@ const messages: AppMessages = {
       padding: "Marge",
       corners: "Coins",
       shadow: "Ombre",
+    },
+    blur: {
+      title: "Effets",
+      add: { blur: "Ajouter un flou", highlight: "Ajouter un encadré" },
+      draw: "Glisser pour tracer",
+      hint: "Faites glisser sur la vidéo pour tracer un cadre. Un flou cache ce qui se trouve dessous, un encadré l'entoure d'une bordure. Faites glisser sa barre sur la timeline pour changer le moment où il apparaît.",
+      follow: "Suivre le contenu",
+      following: "Suivi… {percent} %",
+      followFailed:
+        "Impossible de suivre ce contenu, le cadre reste donc en place.",
+      retry: "Réessayer",
+      lostHint: {
+        blur: "Le contenu est introuvable ici. Le flou reste là où il l'a vu pour la dernière fois et ne masque rien si c'est hors de l'image. Ouvrez un moment et replacez le cadre.",
+        highlight:
+          "Le contenu est introuvable ici, l'encadré est donc masqué. Ouvrez un moment et replacez le cadre.",
+      },
+      putBack: "Replacer le cadre",
+      playPause: "Lire ou mettre en pause",
+      items: { blur: "Flou {n}", highlight: "Encadré {n}" },
+      remove: "Supprimer",
+      kinds: { blur: "Flou", highlight: "Encadré" },
+      strength: "Intensité",
+      fill: "Remplissage",
+      fillColor: "Couleur de remplissage",
+      opacity: "Opacité",
+      border: "Bordure",
+      off: "Non",
+      borderColor: "Couleur de la bordure",
+      borderWidth: "Épaisseur",
+      start: "Début",
+      end: "Fin",
+      here: { start: "Commencer ici", end: "Finir ici" },
+      hereHint: {
+        start: "Commencer au moment où se trouve la vidéo",
+        end: "Finir au moment où se trouve la vidéo",
+      },
+      privacyNote:
+        "Quand vous cliquez sur Terminer, une nouvelle vidéo sans les zones floutées est créée pour les spectateurs. En attendant, ils voient qu'elle est en cours de traitement. Pour un mot de passe, activez le remplissage à 100 %, car un texte flouté peut parfois être deviné. Le son et la transcription ne sont pas masqués, et les copies déjà téléchargées ne peuvent pas être récupérées.",
+      original: {
+        kept: "Vous seul pouvez ouvrir l'original : les flous restent donc modifiables.",
+        delete: "Supprimer l'original",
+        notReady:
+          "Pour supprimer l'original, cliquez d'abord sur Terminer et attendez que la vidéo floutée soit prête.",
+        confirmTitle: "Supprimer la vidéo d'origine ?",
+        confirmBody:
+          "Cette action est irréversible. Il ne restera que la vidéo floutée, et ses flous ne pourront plus être modifiés ni supprimés.",
+        cancel: "Annuler",
+        deleted:
+          "L'original a été supprimé. Les flous ajoutés avant font partie de la vidéo et ne peuvent plus être modifiés.",
+      },
     },
     camera: {
       title: "Caméra",

@@ -814,6 +814,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Rasm hajmi 5 MB dan oshmasligi kerak",
     backgroundBadType: "PNG, JPEG yoki WebP rasmidan foydalaning",
     backgroundFailed: "Rasmni yuklab bo‘lmadi. Qayta urinib ko‘ring.",
+    originalNotReady:
+      "Avval “Yakunlash”ni bosing va xiralashtirilgan video tayyor bo‘lishini kuting, keyin qayta urinib ko‘ring.",
     invalidVisibility: "Koʻrinish qiymati notoʻgʻri",
     deleteVideoFailed: "Video faylni oʻchirib boʻlmadi: {reason}",
     transcriptNotFound: "Transkript topilmadi",
@@ -900,6 +902,22 @@ const messages: AppMessages = {
       failedDescription:
         "Havola yaratildi, lekin video yetib kelmadi. Bir daqiqadan soʻng havolani qayta ochib koʻring yoki yangisini yozib oling.",
       comment: "Fikr",
+    },
+    processing: {
+      title: "Bu video qayta ishlanmoqda",
+      description: "Tayyor bo‘lgach, shu yerda paydo bo‘ladi.",
+      making: "Xiralashtirilgan video tayyorlanmoqda… {percent}%",
+      nowNothing: "Bu tugamaguncha tomoshabinlar videoni ko‘ra olmaydi.",
+      nowEarlier:
+        "Hozircha tomoshabinlar oldingi versiyani ko‘radi. U ham siz xiralashtirgan hamma narsani yashiradi.",
+      keepOpen: "Bu varaqni ochiq qoldiring.",
+      failed: "Xiralashtirilgan videoni tayyorlab bo‘lmadi",
+      unsupported:
+        "Bu brauzer uni tayyorlay olmaydi. Sahifani kompyuterda Chrome yoki Edge orqali oching.",
+      limit:
+        "Oxirgi bir soatda juda ko‘p marta tayyorlandi. Keyinroq urinib ko‘ring.",
+      elsewhere: "Xiralashtirilgan video boshqa varaqda tayyorlanmoqda",
+      retry: "Qayta urinish",
     },
     upgradeBanner: {
       message:
@@ -1232,6 +1250,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transkript",
         design: "Dizayn",
+        blur: "Effektlar",
         camera: "Kamera",
         audio: "Ovoz",
         details: "Tafsilotlar",
@@ -1239,6 +1258,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Transkriptni yashirish",
         design: "Dizaynni yashirish",
+        blur: "Effektlar panelini yopish",
         camera: "Kamerani yashirish",
         audio: "Ovozni yashirish",
         details: "Tafsilotlarni yashirish",
@@ -1246,6 +1266,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Transkriptni koʻrsatish",
         design: "Dizaynni koʻrsatish",
+        blur: "Effektlar panelini ochish",
         camera: "Kamerani ko‘rsatish",
         audio: "Ovozni ko‘rsatish",
         details: "Tafsilotlarni koʻrsatish",
@@ -1296,6 +1317,55 @@ const messages: AppMessages = {
       padding: "Chekka",
       corners: "Burchaklar",
       shadow: "Soya",
+    },
+    blur: {
+      title: "Effektlar",
+      add: { blur: "Xiralashtirish qo‘shish", highlight: "Ajratish qo‘shish" },
+      draw: "Surib chizish",
+      hint: "Ramka chizish uchun videoda suring. Xiralashtirish ostidagi narsani yashiradi, ajratish esa uni hoshiya bilan o‘raydi. Ko‘rinish vaqtini o‘zgartirish uchun vaqt chizig‘idagi yo‘lakni suring.",
+      follow: "Kontentga ergashish",
+      following: "Kuzatilmoqda… {percent}%",
+      followFailed: "Kuzatib bo‘lmadi, ramka bir joyda qoladi.",
+      retry: "Qayta urinish",
+      lostHint: {
+        blur: "Bu yerda kontent topilmadi. Xiralashtirish uni oxirgi ko‘rgan joyida qoladi va u joy kadrdan tashqarida bo‘lsa, hech narsani yashirmaydi. Vaqtni oching va ramkani joyiga qaytaring.",
+        highlight:
+          "Bu yerda kontent topilmadi, ajratish yashirildi. Vaqtni oching va ramkani joyiga qaytaring.",
+      },
+      putBack: "Ramkani qaytarish",
+      playPause: "Ijro etish yoki pauza",
+      items: { blur: "Xiralashtirish {n}", highlight: "Ajratish {n}" },
+      remove: "O‘chirish",
+      kinds: { blur: "Xiralashtirish", highlight: "Ajratish" },
+      strength: "Kuchi",
+      fill: "To‘ldirish",
+      fillColor: "To‘ldirish rangi",
+      opacity: "Shaffofsizlik",
+      border: "Hoshiya",
+      off: "O‘chiq",
+      borderColor: "Hoshiya rangi",
+      borderWidth: "Qalinligi",
+      start: "Boshi",
+      end: "Oxiri",
+      here: { start: "Shu yerdan boshlash", end: "Shu yerda tugatish" },
+      hereHint: {
+        start: "Video hozir turgan joydan boshlash",
+        end: "Video hozir turgan joyda tugatish",
+      },
+      privacyNote:
+        "“Yakunlash”ni bosganingizdan keyin tomoshabinlar xiralashtirilgan joylari olib tashlangan yangi videoni oladi. U tayyor bo‘lguncha video qayta ishlanayotgani ko‘rinadi. Parollar uchun 100% to‘ldirishdan foydalaning, chunki xira matnni ba’zan taxmin qilish mumkin. Ovoz va transkript yashirilmaydi, avval yuklab olingan nusxalarni esa qaytarib bo‘lmaydi.",
+      original: {
+        kept: "Asl videoni faqat siz ocha olasiz, shuning uchun xiralashtirishni hali o‘zgartirish yoki olib tashlash mumkin.",
+        delete: "Asl videoni o‘chirish",
+        notReady:
+          "Asl videoni o‘chirish uchun avval “Yakunlash”ni bosing va xiralashtirilgan video tayyor bo‘lishini kuting.",
+        confirmTitle: "Asl video o‘chirilsinmi?",
+        confirmBody:
+          "Buni ortga qaytarib bo‘lmaydi. Faqat xiralashtirilgan video qoladi, undagi xiralashtirishni endi o‘zgartirib ham, olib tashlab ham bo‘lmaydi.",
+        cancel: "Bekor qilish",
+        deleted:
+          "Asl video o‘chirildi. Undan oldin qo‘shilgan xiralashtirish videoning bir qismi bo‘lib, uni o‘zgartirib bo‘lmaydi.",
+      },
     },
     camera: {
       title: "Kamera",

@@ -8,7 +8,8 @@ import {
   listRecordingsForWorkspace,
   type DashboardRecordingRow,
 } from "@/lib/recordings-db";
-import { viewerMediaUrl } from "@/lib/recording/media-url";
+import { viewerMediaUrl, withVersion } from "@/lib/recording/media-url";
+import { viewerRecording } from "@/lib/recording/safe-copy";
 import { resolveCurrentWorkspace } from "@/lib/current-workspace";
 import {
   PAGE_SIZE,
@@ -106,21 +107,33 @@ export default async function RecordingsPage({
   );
 }
 
-async function toCardRow({
-  storageKey,
-  posterKey,
-  posterThumbKey,
-  webcamStorageKey,
-  ...row
-}: DashboardRecordingRow): Promise<RecordingCardRow> {
+async function toCardRow(
+  recording: DashboardRecordingRow,
+): Promise<RecordingCardRow> {
+  // Members browse here too, so a card shows what viewers get.
+  const shown = viewerRecording(recording);
+  const {
+    storageKey,
+    sourceKey,
+    posterKey,
+    posterThumbKey,
+    webcamStorageKey,
+    originalsId: _originalsId,
+    safeCopyJson: _safeCopyJson,
+    ...row
+  } = shown ?? { ...recording, posterKey: null, posterThumbKey: null };
+  const keys = { ...row, posterKey, posterThumbKey };
   // The card-sized thumbnail where the cron or the upload has made one.
   const posterSource = posterThumbKey ?? posterKey;
   const posterUrl = posterSource
-    ? await viewerMediaUrl(row, posterSource)
+    ? await viewerMediaUrl(keys, posterSource)
     : null;
   const videoUrl =
-    row.state === "ready"
-      ? `${await viewerMediaUrl(row, storageKey)}?v=${row.sizeBytes}`
+    shown && row.state === "ready"
+      ? withVersion(
+          await viewerMediaUrl(keys, sourceKey ?? storageKey),
+          row.sizeBytes,
+        )
       : null;
   const webcamUrl =
     videoUrl && webcamStorageKey && row.webcamState === "ready"
@@ -128,6 +141,10 @@ async function toCardRow({
       : null;
   return {
     ...row,
+    posterBlur: shown ? row.posterBlur : null,
+    // Where the blurs are says what they hide.
+    configJson: shown ? row.configJson : null,
+    sizeBytes: recording.sizeBytes,
     posterUrl,
     videoUrl,
     webcamUrl,

@@ -39,6 +39,7 @@ import { ErrorDialog } from "@/components/videojs/ui/error-dialog";
 import { FullscreenButton } from "@/components/videojs/ui/fullscreen-button";
 import { PiPButton } from "@/components/videojs/ui/pip-button";
 import { PlayButton } from "@/components/videojs/ui/play-button";
+import { BlurLayer, VideoFrameBox } from "./BlurLayer";
 import { PosterLayer } from "./PosterLayer";
 import { TimeSlider } from "@/components/videojs/ui/time-slider";
 import { VolumePopover } from "@/components/videojs/ui/volume-popover";
@@ -53,6 +54,11 @@ import "./player.css";
 import { cn } from "@/lib/utils";
 import { formatTimestamp } from "@/lib/format";
 import { type ChapterCue } from "@/lib/recording/chapter-cues";
+import {
+  hidesPicture,
+  type PlacedBlurs,
+  type RecordingBlur,
+} from "@/lib/recording/blurs";
 import {
   effectiveDurationMs,
   toEditedMs,
@@ -100,6 +106,10 @@ export type RecordingSkinProps = {
   onCaptionPrefs: (patch: Partial<CaptionPrefs>) => void;
   webcam: RecordingWebcam | null;
   webcamRef: RefObject<HTMLVideoElement | null>;
+  videoRef: RefObject<HTMLVideoElement | null>;
+  blurs: RecordingBlur[];
+  stageOverlay?: ReactNode;
+  onBlursPlaced?: (placed: PlacedBlurs) => void;
   syncingCamera: boolean;
   compact: boolean;
   alwaysVisible: boolean;
@@ -160,6 +170,10 @@ export function RecordingSkin({
   onCaptionPrefs,
   webcam,
   webcamRef,
+  videoRef,
+  blurs,
+  stageOverlay,
+  onBlursPlaced,
   syncingCamera,
   compact,
   alwaysVisible,
@@ -180,9 +194,11 @@ export function RecordingSkin({
   const isFullscreen = usePlayer(selectFullscreen)?.isFullscreen ?? false;
   const controlsVisible = usePlayer(selectControls)?.controlsVisible ?? true;
   const started = usePlayer(selectPlayback)?.started ?? false;
+  const isEditor = !!onBlursPlaced;
   const previewing = !!previewLoopUrl && !started;
   // The loops wait for the page: the poster is the first paint, not them.
   const loopReady = useAfterLoad();
+  const isLooping = previewing && loopReady && !stageOverlay;
   const previewMain = useRef<HTMLVideoElement | null>(null);
   const previewCam = useRef<HTMLVideoElement | null>(null);
   // The main loop is the clock: it rewinds at the mark and the camera loop,
@@ -234,7 +250,10 @@ export function RecordingSkin({
         }}
       >
         <div
-          className={hasFrame ? "absolute overflow-hidden" : "absolute inset-0"}
+          className={cn(
+            "isolate",
+            hasFrame ? "absolute overflow-hidden" : "absolute inset-0",
+          )}
           style={hasFrame ? recordingFrameStyle(frame) : undefined}
         >
           {children}
@@ -242,7 +261,7 @@ export function RecordingSkin({
               Its blur covers that, and the sharp frame fades in whole; once
               playback starts the element's poster holds the gap to the first
               frame. */}
-          {posterUrl && !started ? (
+          {posterUrl && !started && !stageOverlay ? (
             <PosterLayer posterUrl={posterUrl} posterBlur={posterBlur} />
           ) : null}
           {previewing && loopReady ? (
@@ -261,6 +280,17 @@ export function RecordingSkin({
                 />
               ) : null}
             </LoopVideo>
+          ) : null}
+          <BlurLayer
+            blurs={blurs}
+            aspect={aspect}
+            videoRef={isLooping ? previewMain : videoRef}
+            onPoster={!started && !stageOverlay && !isLooping}
+            drawsPicture={isEditor && !isLooping}
+            onPlaced={onBlursPlaced}
+          />
+          {stageOverlay ? (
+            <VideoFrameBox aspect={aspect}>{stageOverlay}</VideoFrameBox>
           ) : null}
         </div>
       </div>
@@ -282,9 +312,9 @@ export function RecordingSkin({
         />
       ) : null}
 
-      <BufferingIndicator />
+      {isEditor ? <EditorBuffering /> : <BufferingIndicator />}
       <ErrorDialog />
-      <StartOverlay compact={compact} />
+      {stageOverlay ? null : <StartOverlay compact={compact} />}
 
       {syncingCamera ? (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
@@ -298,23 +328,26 @@ export function RecordingSkin({
         </div>
       ) : null}
 
-      <RecordingControls
-        compact={compact}
-        alwaysVisible={alwaysVisible}
-        timeline={timeline}
-        cuts={cuts}
-        cues={cues}
-        videoUrl={videoUrl}
-        framePreview={framePreview}
-        controlsVisible={controlsVisible}
-        progressOverlay={progressOverlay}
-        controlsExtra={controlsExtra}
-        captionLook={{ prefs: captionPrefs, onChange: onCaptionPrefs }}
-      />
+      {stageOverlay ? null : (
+        <RecordingControls
+          compact={compact}
+          alwaysVisible={alwaysVisible}
+          timeline={timeline}
+          cuts={cuts}
+          cues={cues}
+          videoUrl={videoUrl}
+          framePreview={framePreview}
+          controlsVisible={controlsVisible}
+          progressOverlay={progressOverlay}
+          controlsExtra={controlsExtra}
+          captionLook={{ prefs: captionPrefs, onChange: onCaptionPrefs }}
+          blurs={blurs}
+        />
+      )}
 
       <BottomProgress timeline={timeline} hidden={controlsVisible} />
-      <RecordingHotkeys />
-      <VideoGestures />
+      <RecordingHotkeys canLeavePage={!hidesPicture(blurs)} />
+      {stageOverlay ? null : <VideoGestures />}
       <VideoStatusIndicators />
     </Container>
   );
@@ -389,6 +422,12 @@ function stopPropagation(e: SyntheticEvent): void {
   e.stopPropagation();
 }
 
+// It covers the whole picture, and dragging the timeline is not slow loading.
+function EditorBuffering() {
+  const isSeeking = usePlayer(selectTime)?.seeking ?? false;
+  return isSeeking ? null : <BufferingIndicator />;
+}
+
 function StartOverlay({ compact }: { compact: boolean }) {
   const m = useAppMessages();
   const playback = usePlayer(selectPlayback);
@@ -446,7 +485,9 @@ function StartOverlay({ compact }: { compact: boolean }) {
   );
 }
 
-function RecordingHotkeys() {
+// Players of the system's own (picture-in-picture, casting, an iPhone's full
+// screen) get the bare file, without the blurs drawn over it.
+function RecordingHotkeys({ canLeavePage }: { canLeavePage: boolean }) {
   return (
     <>
       <Hotkey keys="Space" action="togglePaused" />
@@ -463,9 +504,13 @@ function RecordingHotkeys() {
       <Hotkey keys="End" action="seekToPercent" value={100} />
       <Hotkey keys=">" action="speedUp" />
       <Hotkey keys="<" action="speedDown" />
-      <Hotkey keys="f" action="toggleFullscreen" />
+      {canLeavePage || document.fullscreenEnabled ? (
+        <Hotkey keys="f" action="toggleFullscreen" />
+      ) : null}
       <Hotkey keys="c" action="toggleSubtitles" />
-      <Hotkey keys="i" action="togglePictureInPicture" />
+      {canLeavePage ? (
+        <Hotkey keys="i" action="togglePictureInPicture" />
+      ) : null}
     </>
   );
 }
@@ -597,6 +642,7 @@ type RecordingControlsProps = {
     prefs: CaptionPrefs;
     onChange: (patch: Partial<CaptionPrefs>) => void;
   };
+  blurs: RecordingBlur[];
 };
 
 function RateButton() {
@@ -631,6 +677,7 @@ function RecordingControls({
   progressOverlay,
   controlsExtra,
   captionLook,
+  blurs,
 }: RecordingControlsProps) {
   const { edited, durationSeconds, currentSeconds, toTimelineMs } = timeline;
   const frames = useFrameStrip(framePreview ? videoUrl : null);
@@ -641,8 +688,13 @@ function RecordingControls({
     },
     [edited, durationSeconds, cuts],
   );
+  const canLeavePage = !hidesPicture(blurs);
   const preview = framePreview ? (
-    <FramePreview strip={frames} sourceSecondsAt={sourceSecondsAt} />
+    <FramePreview
+      strip={frames}
+      blurs={blurs}
+      sourceSecondsAt={sourceSecondsAt}
+    />
   ) : undefined;
 
   return (
@@ -747,20 +799,26 @@ function RecordingControls({
                     onChange={captionLook.onChange}
                   />
                 </SettingsMenu>
-                <ButtonTooltip side="top">
-                  <CastButton className="media-max-lg:hidden" />
-                </ButtonTooltip>
-                <ButtonTooltip side="top">
-                  <AirPlayButton className="media-max-lg:hidden" />
-                </ButtonTooltip>
-                <ButtonTooltip side="top">
-                  <PiPButton className="media-max-lg:hidden" />
-                </ButtonTooltip>
+                {canLeavePage ? (
+                  <>
+                    <ButtonTooltip side="top">
+                      <CastButton className="media-max-lg:hidden" />
+                    </ButtonTooltip>
+                    <ButtonTooltip side="top">
+                      <AirPlayButton className="media-max-lg:hidden" />
+                    </ButtonTooltip>
+                    <ButtonTooltip side="top">
+                      <PiPButton className="media-max-lg:hidden" />
+                    </ButtonTooltip>
+                  </>
+                ) : null}
               </>
             )}
-            <ButtonTooltip side="top">
-              <FullscreenButton />
-            </ButtonTooltip>
+            {canLeavePage || document.fullscreenEnabled ? (
+              <ButtonTooltip side="top">
+                <FullscreenButton />
+              </ButtonTooltip>
+            ) : null}
           </Controls.Group>
         </Tooltip.Provider>
       </Controls.Content>
