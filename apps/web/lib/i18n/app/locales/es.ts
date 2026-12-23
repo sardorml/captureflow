@@ -1324,6 +1324,48 @@ const messages: AppMessages = {
     blur: {
       title: "Efectos",
       add: { blur: "Añadir desenfoque", highlight: "Añadir resaltado" },
+      detect: {
+        start: {
+          blur: "Detectar datos privados",
+          highlight: "Detectar momentos clave",
+        },
+        hint: "Añade desenfoques o resaltados por ti. El vídeo se revisa en este navegador y no se envía a ningún sitio.",
+        running: "Revisando el vídeo… {percent} %",
+        cancel: "Cancelar",
+        close: "Cerrar",
+        failed: "No se pudo revisar el vídeo.",
+        none: {
+          blur: "No se encontraron datos privados",
+          highlight: "No se encontraron momentos para resaltar",
+        },
+        nothingNew: "No se encontró nada nuevo",
+        added: {
+          blur: "Desenfoques añadidos: {n}",
+          highlight: "Resaltados añadidos: {n}",
+        },
+        check: {
+          blur: "Puede que se pasen por alto datos privados, como nombres, caras y texto difícil de leer. Mira el vídeo completo antes de compartirlo.",
+          highlight:
+            "Abre cada uno en la lista de abajo y elimina los que no necesites.",
+        },
+        left: "Sin añadir: {n}. Una grabación puede tener hasta {max} efectos.",
+        removeAll: "Eliminar todos estos",
+        maybes: "Esto podría ser privado. Haz clic para verlo.",
+        accept: "Desenfocar",
+        dismiss: "Ignorar",
+        spoken:
+          "Dicho en voz alta. Un desenfoque no oculta el sonido, así que corta estas partes si son privadas.",
+        types: {
+          email: "Correo",
+          phone: "Número de teléfono",
+          card: "Número de tarjeta",
+          bank: "Datos bancarios",
+          key: "Clave o token",
+          password: "Contraseña",
+          address: "Dirección",
+          id: "Número de identidad",
+        },
+      },
       draw: "Arrastra para dibujar",
       hint: "Arrastra sobre el vídeo para dibujar un recuadro. Un desenfoque oculta lo que hay debajo y un resaltado le pone un borde alrededor. Arrastra su barra en la línea de tiempo para cambiar cuándo aparece.",
       follow: "Seguir el contenido",

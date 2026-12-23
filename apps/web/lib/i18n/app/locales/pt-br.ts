@@ -1317,6 +1317,48 @@ const messages: AppMessages = {
     blur: {
       title: "Efeitos",
       add: { blur: "Adicionar desfoque", highlight: "Adicionar destaque" },
+      detect: {
+        start: {
+          blur: "Detectar dados privados",
+          highlight: "Detectar destaques",
+        },
+        hint: "Adiciona desfoques ou destaques para você. O vídeo é verificado neste navegador e não é enviado a lugar nenhum.",
+        running: "Verificando o vídeo… {percent}%",
+        cancel: "Cancelar",
+        close: "Fechar",
+        failed: "Não foi possível verificar o vídeo.",
+        none: {
+          blur: "Nenhum dado privado encontrado",
+          highlight: "Nenhum momento para destacar encontrado",
+        },
+        nothingNew: "Nada de novo encontrado",
+        added: {
+          blur: "Desfoques adicionados: {n}",
+          highlight: "Destaques adicionados: {n}",
+        },
+        check: {
+          blur: "Alguns dados privados podem passar despercebidos, como nomes, rostos e texto difícil de ler. Assista ao vídeo inteiro antes de compartilhar.",
+          highlight:
+            "Abra cada um na lista abaixo e exclua os que você não precisa.",
+        },
+        left: "Não adicionados: {n}. Uma gravação pode ter até {max} efeitos.",
+        removeAll: "Excluir todos estes",
+        maybes: "Isto pode ser privado. Clique para ver.",
+        accept: "Desfocar",
+        dismiss: "Ignorar",
+        spoken:
+          "Dito em voz alta. O desfoque não esconde o som, então corte estas partes se forem privadas.",
+        types: {
+          email: "E-mail",
+          phone: "Número de telefone",
+          card: "Número do cartão",
+          bank: "Dados bancários",
+          key: "Chave ou token",
+          password: "Senha",
+          address: "Endereço",
+          id: "Número de documento",
+        },
+      },
       draw: "Arraste para desenhar",
       hint: "Arraste sobre o vídeo para desenhar uma caixa. Um desfoque esconde o que está embaixo, um destaque coloca uma borda em volta. Arraste a barra na linha do tempo para mudar quando ela aparece.",
       follow: "Seguir o conteúdo",

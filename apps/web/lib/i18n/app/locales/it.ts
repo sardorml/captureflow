@@ -1326,6 +1326,48 @@ const messages: AppMessages = {
     blur: {
       title: "Effetti",
       add: { blur: "Aggiungi sfocatura", highlight: "Aggiungi evidenziazione" },
+      detect: {
+        start: {
+          blur: "Rileva dati privati",
+          highlight: "Rileva momenti chiave",
+        },
+        hint: "Aggiunge sfocature o evidenziazioni per te. Il video viene controllato in questo browser e non viene inviato da nessuna parte.",
+        running: "Controllo del video… {percent}%",
+        cancel: "Annulla",
+        close: "Chiudi",
+        failed: "Impossibile controllare il video.",
+        none: {
+          blur: "Nessun dato privato trovato",
+          highlight: "Nessun momento da evidenziare trovato",
+        },
+        nothingNew: "Niente di nuovo trovato",
+        added: {
+          blur: "Sfocature aggiunte: {n}",
+          highlight: "Evidenziazioni aggiunte: {n}",
+        },
+        check: {
+          blur: "Alcuni dati privati possono sfuggire, come nomi, volti e testo difficile da leggere. Guarda tutto il video prima di condividerlo.",
+          highlight:
+            "Apri ognuna nell’elenco qui sotto ed elimina quelle che non ti servono.",
+        },
+        left: "Non aggiunti: {n}. Una registrazione può avere fino a {max} effetti.",
+        removeAll: "Elimina tutti questi",
+        maybes: "Questi dati potrebbero essere privati. Fai clic per vederli.",
+        accept: "Sfoca",
+        dismiss: "Ignora",
+        spoken:
+          "Detto ad alta voce. Una sfocatura non nasconde l’audio, quindi taglia queste parti se sono private.",
+        types: {
+          email: "Email",
+          phone: "Numero di telefono",
+          card: "Numero di carta",
+          bank: "Dati bancari",
+          key: "Chiave o token",
+          password: "Password",
+          address: "Indirizzo",
+          id: "Numero di documento",
+        },
+      },
       draw: "Trascina per disegnare",
       hint: "Trascina sul video per disegnare un riquadro. Una sfocatura nasconde ciò che c'è sotto, un'evidenziazione lo circonda con un bordo. Trascina la sua barra sulla timeline per cambiare quando appare.",
       follow: "Segui il contenuto",

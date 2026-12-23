@@ -1317,6 +1317,45 @@ const messages: AppMessages = {
     blur: {
       title: "Tehosteet",
       add: { blur: "Lisää sumennus", highlight: "Lisää korostus" },
+      detect: {
+        start: { blur: "Etsi yksityiset tiedot", highlight: "Etsi kohokohdat" },
+        hint: "Lisää sumennukset tai korostukset puolestasi. Video tarkistetaan tässä selaimessa, eikä sitä lähetetä minnekään.",
+        running: "Tarkistetaan videota… {percent} %",
+        cancel: "Peruuta",
+        close: "Sulje",
+        failed: "Videota ei voitu tarkistaa.",
+        none: {
+          blur: "Yksityisiä tietoja ei löytynyt",
+          highlight: "Korostettavia kohtia ei löytynyt",
+        },
+        nothingNew: "Mitään uutta ei löytynyt",
+        added: {
+          blur: "Sumennuksia lisätty: {n}",
+          highlight: "Korostuksia lisätty: {n}",
+        },
+        check: {
+          blur: "Yksityisiä tietoja voi jäädä huomaamatta, kuten nimiä, kasvoja ja vaikealukuista tekstiä. Katso koko video ennen kuin jaat sen.",
+          highlight:
+            "Avaa jokainen alla olevasta luettelosta ja poista ne, joita et tarvitse.",
+        },
+        left: "Lisäämättä: {n}. Tallenteessa voi olla enintään {max} tehostetta.",
+        removeAll: "Poista kaikki nämä",
+        maybes: "Nämä voivat olla yksityisiä. Katso kohta napsauttamalla sitä.",
+        accept: "Sumenna",
+        dismiss: "Ohita",
+        spoken:
+          "Sanottu ääneen. Sumennus ei piilota ääntä, joten leikkaa nämä kohdat pois, jos ne ovat yksityisiä.",
+        types: {
+          email: "Sähköposti",
+          phone: "Puhelinnumero",
+          card: "Kortin numero",
+          bank: "Pankkitiedot",
+          key: "Avain tai tunnus",
+          password: "Salasana",
+          address: "Osoite",
+          id: "Henkilönumero",
+        },
+      },
       draw: "Piirrä vetämällä",
       hint: "Piirrä ruutu vetämällä videon päällä. Sumennus piilottaa alla olevan kohdan, korostus piirtää sen ympärille reunuksen. Muuta ajankohtaa vetämällä palkkia aikajanalla.",
       follow: "Seuraa sisältöä",

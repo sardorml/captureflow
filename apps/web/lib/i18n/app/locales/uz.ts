@@ -1321,6 +1321,48 @@ const messages: AppMessages = {
     blur: {
       title: "Effektlar",
       add: { blur: "Xiralashtirish qo‘shish", highlight: "Ajratish qo‘shish" },
+      detect: {
+        start: {
+          blur: "Shaxsiy ma’lumotni topish",
+          highlight: "Muhim joylarni topish",
+        },
+        hint: "Xiralashtirish yoki ajratishlarni siz uchun qo‘shadi. Video shu brauzerda tekshiriladi va hech qayerga yuborilmaydi.",
+        running: "Video tekshirilmoqda… {percent}%",
+        cancel: "Bekor qilish",
+        close: "Yopish",
+        failed: "Videoni tekshirib bo‘lmadi.",
+        none: {
+          blur: "Shaxsiy ma’lumot topilmadi",
+          highlight: "Ajratiladigan joy topilmadi",
+        },
+        nothingNew: "Yangi narsa topilmadi",
+        added: {
+          blur: "Qo‘shilgan xiralashtirishlar: {n}",
+          highlight: "Qo‘shilgan ajratishlar: {n}",
+        },
+        check: {
+          blur: "Ismlar, yuzlar va o‘qish qiyin bo‘lgan matn kabi shaxsiy ma’lumotlar e’tibordan chetda qolishi mumkin. Ulashishdan oldin videoni to‘liq ko‘rib chiqing.",
+          highlight:
+            "Quyidagi ro‘yxatdan har birini ochib ko‘ring va keraksizlarini o‘chiring.",
+        },
+        left: "Qo‘shilmadi: {n}. Bitta yozuvda ko‘pi bilan {max} ta effekt bo‘lishi mumkin.",
+        removeAll: "Bularning hammasini o‘chirish",
+        maybes: "Bular shaxsiy bo‘lishi mumkin. Ko‘rish uchun bosing.",
+        accept: "Xiralashtirish",
+        dismiss: "E’tiborsiz qoldirish",
+        spoken:
+          "Ovoz chiqarib aytilgan. Xiralashtirish ovozni yashirmaydi, shaxsiy bo‘lsa, bu qismlarni kesib tashlang.",
+        types: {
+          email: "Email",
+          phone: "Telefon raqami",
+          card: "Karta raqami",
+          bank: "Bank ma’lumotlari",
+          key: "Kalit yoki token",
+          password: "Parol",
+          address: "Manzil",
+          id: "Hujjat raqami",
+        },
+      },
       draw: "Surib chizish",
       hint: "Ramka chizish uchun videoda suring. Xiralashtirish ostidagi narsani yashiradi, ajratish esa uni hoshiya bilan o‘raydi. Ko‘rinish vaqtini o‘zgartirish uchun vaqt chizig‘idagi yo‘lakni suring.",
       follow: "Kontentga ergashish",

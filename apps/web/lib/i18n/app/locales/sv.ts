@@ -1307,6 +1307,48 @@ const messages: AppMessages = {
     blur: {
       title: "Effekter",
       add: { blur: "Lägg till oskärpa", highlight: "Lägg till markering" },
+      detect: {
+        start: {
+          blur: "Hitta privata uppgifter",
+          highlight: "Hitta höjdpunkter",
+        },
+        hint: "Lägger till oskärpa eller markeringar åt dig. Videon kontrolleras i den här webbläsaren och skickas ingenstans.",
+        running: "Kontrollerar videon… {percent} %",
+        cancel: "Avbryt",
+        close: "Stäng",
+        failed: "Videon kunde inte kontrolleras.",
+        none: {
+          blur: "Inga privata uppgifter hittades",
+          highlight: "Inga ögonblick att markera hittades",
+        },
+        nothingNew: "Inget nytt hittades",
+        added: {
+          blur: "Oskarpa områden tillagda: {n}",
+          highlight: "Markeringar tillagda: {n}",
+        },
+        check: {
+          blur: "Privata uppgifter kan missas, till exempel namn, ansikten och svårläst text. Titta på hela videon innan du delar den.",
+          highlight:
+            "Öppna var och en i listan nedan och ta bort dem du inte behöver.",
+        },
+        left: "Inte tillagda: {n}. En inspelning kan ha upp till {max} effekter.",
+        removeAll: "Ta bort alla dessa",
+        maybes: "Det här kan vara privat. Klicka för att se det.",
+        accept: "Gör oskarp",
+        dismiss: "Ignorera",
+        spoken:
+          "Sagt högt. Oskärpa döljer inte ljud, så klipp bort de här delarna om de är privata.",
+        types: {
+          email: "E-post",
+          phone: "Telefonnummer",
+          card: "Kortnummer",
+          bank: "Bankuppgifter",
+          key: "Nyckel eller token",
+          password: "Lösenord",
+          address: "Adress",
+          id: "ID-nummer",
+        },
+      },
       draw: "Dra för att rita",
       hint: "Dra på videon för att rita en ruta. Oskärpa döljer det som är under, en markering sätter en kantlinje runt det. Dra i dess stapel på tidslinjen för att ändra när den visas.",
       follow: "Följ innehållet",

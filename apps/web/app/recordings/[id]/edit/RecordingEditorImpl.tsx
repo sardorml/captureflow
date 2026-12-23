@@ -26,11 +26,14 @@ import {
 } from "@/lib/recording/blurs";
 import { fmt } from "@/lib/i18n/format";
 import { addCut, cutsEqual, type RecordingCut } from "@/lib/recording/cuts";
+import type { TranscriptSegment } from "@/lib/recording/types";
 import type { RecordingEditorProps } from "./RecordingEditor";
 import { aspectFromPlaceholder } from "@/app/_components/recording/layout";
 import { useSpaceTogglesPlayback } from "@/app/_components/recording/use-space-toggle";
 import { useEditorConfig } from "./use-editor-config";
 import { Spinner } from "@/components/ui/spinner";
+import type { DetectedItem } from "@/lib/recording/detect/private-items";
+import { useDetect } from "./use-detect";
 import { useFollow } from "./use-follow";
 import { useFollowHold } from "./use-follow-hold";
 import { EditorBlurStage } from "./EditorBlurStage";
@@ -44,6 +47,7 @@ import {
   uploadRecordingBackgroundAction,
 } from "@/app/actions";
 
+const NO_SEGMENTS: TranscriptSegment[] = [];
 const TEXT_FIELD =
   "input:not([type=range],[type=checkbox],[type=radio],[type=color]), textarea, [contenteditable]:not([contenteditable=false])";
 
@@ -250,6 +254,21 @@ export function RecordingEditorImpl(props: RecordingEditorProps) {
     onPoster,
   });
   const { unshown } = follow;
+  const segments = initialTranscript?.segments ?? NO_SEGMENTS;
+  const detect = useDetect({
+    videoUrl,
+    segments,
+    config,
+    update,
+  });
+  // Something that may be private, outlined on the frame it was read in.
+  const [maybe, setMaybe] = useState<DetectedItem | null>(null);
+  const shownMaybe =
+    detect.state.status === "done" &&
+    maybe &&
+    detect.state.maybes.includes(maybe)
+      ? maybe
+      : null;
   const {
     isHolding,
     unknownIds,
@@ -500,6 +519,13 @@ export function RecordingEditorImpl(props: RecordingEditorProps) {
             addBlur(NEW_BLUR_BOX, kind);
           },
           onRemove: removeBlurs,
+          detect,
+          onShowMaybe: (item) => {
+            pausePlayback();
+            selectBlur(null);
+            setMaybe(item);
+            seekToMs(item.atMs);
+          },
           onPreview: setBlurPreview,
           onCommit: commitBlur,
           onRetime: (blur, edge, toMs = getCurrentMs()) =>
@@ -561,6 +587,7 @@ export function RecordingEditorImpl(props: RecordingEditorProps) {
                 <EditorBlurStage
                   placeFramesRef={placeFramesRef}
                   blurs={placedBlurs}
+                  maybe={shownMaybe}
                   selectedId={selectedBlurId}
                   onSelect={selectBlur}
                   drawKind={drawKind}

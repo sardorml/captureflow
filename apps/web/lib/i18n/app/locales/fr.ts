@@ -1340,6 +1340,48 @@ const messages: AppMessages = {
     blur: {
       title: "Effets",
       add: { blur: "Ajouter un flou", highlight: "Ajouter un encadré" },
+      detect: {
+        start: {
+          blur: "Détecter les données privées",
+          highlight: "Détecter les moments clés",
+        },
+        hint: "Ajoute des flous ou des mises en évidence pour vous. La vidéo est analysée dans ce navigateur et n’est envoyée nulle part.",
+        running: "Analyse de la vidéo… {percent} %",
+        cancel: "Annuler",
+        close: "Fermer",
+        failed: "La vidéo n’a pas pu être analysée.",
+        none: {
+          blur: "Aucune donnée privée trouvée",
+          highlight: "Aucun moment à mettre en évidence trouvé",
+        },
+        nothingNew: "Rien de nouveau trouvé",
+        added: {
+          blur: "Flous ajoutés : {n}",
+          highlight: "Mises en évidence ajoutées : {n}",
+        },
+        check: {
+          blur: "Des données privées peuvent être oubliées, comme des noms, des visages ou du texte difficile à lire. Regardez toute la vidéo avant de la partager.",
+          highlight:
+            "Ouvrez chacune dans la liste ci-dessous et supprimez celles dont vous n’avez pas besoin.",
+        },
+        left: "Non ajoutés : {n}. Un enregistrement peut avoir jusqu’à {max} effets.",
+        removeAll: "Tout supprimer",
+        maybes: "Ces éléments sont peut-être privés. Cliquez pour les voir.",
+        accept: "Flouter",
+        dismiss: "Ignorer",
+        spoken:
+          "Dit à voix haute. Un flou ne masque pas le son : coupez ces passages s’ils sont privés.",
+        types: {
+          email: "E-mail",
+          phone: "Numéro de téléphone",
+          card: "Numéro de carte",
+          bank: "Coordonnées bancaires",
+          key: "Clé ou jeton",
+          password: "Mot de passe",
+          address: "Adresse",
+          id: "Numéro d’identité",
+        },
+      },
       draw: "Glisser pour tracer",
       hint: "Faites glisser sur la vidéo pour tracer un cadre. Un flou cache ce qui se trouve dessous, un encadré l'entoure d'une bordure. Faites glisser sa barre sur la timeline pour changer le moment où il apparaît.",
       follow: "Suivre le contenu",

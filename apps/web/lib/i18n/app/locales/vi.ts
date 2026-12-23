@@ -1303,6 +1303,45 @@ const messages: AppMessages = {
     blur: {
       title: "Hiệu ứng",
       add: { blur: "Thêm vùng mờ", highlight: "Thêm khung nổi bật" },
+      detect: {
+        start: { blur: "Tìm dữ liệu riêng tư", highlight: "Tìm điểm nổi bật" },
+        hint: "Tự thêm vùng làm mờ hoặc điểm nổi bật cho bạn. Video được kiểm tra ngay trong trình duyệt này và không được gửi đi đâu.",
+        running: "Đang kiểm tra video… {percent}%",
+        cancel: "Hủy",
+        close: "Đóng",
+        failed: "Không thể kiểm tra video.",
+        none: {
+          blur: "Không tìm thấy dữ liệu riêng tư",
+          highlight: "Không tìm thấy khoảnh khắc nào để làm nổi bật",
+        },
+        nothingNew: "Không tìm thấy gì mới",
+        added: {
+          blur: "Đã thêm vùng làm mờ: {n}",
+          highlight: "Đã thêm điểm nổi bật: {n}",
+        },
+        check: {
+          blur: "Có thể bỏ sót dữ liệu riêng tư, như tên, khuôn mặt và chữ khó đọc. Hãy xem toàn bộ video trước khi chia sẻ.",
+          highlight:
+            "Mở từng mục trong danh sách bên dưới và xóa những mục bạn không cần.",
+        },
+        left: "Chưa thêm: {n}. Một bản ghi có thể có tối đa {max} hiệu ứng.",
+        removeAll: "Xóa tất cả mục này",
+        maybes: "Những mục này có thể là riêng tư. Nhấp để xem.",
+        accept: "Làm mờ",
+        dismiss: "Bỏ qua",
+        spoken:
+          "Được nói thành tiếng. Làm mờ không che được âm thanh, vì vậy hãy cắt các đoạn này nếu chúng riêng tư.",
+        types: {
+          email: "Email",
+          phone: "Số điện thoại",
+          card: "Số thẻ",
+          bank: "Thông tin ngân hàng",
+          key: "Khóa hoặc token",
+          password: "Mật khẩu",
+          address: "Địa chỉ",
+          id: "Số giấy tờ",
+        },
+      },
       draw: "Kéo để vẽ",
       hint: "Kéo trên video để vẽ khung. Vùng mờ che phần bên dưới, khung nổi bật viền quanh phần đó. Kéo thanh của khung trên dòng thời gian để đổi lúc nó xuất hiện.",
       follow: "Bám theo nội dung",

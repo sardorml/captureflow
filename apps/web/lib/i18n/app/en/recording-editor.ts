@@ -103,6 +103,45 @@ export const RECORDING_EDITOR = {
   blur: {
     title: "Effects",
     add: { blur: "Add blur", highlight: "Add highlight" },
+    detect: {
+      start: {
+        blur: "Detect private data",
+        highlight: "Detect highlights",
+      },
+      hint: "Adds blurs or highlights for you. The video is checked in this browser and is not sent anywhere.",
+      running: "Checking the video… {percent}%",
+      cancel: "Cancel",
+      close: "Close",
+      failed: "The video could not be checked.",
+      none: {
+        blur: "No private data found",
+        highlight: "No moments to highlight found",
+      },
+      nothingNew: "Nothing new found",
+      added: { blur: "Blurs added: {n}", highlight: "Highlights added: {n}" },
+      check: {
+        blur: "Private data can be missed, such as names, faces and text that is hard to read. Watch the whole video before you share it.",
+        highlight:
+          "Open each one in the list below and delete those you don't need.",
+      },
+      left: "Not added: {n}. A recording can have up to {max} effects.",
+      removeAll: "Delete all of these",
+      maybes: "These might be private. Click one to see it.",
+      accept: "Blur",
+      dismiss: "Ignore",
+      spoken:
+        "Said out loud. A blur can't hide sound, so cut these parts if they are private.",
+      types: {
+        email: "Email",
+        phone: "Phone number",
+        card: "Card number",
+        bank: "Bank details",
+        key: "Key or token",
+        password: "Password",
+        address: "Address",
+        id: "ID number",
+      },
+    },
     draw: "Drag to draw",
     hint: "Drag on the video to draw a box. A blur hides what is under it, a highlight puts a border around it. Drag its bar on the timeline to change when it shows.",
     follow: "Follow content",

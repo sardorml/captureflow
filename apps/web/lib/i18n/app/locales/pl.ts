@@ -1336,6 +1336,48 @@ const messages: AppMessages = {
     blur: {
       title: "Efekty",
       add: { blur: "Dodaj rozmycie", highlight: "Dodaj wyróżnienie" },
+      detect: {
+        start: {
+          blur: "Wykryj dane prywatne",
+          highlight: "Wykryj ważne momenty",
+        },
+        hint: "Dodaje rozmycia lub wyróżnienia za Ciebie. Wideo jest sprawdzane w tej przeglądarce i nigdzie nie jest wysyłane.",
+        running: "Sprawdzanie wideo… {percent}%",
+        cancel: "Anuluj",
+        close: "Zamknij",
+        failed: "Nie udało się sprawdzić wideo.",
+        none: {
+          blur: "Nie znaleziono danych prywatnych",
+          highlight: "Nie znaleziono momentów do wyróżnienia",
+        },
+        nothingNew: "Nie znaleziono nic nowego",
+        added: {
+          blur: "Dodane rozmycia: {n}",
+          highlight: "Dodane wyróżnienia: {n}",
+        },
+        check: {
+          blur: "Niektóre dane prywatne mogą zostać pominięte, na przykład imiona i nazwiska, twarze i trudny do odczytania tekst. Obejrzyj całe wideo, zanim je udostępnisz.",
+          highlight:
+            "Otwórz każde z listy poniżej i usuń te, których nie potrzebujesz.",
+        },
+        left: "Nie dodano: {n}. Nagranie może mieć maksymalnie {max} efektów.",
+        removeAll: "Usuń wszystkie te",
+        maybes: "To mogą być dane prywatne. Kliknij, aby zobaczyć.",
+        accept: "Rozmyj",
+        dismiss: "Ignoruj",
+        spoken:
+          "Powiedziane na głos. Rozmycie nie ukrywa dźwięku, więc wytnij te fragmenty, jeśli są prywatne.",
+        types: {
+          email: "E-mail",
+          phone: "Numer telefonu",
+          card: "Numer karty",
+          bank: "Dane bankowe",
+          key: "Klucz lub token",
+          password: "Hasło",
+          address: "Adres",
+          id: "Numer dokumentu",
+        },
+      },
       draw: "Przeciągnij, by dodać",
       hint: "Przeciągnij po filmie, aby narysować ramkę. Rozmycie ukrywa to, co jest pod spodem, a wyróżnienie otacza to obramowaniem. Przeciągnij pasek na osi czasu, aby zmienić czas wyświetlania.",
       follow: "Podążaj za treścią",

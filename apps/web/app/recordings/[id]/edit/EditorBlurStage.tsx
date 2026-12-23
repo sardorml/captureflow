@@ -36,6 +36,7 @@ type Props = {
   placeFramesRef: RefObject<((placed: PlacedBlurs) => void) | null>;
   blurs: RecordingBlur[];
   // Outlined while its frame shows, to decide about it.
+  maybe: { atMs: number; rect: BlurBox } | null;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   drawKind: BlurKind;
@@ -67,6 +68,7 @@ const percent = (box: BlurBox) => ({
 export function EditorBlurStage({
   placeFramesRef,
   blurs,
+  maybe,
   selectedId,
   onSelect,
   drawKind,
@@ -84,6 +86,7 @@ export function EditorBlurStage({
   useEffect(() => () => endDragRef.current?.(), []);
 
   const framesRef = useRef(new Map<string, HTMLDivElement>());
+  const maybeRef = useRef<HTMLDivElement | null>(null);
   const placedRef = useRef<PlacedBlurs>({ boxes: new Map(), frameMs: 0 });
   // Selected, but lost out of view: there is nothing on the picture to drag back.
   const [isGone, setIsGone] = useState(false);
@@ -97,6 +100,10 @@ export function EditorBlurStage({
         el.style.visibility = box ? "visible" : "hidden";
         if (box) Object.assign(el.style, percent(box));
       }
+      if (maybeRef.current && maybe) {
+        const isShown = Math.floor(placed.frameMs + 0.01) === maybe.atMs;
+        maybeRef.current.style.visibility = isShown ? "visible" : "hidden";
+      }
       setIsGone(
         !!selected &&
           !placed.boxes.has(selected.id) &&
@@ -104,7 +111,7 @@ export function EditorBlurStage({
           boxAt(selected, placed.frameMs).lost,
       );
     },
-    [selected],
+    [selected, maybe],
   );
   // On every render, for frames that are new. The blurs are drawn before this
   // runs, so the one from the last render has to stay until it is replaced.
@@ -293,6 +300,14 @@ export function EditorBlurStage({
           <Move aria-hidden />
           {t.putBack}
         </Button>
+      ) : null}
+      {maybe ? (
+        <div
+          ref={maybeRef}
+          data-maybe
+          className="pointer-events-none invisible absolute rounded-xs bg-amber-400/20 outline-2 outline-amber-500 outline-dashed"
+          style={percent(maybe.rect)}
+        />
       ) : null}
       {drawing ? (
         <div

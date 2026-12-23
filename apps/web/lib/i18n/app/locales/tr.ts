@@ -1319,6 +1319,45 @@ const messages: AppMessages = {
     blur: {
       title: "Efektler",
       add: { blur: "Bulanıklık ekle", highlight: "Vurgu ekle" },
+      detect: {
+        start: { blur: "Özel verileri bul", highlight: "Önemli anları bul" },
+        hint: "Bulanıklıkları veya vurguları sizin için ekler. Video bu tarayıcıda kontrol edilir ve hiçbir yere gönderilmez.",
+        running: "Video kontrol ediliyor… %{percent}",
+        cancel: "İptal",
+        close: "Kapat",
+        failed: "Video kontrol edilemedi.",
+        none: {
+          blur: "Özel veri bulunamadı",
+          highlight: "Vurgulanacak an bulunamadı",
+        },
+        nothingNew: "Yeni bir şey bulunamadı",
+        added: {
+          blur: "Eklenen bulanıklık: {n}",
+          highlight: "Eklenen vurgu: {n}",
+        },
+        check: {
+          blur: "Adlar, yüzler ve okunması zor metinler gibi özel veriler gözden kaçabilir. Paylaşmadan önce videonun tamamını izleyin.",
+          highlight:
+            "Aşağıdaki listeden her birini açın ve ihtiyacınız olmayanları silin.",
+        },
+        left: "Eklenmeyen: {n}. Bir kayıtta en fazla {max} efekt olabilir.",
+        removeAll: "Bunların hepsini sil",
+        maybes: "Bunlar özel olabilir. Görmek için tıklayın.",
+        accept: "Bulanıklaştır",
+        dismiss: "Yok say",
+        spoken:
+          "Sesli söylendi. Bulanıklık sesi gizlemez, bu bölümler özelse kesin.",
+        types: {
+          email: "E-posta",
+          phone: "Telefon numarası",
+          card: "Kart numarası",
+          bank: "Banka bilgileri",
+          key: "Anahtar veya token",
+          password: "Parola",
+          address: "Adres",
+          id: "Kimlik numarası",
+        },
+      },
       draw: "Sürükleyerek çiz",
       hint: "Kutu çizmek için videoda sürükle. Bulanıklık altındakini gizler, vurgu çevresine kenarlık koyar. Ne zaman görüneceğini değiştirmek için zaman çizelgesindeki çubuğu sürükle.",
       follow: "İçeriği takip et",

@@ -44,6 +44,9 @@ import {
   type RecordingBlur,
 } from "@/lib/recording/blurs";
 import { cn } from "@/lib/utils";
+import type { DetectedItem } from "@/lib/recording/detect/private-items";
+import { EditorDetect } from "./EditorDetect";
+import type { Detect } from "./use-detect";
 import type { FollowState } from "./use-follow";
 import { OptionRow, SolidSwatches, ToggleRow } from "./EditorControls";
 
@@ -64,6 +67,8 @@ export type EditorBlurPanelProps = BlurEdits & {
   onDrawKind: (kind: BlurKind) => void;
   onAdd: (kind: BlurKind) => void;
   onRemove: (ids: string[]) => void;
+  detect: Detect;
+  onShowMaybe: (item: DetectedItem) => void;
   onTogglePlay: () => void;
   originalDeleted: boolean;
   canDeleteOriginal: boolean;
@@ -83,6 +88,8 @@ export function EditorBlurPanel({
   onDrawKind,
   onAdd,
   onRemove,
+  detect,
+  onShowMaybe,
   onTogglePlay,
   originalDeleted,
   canDeleteOriginal,
@@ -117,6 +124,14 @@ export function EditorBlurPanel({
           <Play aria-hidden />
         </Button>
       </div>
+      <EditorDetect
+        detect={detect}
+        blurs={blurs}
+        disabled={edits.follow.busy}
+        onRemove={onRemove}
+        onSeek={edits.onSeek}
+        onShowMaybe={onShowMaybe}
+      />
       <OptionRow
         label={t.draw}
         value={drawKind}
@@ -150,6 +165,9 @@ export function EditorBlurPanel({
                     />
                     <span className="min-w-0 flex-1 truncate">
                       {fmt(t.items[blur.kind], { n: numbers[i]! })}
+                      {blur.detected
+                        ? ` · ${t.detect.types[blur.detected]}`
+                        : null}
                     </span>
                     <span className="text-xs text-fg-muted tabular-nums">
                       {formatTimestampTenths(blur.startMs)} –{" "}

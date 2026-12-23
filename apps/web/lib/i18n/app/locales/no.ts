@@ -1308,6 +1308,45 @@ const messages: AppMessages = {
     blur: {
       title: "Effekter",
       add: { blur: "Legg til uskarphet", highlight: "Legg til utheving" },
+      detect: {
+        start: { blur: "Finn private data", highlight: "Finn høydepunkter" },
+        hint: "Legger til uskarphet eller uthevinger for deg. Videoen sjekkes i denne nettleseren og sendes ikke noe sted.",
+        running: "Sjekker videoen… {percent} %",
+        cancel: "Avbryt",
+        close: "Lukk",
+        failed: "Videoen kunne ikke sjekkes.",
+        none: {
+          blur: "Fant ingen private data",
+          highlight: "Fant ingen øyeblikk å utheve",
+        },
+        nothingNew: "Fant ikke noe nytt",
+        added: {
+          blur: "Uskarpe områder lagt til: {n}",
+          highlight: "Uthevinger lagt til: {n}",
+        },
+        check: {
+          blur: "Private data kan bli oversett, for eksempel navn, ansikter og tekst som er vanskelig å lese. Se hele videoen før du deler den.",
+          highlight:
+            "Åpne hver av dem i listen nedenfor, og slett dem du ikke trenger.",
+        },
+        left: "Ikke lagt til: {n}. Et opptak kan ha opptil {max} effekter.",
+        removeAll: "Slett alle disse",
+        maybes: "Dette kan være privat. Klikk for å se det.",
+        accept: "Gjør uskarp",
+        dismiss: "Ignorer",
+        spoken:
+          "Sagt høyt. Uskarphet skjuler ikke lyd, så klipp bort disse delene hvis de er private.",
+        types: {
+          email: "E-post",
+          phone: "Telefonnummer",
+          card: "Kortnummer",
+          bank: "Bankopplysninger",
+          key: "Nøkkel eller token",
+          password: "Passord",
+          address: "Adresse",
+          id: "ID-nummer",
+        },
+      },
       draw: "Dra for å tegne",
       hint: "Dra på videoen for å tegne en boks. Uskarphet skjuler det som er under, en utheving setter en kantlinje rundt det. Dra i linjen på tidslinjen for å endre når den vises.",
       follow: "Følg innholdet",

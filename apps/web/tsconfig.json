@@ -21,6 +21,7 @@
     "next-env.d.ts",
     "cloudflare-env.d.ts",
     "upng.d.ts",
+    "tesseract-wasm.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts"
