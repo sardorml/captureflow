@@ -21,6 +21,14 @@ describe("cronMatches", () => {
       false,
     );
   });
+
+  it("matches every few minutes", () => {
+    const at = (time: string) =>
+      cronMatches("*/5 * * * *", new Date(`2026-01-01T${time}Z`));
+    expect(at("07:00:00")).toBe(true);
+    expect(at("07:35:10")).toBe(true);
+    expect(at("07:36:00")).toBe(false);
+  });
 });
 
 describe("toWorkersAiOutput", () => {
