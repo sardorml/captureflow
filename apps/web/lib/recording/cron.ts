@@ -10,6 +10,7 @@ import { createD1Db } from "./db-d1";
 import {
   audioPartPrefixFor,
   objectKeysFor,
+  originalsPrefixFor,
   screenshotObjectKeysFor,
   segmentPrefixFor,
   THUMB_SUFFIX,
@@ -20,11 +21,13 @@ import {
   posterDigest,
   posterThumbnail,
 } from "./poster-blur";
+import { finishHiding } from "./private-original";
 import { deleteObjectsWithPrefix } from "./r2-prefix";
 
 /*
  * Cron handlers, invoked by the wrapper worker's `scheduled()` entry:
- * runHourlyMultipartGc and backfillPosterDerivatives on `0 * * * *`,
+ * hideOriginals every five minutes, runHourlyMultipartGc and
+ * backfillPosterDerivatives on `0 * * * *`,
  * runDailyRetentionSweep on `0 4 * * *`.
  * The bucket's only lifecycle rule aborts incomplete multipart uploads after
  * 7 days — there is no object-expiry rule, so nothing catches a silent cron.
@@ -55,6 +58,10 @@ const MAX_BATCHES = 50;
 
 export async function retryCdnPurges(env: CronEnv): Promise<void> {
   await retryQueuedPurges(env);
+}
+
+export async function hideOriginals(env: CronEnv): Promise<void> {
+  await finishHiding(env);
 }
 
 export async function runHourlyMultipartGc(env: CronEnv): Promise<void> {
@@ -248,7 +255,8 @@ export async function runDailyRetentionSweep(env: CronEnv): Promise<void> {
               poster_thumb_key AS posterThumbKey,
               webcam_storage_key AS webcamStorageKey, state,
               size_bytes AS sizeBytes, webcam_size_bytes AS webcamSizeBytes,
-              config_json AS configJson
+              config_json AS configJson, source_key AS sourceKey,
+              safe_copy_json AS safeCopyJson, originals_id AS originalsId
          FROM recordings
         WHERE (state = 'ready' AND last_viewed_at < ?
                AND COALESCE(workspace_id, '') NOT IN (SELECT value FROM json_each(?)))
@@ -266,6 +274,9 @@ export async function runDailyRetentionSweep(env: CronEnv): Promise<void> {
         state: string;
         sizeBytes: number;
         webcamSizeBytes: number;
+        sourceKey: string | null;
+        safeCopyJson: string | null;
+        originalsId: string | null;
       }>();
 
     const rows = expiring.results ?? [];
@@ -276,6 +287,12 @@ export async function runDailyRetentionSweep(env: CronEnv): Promise<void> {
           env.BUCKET,
           audioPartPrefixFor(row.storageKey),
         );
+        if (row.originalsId) {
+          await deleteObjectsWithPrefix(
+            env.BUCKET,
+            originalsPrefixFor(row.originalsId),
+          );
+        }
       } catch (err) {
         console.warn(`[cron] r2 delete failed for ${row.slug}:`, err);
       }

@@ -19,6 +19,7 @@ import {
   backfillPosterDerivatives,
   runDailyRetentionSweep,
   runHourlyMultipartGc,
+  hideOriginals,
   sweepUploadSegments,
 } from "../lib/recording/cron";
 import { hydrateTranscriptionJobMessage } from "../lib/recording/transcription";
@@ -152,6 +153,7 @@ setInjectedEnv({
 
 queue.start();
 const stopCron = startCron([
+  { cron: "*/5 * * * *", run: () => hideOriginals(jobEnv) },
   { cron: "0 * * * *", run: () => runHourlyMultipartGc(jobEnv) },
   { cron: "0 * * * *", run: () => backfillPosterDerivatives(jobEnv) },
   { cron: "0 * * * *", run: () => sweepUploadSegments(jobEnv) },

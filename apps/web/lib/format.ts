@@ -39,6 +39,22 @@ export function formatTimestamp(ms: number): string {
   return `${m}:${pad(s)}`;
 }
 
+// A timestamp with tenths of a second, e.g. "0:02.5".
+export function formatTimestampTenths(ms: number): string {
+  const tenths = Math.max(0, Math.round(ms / 100));
+  return `${formatTimestamp(Math.floor(tenths / 10) * 1000)}.${tenths % 10}`;
+}
+
+// A typed time in ms: "2.5", "0:02.5" or "1:02:03". Null when it isn't one.
+export function parseTimestampInput(text: string): number | null {
+  const parts = text.trim().replace(",", ".").split(":");
+  const seconds = parts.pop()!;
+  if (parts.length > 2 || !/^(\d+(\.\d*)?|\.\d+)$/.test(seconds)) return null;
+  if (!parts.every((part) => /^\d+$/.test(part))) return null;
+  const minutes = parts.reduce((total, part) => total * 60 + Number(part), 0);
+  return Math.round((minutes * 60 + Number(seconds)) * 1000);
+}
+
 /** Compact relative time, e.g. "5m ago", "2h ago", "3d ago", "1y ago". */
 /*
  * English keeps its compact form ("5m ago"); any other language gets its own

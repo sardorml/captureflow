@@ -11,6 +11,7 @@ import {
   recordingWallpaperKey,
   recordingWallpaperUrl,
 } from "./recording-config";
+import { DEFAULT_BLUR_STYLES } from "@/lib/recording/blurs";
 
 const PUBLIC_DIR = new URL("../public", import.meta.url).pathname;
 
@@ -54,6 +55,7 @@ describe("hydrateRecordingConfig", () => {
         { startMs: 1000, endMs: 2000 },
         { startMs: 3000, endMs: 4000 },
       ],
+      blurs: [],
     });
   });
 
@@ -62,8 +64,27 @@ describe("hydrateRecordingConfig", () => {
       JSON.stringify({ background: "#fff" }),
     );
     expect(legacy.cuts).toEqual([]);
+    expect(legacy.blurs).toEqual([]);
     expect(legacy.cameraHidden).toBe(false);
     expect(legacy.cameraPoint).toBe(null);
+  });
+
+  it("keeps saved blurs and drops broken ones", () => {
+    const blur = {
+      ...DEFAULT_BLUR_STYLES.blur,
+      id: "a",
+      kind: "blur" as const,
+      x: 0.1,
+      y: 0.1,
+      width: 0.3,
+      height: 0.2,
+      startMs: 0,
+      endMs: 1000,
+      strength: 70,
+    };
+    expect(
+      hydrateRecordingConfig({ blurs: [blur, { id: "b" }] }).blurs,
+    ).toEqual([blur]);
   });
 
   it("drops a camera point that isn't two finite numbers", () => {

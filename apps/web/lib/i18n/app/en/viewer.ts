@@ -68,6 +68,21 @@ export const VIEWER = {
       "The link was created but the video never arrived. Try the link again in a minute, or record a fresh one.",
     comment: "Comment",
   },
+  processing: {
+    title: "This video is being processed",
+    description: "It will show up here when it's ready.",
+    making: "Making the blurred video… {percent}%",
+    nowNothing: "Viewers can't watch until this is done.",
+    nowEarlier:
+      "Viewers see the earlier version for now. It still hides everything you blurred.",
+    keepOpen: "Keep this tab open.",
+    failed: "The blurred video couldn't be made",
+    unsupported:
+      "This browser can't make it. Open this page in Chrome or Edge on a computer.",
+    limit: "It was made too many times in the last hour. Try again later.",
+    elsewhere: "The blurred video is being made in another tab",
+    retry: "Try again",
+  },
   upgradeBanner: {
     message:
       "{usage} on the Free plan. Upgrade for unlimited recordings in full quality.",

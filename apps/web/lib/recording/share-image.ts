@@ -5,6 +5,13 @@ import {
   RECORDING_GRADIENT_PRESETS,
   type RecordingConfig,
 } from "@/lib/recording-config";
+import {
+  blurOnPoster,
+  blurOutline,
+  blurRadius,
+  inPaintOrder,
+  type RecordingBlur,
+} from "./blurs";
 import { coverRect, frameLayout, gradientLine, type Rect } from "./export-plan";
 
 export type Rgba = { width: number; height: number; data: Uint8Array };
@@ -42,6 +49,7 @@ export async function shareImageVersion(input: {
   width: number;
   height: number;
   frame: ShareFrame;
+  blurs: readonly RecordingBlur[];
 }): Promise<string> {
   const { frame } = input;
   const text = JSON.stringify([
@@ -55,6 +63,8 @@ export async function shareImageVersion(input: {
     frame.padding,
     frame.radius,
     frame.shadow,
+    // Only when there are any, so pictures already made keep their address.
+    ...(input.blurs.length > 0 ? [input.blurs] : []),
   ]);
   const digest = await crypto.subtle.digest(
     "SHA-256",
@@ -92,6 +102,7 @@ export function decodeJpeg(
 export function composeShareImage(input: {
   poster: Rgba;
   frame: ShareFrame;
+  blurs: readonly RecordingBlur[];
   backgroundImage: Rgba | null;
   width: number;
   height: number;
@@ -134,6 +145,10 @@ export function composeShareImage(input: {
     Math.max(1, Math.round(rect.height)),
     "contain",
   );
+  for (const item of inPaintOrder(input.blurs)) {
+    const blur = blurOnPoster(item);
+    if (blur) coverInto(screen, blur);
+  }
   const left = Math.floor(rect.x);
   const top = Math.floor(rect.y);
   for (let y = top; y < Math.min(height, top + screen.height + 1); y++) {
@@ -155,6 +170,81 @@ export function composeShareImage(input: {
   }
 
   return Uint8Array.from(encode(out, SHARE_IMAGE_QUALITY).data);
+}
+
+// A box up to the edge must not lose its border to rounding; one that has moved
+// past it does.
+const snugTo = (size: number, room: number): number =>
+  size - room <= 2 ? Math.min(size, room) : size;
+
+function coverInto(image: Rgba, blur: RecordingBlur): void {
+  const boxX = Math.floor(blur.x * image.width);
+  const boxY = Math.floor(blur.y * image.height);
+  const boxWidth = Math.ceil(blur.width * image.width) + 1;
+  const boxHeight = Math.ceil(blur.height * image.height) + 1;
+  // Only the part in the picture is drawn; the corners belong to the whole box.
+  const x0 = Math.max(0, boxX);
+  const y0 = Math.max(0, boxY);
+  const width = Math.min(image.width, boxX + boxWidth) - x0;
+  const height = Math.min(image.height, boxY + boxHeight) - y0;
+  if (width <= 0 || height <= 0) return;
+  const rect = {
+    x: boxX - x0,
+    y: boxY - y0,
+    width: snugTo(boxWidth, image.width - boxX),
+    height: snugTo(boxHeight, image.height - boxY),
+  };
+  const { radius, border } = blurOutline(blur, image.width, image.height);
+  const borderRgb = hexToRgb(blur.borderColor);
+  const fillRgb = hexToRgb(blur.fill);
+  const inside = blurRadius(blur)
+    ? softened(image, x0, y0, width, height, blur)
+    : null;
+  const opacity = blur.filled ? blur.fillOpacity / 100 : 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const d = roundedRectDistance(x + 0.5, y + 0.5, rect, radius);
+      const coverage = clamp01(0.5 - d);
+      if (coverage <= 0) continue;
+      const edge = border > 0 ? clamp01(d + border + 0.5) : 0;
+      const from = (y * width + x) * 4;
+      const o = ((y0 + y) * image.width + x0 + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const under = image.data[o + c]!;
+        const base = inside ? inside.data[from + c]! : under;
+        const filled = base + (fillRgb[c]! - base) * opacity;
+        const drawn = filled + (borderRgb[c]! - filled) * edge;
+        image.data[o + c] = under + (drawn - under) * coverage;
+      }
+    }
+  }
+}
+
+function softened(
+  image: Rgba,
+  x0: number,
+  y0: number,
+  width: number,
+  height: number,
+  blur: RecordingBlur,
+): Rgba {
+  const box: Rgba = {
+    width,
+    height,
+    data: new Uint8Array(width * height * 4),
+  };
+  for (let y = 0; y < height; y++) {
+    const from = ((y0 + y) * image.width + x0) * 4;
+    box.data.set(image.data.subarray(from, from + width * 4), y * width * 4);
+  }
+  const cell = Math.max(2, blurRadius(blur) * image.width * 2);
+  const small = resizeInto(
+    box,
+    Math.max(1, Math.round(width / cell)),
+    Math.max(1, Math.round(height / cell)),
+    "cover",
+  );
+  return resizeInto(small, width, height, "cover");
 }
 
 function paintBackground(

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppMessages } from "@/components/app-i18n-provider";
 import type { RecordingConfig } from "@/lib/recording-config";
+import { blursEqual } from "@/lib/recording/blurs";
 import { cutsEqual } from "@/lib/recording/cuts";
 import { saveRecordingConfigAction } from "@/app/actions";
 
@@ -17,6 +18,8 @@ type History = { stack: RecordingConfig[]; pointer: number };
 export type EditorConfig = {
   config: RecordingConfig;
   update: (patch: Partial<RecordingConfig>) => void;
+  // Changes every version in the history at once, so it is not a step to undo.
+  amend: (change: (config: RecordingConfig) => RecordingConfig) => void;
   undo: () => void;
   redo: () => void;
   canUndo: boolean;
@@ -129,6 +132,12 @@ export function useEditorConfig(
     });
   }, []);
 
+  const amend = useCallback(
+    (change: (config: RecordingConfig) => RecordingConfig) =>
+      setHistory((h) => ({ ...h, stack: h.stack.map(change) })),
+    [],
+  );
+
   const undo = useCallback(() => {
     setHistory((h) => (h.pointer > 0 ? { ...h, pointer: h.pointer - 1 } : h));
   }, []);
@@ -152,6 +161,7 @@ export function useEditorConfig(
   return {
     config,
     update,
+    amend,
     undo,
     redo,
     canUndo: history.pointer > 0,
@@ -175,6 +185,7 @@ function shallowEqualConfig(a: RecordingConfig, b: RecordingConfig): boolean {
     a.cameraHidden === b.cameraHidden &&
     a.micMuted === b.micMuted &&
     a.systemMuted === b.systemMuted &&
-    cutsEqual(a.cuts, b.cuts)
+    cutsEqual(a.cuts, b.cuts) &&
+    blursEqual(a.blurs, b.blurs)
   );
 }

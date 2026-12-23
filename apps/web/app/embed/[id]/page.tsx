@@ -18,11 +18,13 @@ import {
   withVersion,
 } from "@/lib/recording/media-url";
 import { parseRecordingConfigJson } from "@/lib/recording-config";
+import { mediaKeyOf, viewerRecording } from "@/lib/recording/safe-copy";
 import { isValidSlug } from "@/lib/recording/slug";
 import { APP_WEB_SITE_URL, PRODUCT_NAME, viewUrlFor } from "@/lib/site";
 import { getAppI18n } from "@/lib/i18n/app/server";
 import { fmt } from "@/lib/i18n/format";
 import { EmbedPlayer } from "./EmbedPlayer";
+import { EmbedProcessing } from "./EmbedProcessing";
 
 export const dynamic = "force-dynamic";
 
@@ -42,13 +44,18 @@ export default async function EmbedPage({
 }) {
   const { id } = await params;
   if (!isValidSlug(id)) notFound();
-  const row = await getRecording(id);
-  if (!row || row.state !== "ready") notFound();
+  const found = await getRecording(id);
+  if (!found || found.state !== "ready") notFound();
 
   const requestHeaders = await headers();
   const visitorResult = await verifySession(requestHeaders.get("cookie"));
   const visitor = visitorResult === "unknown" ? null : visitorResult;
-  if (!canViewResource(visitor, row)) notFound();
+  if (!canViewResource(visitor, found)) notFound();
+  const row = viewerRecording(found);
+  if (!row) {
+    const { messages: m } = await getAppI18n();
+    return <EmbedProcessing slug={id} text={m.viewer.processing.title} />;
+  }
 
   const isOwner = !!(visitor && row.userId && visitor.userId === row.userId);
   void (
@@ -61,7 +68,7 @@ export default async function EmbedPage({
 
   const [videoUrlRaw, posterUrlRaw, reactions, webcamUrlRaw, transcriptRow] =
     await Promise.all([
-      viewerMediaUrl(row, row.storageKey),
+      viewerMediaUrl(row, mediaKeyOf(row)),
       row.posterKey
         ? viewerMediaUrl(row, row.posterKey)
         : Promise.resolve(undefined),

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { sealMediaLink } from "@/lib/media-link";
+import { normalizeBlurs } from "@/lib/recording/blurs";
 
 const getRecording = vi.fn();
 const getScreenshot = vi.fn();
@@ -37,10 +39,28 @@ vi.mock("@/lib/recording/db", () => ({
 vi.mock("@/lib/recording/verify-session", () => ({
   verifySessionOrNull: (...a: unknown[]) => recordingSession(...a),
 }));
+const stored = (key: string) => ({
+  body: key,
+  size: key.length,
+  httpMetadata: {},
+  writeHttpMetadata: () => {},
+  arrayBuffer: async () => new TextEncoder().encode(key).buffer,
+});
+const env = {
+  DB: {},
+  BETTER_AUTH_SECRET: "secret",
+  BUCKET: {
+    get: async (key: string) => stored(key),
+    head: async (key: string) => stored(key),
+  },
+};
 vi.mock("@/lib/recording/cf-env", () => ({
-  getCloudflareEnv: async () => ({
-    BUCKET: { get: async () => ({ body: "bytes", size: 5 }) },
-  }),
+  getCloudflareEnv: async () => env,
+}));
+vi.mock("@/lib/cf-env", () => ({
+  getAppWebEnv: async () => env,
+  getInjectedEnv: () => env,
+  runInBackground: async () => {},
 }));
 vi.mock("@/lib/screenshot/db", () => ({
   getScreenshot: (...a: unknown[]) => getScreenshot(...a),
@@ -58,6 +78,14 @@ const summary = await import("./r/summary-chapters/[id]/route");
 const transcript = await import("./r/transcript/[id]/route");
 const captions = await import("./r/transcript/[id]/captions/route");
 const recordingDownload = await import("./r/download/route");
+const source = await import("./r/source/[id]/route");
+const safe = await import("./r/safe/[id]/route");
+const og = await import("./r/og/[slug]/route");
+const state = await import("./r/state/route");
+const waveformAudio = await import("./r/waveform/[id]/audio/route");
+const sealed = await import("./r/m/[token]/route");
+const media = await import("./r/media/[...key]/route");
+const selfHostedMedia = await import("../media/[...key]/route");
 const screenshotDownload = await import("./s/download/route");
 
 const SLUG = "abcdefgh23";
@@ -78,6 +106,7 @@ function recording(visibility: string) {
     visibility,
     userId: "owner",
     workspaceId: "ws",
+    storageKey: "videos/plain.mp4",
     durationMs: 10_000,
     summaryChaptersJson: null,
     captureJson: null,
@@ -182,6 +211,170 @@ describe.each(writes)("POST %s", (_name, call) => {
     getRecording.mockResolvedValue(recording("workspace"));
     recordingSession.mockResolvedValue(MEMBER);
     expect((await call()).status).toBe(200);
+  });
+});
+
+/*
+ * Every route that serves a recording's picture, against storage whose objects
+ * name themselves, so an answer that has the original in it gives itself away.
+ */
+describe("a blurred recording", () => {
+  const blur = {
+    id: "a",
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1,
+    startMs: 0,
+    endMs: 1000,
+    strength: 50,
+  };
+  const copy = {
+    key: "videos/copy.mp4",
+    sizeBytes: 4,
+    posterKey: "posters/copy.jpg",
+    thumbKey: "posters/copy.thumb2.jpg",
+    blurs: normalizeBlurs([blur]),
+  };
+  const blurred = (over: object = {}) => ({
+    ...recording("public"),
+    storageKey: "videos/old.mp4",
+    sourceKey: "originals/o1.mp4",
+    posterKey: "originals/o1.jpg",
+    posterThumbKey: "originals/o1.thumb2.jpg",
+    posterBlur: "data:original",
+    webcamStorageKey: null,
+    webcamState: "none",
+    sizeBytes: 8,
+    width: 64,
+    height: 36,
+    configJson: JSON.stringify({ blurs: [blur], background: "#ffffff" }),
+    safeCopyJson: null,
+    safeJobJson: null,
+    ...over,
+  });
+
+  const routes = {
+    download: () => recordingDownload.GET(req(`/api/r/download?slug=${SLUG}`)),
+    "source video": () => source.GET(req(`/api/r/source/${SLUG}`), BY_ID),
+    "source poster": () =>
+      source.GET(req(`/api/r/source/${SLUG}?file=poster`), BY_ID),
+    "source thumb": () =>
+      source.GET(req(`/api/r/source/${SLUG}?file=thumb`), BY_ID),
+    "preview image": () =>
+      og.GET(req(`/api/r/og/${SLUG}?v=1`), {
+        params: Promise.resolve({ slug: SLUG }),
+      }),
+    "waveform audio": () =>
+      waveformAudio.GET(req(`/api/r/waveform/${SLUG}/audio`), BY_ID),
+    "copy status": () => safe.GET(req(`/api/r/safe/${SLUG}`), BY_ID),
+    state: () => state.GET(req(`/api/r/state?slug=${SLUG}`)),
+    "sealed link": async () =>
+      sealed.GET(req("/api/r/m/x"), {
+        params: Promise.resolve({
+          token: await sealMediaLink("secret", "originals/o1.mp4"),
+        }),
+      }),
+    "local media": () =>
+      media.GET(req("/api/r/media/originals/o1.mp4"), {
+        params: Promise.resolve({ key: ["originals", "o1.mp4"] }),
+      }),
+    "self-hosted media": () =>
+      selfHostedMedia.GET(req("/media/originals/o1.mp4"), {
+        params: Promise.resolve({ key: ["originals", "o1.mp4"] }),
+      }),
+  };
+  const outsiders = [
+    ["a signed-out visitor", null],
+    ["a signed-in stranger", STRANGER],
+    ["a workspace member", MEMBER],
+  ] as const;
+  const cases = Object.entries(routes).flatMap(([name, call]) =>
+    outsiders.map(([who, visitor]) => [name, who, call, visitor] as const),
+  );
+
+  describe.each([
+    ["without a copy", {}],
+    ["with a copy", { safeCopyJson: JSON.stringify(copy) }],
+    [
+      "with a copy that misses a blur",
+      {
+        safeCopyJson: JSON.stringify({
+          ...copy,
+          blurs: normalizeBlurs([{ ...blur, id: "other" }]),
+        }),
+      },
+    ],
+  ])("%s", (_name, over) => {
+    it.each(cases)(
+      "%s never gives the original to %s",
+      async (_r, _w, call, visitor) => {
+        getRecording.mockResolvedValue(blurred(over));
+        recordingSession.mockResolvedValue(visitor);
+        const res = await call();
+        expect(await res.text()).not.toContain("originals/");
+      },
+    );
+  });
+
+  it("downloads as the copy, for its owner too", async () => {
+    getRecording.mockResolvedValue(
+      blurred({ safeCopyJson: JSON.stringify(copy) }),
+    );
+    for (const visitor of [null, OWNER]) {
+      recordingSession.mockResolvedValue(visitor);
+      const res = await routes.download();
+      expect(await res.text()).toBe("videos/copy.mp4");
+    }
+  });
+
+  it("has no download until the copy is ready", async () => {
+    getRecording.mockResolvedValue(blurred());
+    recordingSession.mockResolvedValue(null);
+    expect((await routes.download()).status).toBe(409);
+    expect(await (await routes.state()).json()).toMatchObject({
+      processing: true,
+    });
+  });
+
+  it("gives its owner the original to edit", async () => {
+    getRecording.mockResolvedValue(blurred());
+    recordingSession.mockResolvedValue(OWNER);
+    const res = await routes["source video"]();
+    expect(await res.text()).toBe("originals/o1.mp4");
+  });
+
+  it("lets only its owner make the copy", async () => {
+    getRecording.mockResolvedValue(blurred());
+    for (const visitor of [null, STRANGER, MEMBER]) {
+      recordingSession.mockResolvedValue(visitor);
+      const res = await safe.POST(
+        req(`/api/r/safe/${SLUG}`, { step: "start" }),
+        BY_ID,
+      );
+      expect(res.status).toBe(404);
+    }
+  });
+
+  it("is served again to those who may view it once no blur is left", async () => {
+    const plain = { configJson: null };
+    getRecording.mockResolvedValue(blurred(plain));
+    recordingSession.mockResolvedValue(null);
+    expect((await routes["source video"]()).status).toBe(200);
+    getRecording.mockResolvedValue(
+      blurred({ ...plain, visibility: "private" }),
+    );
+    expect((await routes["source video"]()).status).toBe(404);
+  });
+
+  it("downloads as it is when the boxes are only highlights", async () => {
+    getRecording.mockResolvedValue({
+      ...recording("public"),
+      storageKey: "videos/old.mp4",
+      configJson: JSON.stringify({ blurs: [{ ...blur, kind: "highlight" }] }),
+    });
+    recordingSession.mockResolvedValue(null);
+    expect(await (await routes.download()).text()).toBe("videos/old.mp4");
   });
 });
 

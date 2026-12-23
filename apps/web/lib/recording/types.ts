@@ -53,6 +53,13 @@ export type RecordingRow = {
   summaryChaptersJson: string | null;
   // The devices it was made from (lib/recording/capture-report.ts); null before the client reported.
   captureJson: string | null;
+  // What keeps a blurred recording's original from viewers (migration 0041).
+  sourceKey: string | null;
+  originalsId: string | null;
+  hideDueAt: number | null;
+  safeCopyJson: string | null;
+  safeJobJson: string | null;
+  originalDeletedAt: number | null;
 };
 
 export type InitRequest = {

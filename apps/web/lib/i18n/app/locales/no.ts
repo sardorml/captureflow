@@ -804,6 +804,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Bilder kan være opptil 5 MB",
     backgroundBadType: "Bruk et PNG-, JPEG- eller WebP-bilde",
     backgroundFailed: "Bildet kunne ikke lastes opp. Prøv igjen.",
+    originalNotReady:
+      "Trykk på Fullfør og vent til videoen med uskarphet er klar. Prøv deretter på nytt.",
     invalidVisibility: "Ugyldig synlighet",
     deleteVideoFailed: "Kunne ikke slette videofilen: {reason}",
     transcriptNotFound: "Fant ikke transkripsjonen",
@@ -889,6 +891,22 @@ const messages: AppMessages = {
       failedDescription:
         "Lenken ble opprettet, men videoen kom aldri frem. Prøv lenken igjen om et minutt, eller lag et nytt opptak.",
       comment: "Kommenter",
+    },
+    processing: {
+      title: "Videoen behandles",
+      description: "Den vises her når den er klar.",
+      making: "Lager videoen med uskarphet … {percent} %",
+      nowNothing: "Seere kan ikke se videoen før dette er ferdig.",
+      nowEarlier:
+        "Seere ser den forrige versjonen inntil videre. Den skjuler også alt du har gjort uskarpt.",
+      keepOpen: "Hold denne fanen åpen.",
+      failed: "Kunne ikke lage videoen med uskarphet",
+      unsupported:
+        "Denne nettleseren kan ikke lage den. Åpne siden i Chrome eller Edge på en datamaskin.",
+      limit:
+        "Den er laget for mange ganger den siste timen. Prøv igjen senere.",
+      elsewhere: "Videoen med uskarphet lages i en annen fane",
+      retry: "Prøv på nytt",
     },
     upgradeBanner: {
       message:
@@ -1219,6 +1237,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transkripsjon",
         design: "Utforming",
+        blur: "Effekter",
         camera: "Kamera",
         audio: "Lyd",
         details: "Detaljer",
@@ -1226,6 +1245,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Skjul transkripsjonen",
         design: "Skjul utformingen",
+        blur: "Lukk Effekter-panelet",
         camera: "Skjul kameraet",
         audio: "Skjul lyden",
         details: "Skjul detaljene",
@@ -1233,6 +1253,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Vis transkripsjonen",
         design: "Vis utformingen",
+        blur: "Åpne Effekter-panelet",
         camera: "Vis kameraet",
         audio: "Vis lyden",
         details: "Vis detaljene",
@@ -1283,6 +1304,95 @@ const messages: AppMessages = {
       padding: "Luft",
       corners: "Hjørner",
       shadow: "Skygge",
+    },
+    blur: {
+      title: "Effekter",
+      add: { blur: "Legg til uskarphet", highlight: "Legg til utheving" },
+      detect: {
+        start: { blur: "Finn private data", highlight: "Finn høydepunkter" },
+        hint: "Legger til uskarphet eller uthevinger for deg. Videoen sjekkes i denne nettleseren og sendes ikke noe sted.",
+        running: "Sjekker videoen… {percent} %",
+        cancel: "Avbryt",
+        close: "Lukk",
+        failed: "Videoen kunne ikke sjekkes.",
+        none: {
+          blur: "Fant ingen private data",
+          highlight: "Fant ingen øyeblikk å utheve",
+        },
+        nothingNew: "Fant ikke noe nytt",
+        added: {
+          blur: "Uskarpe områder lagt til: {n}",
+          highlight: "Uthevinger lagt til: {n}",
+        },
+        check: {
+          blur: "Private data kan bli oversett, for eksempel navn, ansikter og tekst som er vanskelig å lese. Se hele videoen før du deler den.",
+          highlight:
+            "Åpne hver av dem i listen nedenfor, og slett dem du ikke trenger.",
+        },
+        left: "Ikke lagt til: {n}. Et opptak kan ha opptil {max} effekter.",
+        removeAll: "Slett alle disse",
+        maybes: "Dette kan være privat. Klikk for å se det.",
+        accept: "Gjør uskarp",
+        dismiss: "Ignorer",
+        spoken:
+          "Sagt høyt. Uskarphet skjuler ikke lyd, så klipp bort disse delene hvis de er private.",
+        types: {
+          email: "E-post",
+          phone: "Telefonnummer",
+          card: "Kortnummer",
+          bank: "Bankopplysninger",
+          key: "Nøkkel eller token",
+          password: "Passord",
+          address: "Adresse",
+          id: "ID-nummer",
+        },
+      },
+      draw: "Dra for å tegne",
+      hint: "Dra på videoen for å tegne en boks. Uskarphet skjuler det som er under, en utheving setter en kantlinje rundt det. Dra i linjen på tidslinjen for å endre når den vises.",
+      follow: "Følg innholdet",
+      following: "Følger… {percent} %",
+      followFailed:
+        "Dette kunne ikke følges, så boksen blir stående på ett sted.",
+      retry: "Prøv igjen",
+      lostHint: {
+        blur: "Innholdet ble ikke funnet her. Uskarpheten blir der det sist ble sett, og skjuler ingenting hvis det er utenfor bildet. Åpne et tidspunkt og flytt boksen tilbake.",
+        highlight:
+          "Innholdet ble ikke funnet her, så uthevingen er skjult. Åpne et tidspunkt og flytt boksen tilbake.",
+      },
+      putBack: "Hent boksen tilbake",
+      playPause: "Spill av eller sett på pause",
+      items: { blur: "Uskarphet {n}", highlight: "Utheving {n}" },
+      remove: "Slett",
+      kinds: { blur: "Uskarphet", highlight: "Utheving" },
+      strength: "Styrke",
+      fill: "Fyll",
+      fillColor: "Fyllfarge",
+      opacity: "Dekkevne",
+      border: "Kantlinje",
+      off: "Av",
+      borderColor: "Farge på kantlinjen",
+      borderWidth: "Bredde",
+      start: "Start",
+      end: "Slutt",
+      here: { start: "Start her", end: "Slutt her" },
+      hereHint: {
+        start: "Start der videoen er nå",
+        end: "Slutt der videoen er nå",
+      },
+      privacyNote:
+        "Når du trykker på Fullfør, får seere en ny video der de uskarpe områdene er fjernet. Til den er klar, ser de at videoen behandles. Bruk fyll på 100 % for passord, siden uskarp tekst noen ganger kan gjettes. Lyd og transkripsjon skjules ikke, og kopier som allerede er lastet ned, kan ikke trekkes tilbake.",
+      original: {
+        kept: "Bare du kan åpne originalen, så du kan fortsatt endre eller fjerne uskarphet.",
+        delete: "Slett originalen",
+        notReady:
+          "For å slette originalen må du først trykke på Fullfør og vente til videoen med uskarphet er klar.",
+        confirmTitle: "Slette originalvideoen?",
+        confirmBody:
+          "Dette kan ikke angres. Bare videoen med uskarphet blir igjen, og uskarpheten kan ikke lenger endres eller fjernes.",
+        cancel: "Avbryt",
+        deleted:
+          "Originalen er slettet. Uskarphet som ble lagt til før det, er en del av videoen og kan ikke endres.",
+      },
     },
     camera: {
       title: "Kamera",

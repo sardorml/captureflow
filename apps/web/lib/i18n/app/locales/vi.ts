@@ -802,6 +802,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Ảnh có dung lượng tối đa 5 MB",
     backgroundBadType: "Dùng ảnh PNG, JPEG hoặc WebP",
     backgroundFailed: "Không tải được ảnh lên. Hãy thử lại.",
+    originalNotReady:
+      "Nhấn Hoàn tất và đợi video đã làm mờ sẵn sàng, rồi thử lại.",
     invalidVisibility: "Chế độ hiển thị không hợp lệ",
     deleteVideoFailed: "Không xóa được tệp video: {reason}",
     transcriptNotFound: "Không tìm thấy bản chép lời",
@@ -887,6 +889,22 @@ const messages: AppMessages = {
       failedDescription:
         "Liên kết đã được tạo nhưng video không đến nơi. Hãy thử lại liên kết sau một phút, hoặc quay một bản mới.",
       comment: "Bình luận",
+    },
+    processing: {
+      title: "Video này đang được xử lý",
+      description: "Video sẽ hiện ở đây khi sẵn sàng.",
+      making: "Đang tạo video đã làm mờ… {percent}%",
+      nowNothing: "Người xem chưa thể xem cho đến khi xong.",
+      nowEarlier:
+        "Hiện người xem thấy phiên bản trước. Phiên bản đó vẫn che mọi thứ bạn đã làm mờ.",
+      keepOpen: "Hãy giữ thẻ này mở.",
+      failed: "Không tạo được video đã làm mờ",
+      unsupported:
+        "Trình duyệt này không tạo được video. Hãy mở trang này bằng Chrome hoặc Edge trên máy tính.",
+      limit:
+        "Video đã được tạo quá nhiều lần trong một giờ qua. Hãy thử lại sau.",
+      elsewhere: "Video đã làm mờ đang được tạo trong một thẻ khác",
+      retry: "Thử lại",
     },
     upgradeBanner: {
       message:
@@ -1214,6 +1232,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Bản chép lời",
         design: "Thiết kế",
+        blur: "Hiệu ứng",
         camera: "Camera",
         audio: "Âm thanh",
         details: "Chi tiết",
@@ -1221,6 +1240,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Ẩn bản chép lời",
         design: "Ẩn thiết kế",
+        blur: "Đóng bảng Hiệu ứng",
         camera: "Ẩn camera",
         audio: "Ẩn âm thanh",
         details: "Ẩn chi tiết",
@@ -1228,6 +1248,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Hiện bản chép lời",
         design: "Hiện thiết kế",
+        blur: "Mở bảng Hiệu ứng",
         camera: "Hiện camera",
         audio: "Hiện âm thanh",
         details: "Hiện chi tiết",
@@ -1278,6 +1299,94 @@ const messages: AppMessages = {
       padding: "Khoảng đệm",
       corners: "Góc bo",
       shadow: "Đổ bóng",
+    },
+    blur: {
+      title: "Hiệu ứng",
+      add: { blur: "Thêm vùng mờ", highlight: "Thêm khung nổi bật" },
+      detect: {
+        start: { blur: "Tìm dữ liệu riêng tư", highlight: "Tìm điểm nổi bật" },
+        hint: "Tự thêm vùng làm mờ hoặc điểm nổi bật cho bạn. Video được kiểm tra ngay trong trình duyệt này và không được gửi đi đâu.",
+        running: "Đang kiểm tra video… {percent}%",
+        cancel: "Hủy",
+        close: "Đóng",
+        failed: "Không thể kiểm tra video.",
+        none: {
+          blur: "Không tìm thấy dữ liệu riêng tư",
+          highlight: "Không tìm thấy khoảnh khắc nào để làm nổi bật",
+        },
+        nothingNew: "Không tìm thấy gì mới",
+        added: {
+          blur: "Đã thêm vùng làm mờ: {n}",
+          highlight: "Đã thêm điểm nổi bật: {n}",
+        },
+        check: {
+          blur: "Có thể bỏ sót dữ liệu riêng tư, như tên, khuôn mặt và chữ khó đọc. Hãy xem toàn bộ video trước khi chia sẻ.",
+          highlight:
+            "Mở từng mục trong danh sách bên dưới và xóa những mục bạn không cần.",
+        },
+        left: "Chưa thêm: {n}. Một bản ghi có thể có tối đa {max} hiệu ứng.",
+        removeAll: "Xóa tất cả mục này",
+        maybes: "Những mục này có thể là riêng tư. Nhấp để xem.",
+        accept: "Làm mờ",
+        dismiss: "Bỏ qua",
+        spoken:
+          "Được nói thành tiếng. Làm mờ không che được âm thanh, vì vậy hãy cắt các đoạn này nếu chúng riêng tư.",
+        types: {
+          email: "Email",
+          phone: "Số điện thoại",
+          card: "Số thẻ",
+          bank: "Thông tin ngân hàng",
+          key: "Khóa hoặc token",
+          password: "Mật khẩu",
+          address: "Địa chỉ",
+          id: "Số giấy tờ",
+        },
+      },
+      draw: "Kéo để vẽ",
+      hint: "Kéo trên video để vẽ khung. Vùng mờ che phần bên dưới, khung nổi bật viền quanh phần đó. Kéo thanh của khung trên dòng thời gian để đổi lúc nó xuất hiện.",
+      follow: "Bám theo nội dung",
+      following: "Đang bám theo… {percent}%",
+      followFailed: "Không thể bám theo nên khung đứng yên một chỗ.",
+      retry: "Thử lại",
+      lostHint: {
+        blur: "Không tìm thấy nội dung ở đây. Vùng mờ ở lại nơi thấy lần cuối và không che gì nếu nơi đó nằm ngoài khung hình. Mở một thời điểm và kéo khung về chỗ cũ.",
+        highlight:
+          "Không tìm thấy nội dung ở đây nên khung nổi bật bị ẩn. Mở một thời điểm và kéo khung về chỗ cũ.",
+      },
+      putBack: "Đưa khung trở lại",
+      playPause: "Phát hoặc tạm dừng",
+      items: { blur: "Vùng mờ {n}", highlight: "Khung nổi bật {n}" },
+      remove: "Xóa",
+      kinds: { blur: "Làm mờ", highlight: "Khung nổi bật" },
+      strength: "Độ mạnh",
+      fill: "Tô màu",
+      fillColor: "Màu nền",
+      opacity: "Độ đậm",
+      border: "Viền",
+      off: "Tắt",
+      borderColor: "Màu viền",
+      borderWidth: "Độ dày",
+      start: "Bắt đầu",
+      end: "Kết thúc",
+      here: { start: "Bắt đầu tại đây", end: "Kết thúc tại đây" },
+      hereHint: {
+        start: "Bắt đầu tại thời điểm video đang dừng",
+        end: "Kết thúc tại thời điểm video đang dừng",
+      },
+      privacyNote:
+        "Sau khi bạn nhấn Hoàn tất, người xem nhận được video mới đã xóa các vùng làm mờ. Trong lúc chờ, họ thấy video đang được xử lý. Với mật khẩu, hãy bật Tô màu ở mức 100%, vì đôi khi có thể đoán được chữ bị làm mờ. Âm thanh và bản chép lời không được ẩn, và không thể thu hồi các bản đã tải xuống.",
+      original: {
+        kept: "Chỉ bạn mới mở được video gốc, nên bạn vẫn có thể sửa hoặc xóa vùng mờ.",
+        delete: "Xóa video gốc",
+        notReady:
+          "Để xóa video gốc, trước hết hãy nhấn Hoàn tất và đợi video đã làm mờ sẵn sàng.",
+        confirmTitle: "Xóa video gốc?",
+        confirmBody:
+          "Không thể hoàn tác thao tác này. Chỉ còn lại video đã làm mờ, và bạn không thể sửa hay xóa các vùng mờ trong đó nữa.",
+        cancel: "Hủy",
+        deleted:
+          "Video gốc đã bị xóa. Các vùng mờ thêm trước đó là một phần của video và không thể thay đổi.",
+      },
     },
     camera: {
       title: "Camera",

@@ -12,6 +12,7 @@ import {
   sourceTimeAt,
 } from "./export-plan";
 import { DEFAULT_RECORDING_CONFIG } from "@/lib/recording-config";
+import { DEFAULT_BLUR_STYLES } from "./blurs";
 
 describe("keptSegments", () => {
   it("keeps everything outside the cuts", () => {
@@ -109,6 +110,26 @@ describe("needsRender", () => {
     expect(needsRender(DEFAULT_RECORDING_CONFIG, true)).toBe(true);
     expect(
       needsRender({ ...DEFAULT_RECORDING_CONFIG, background: "violet" }, false),
+    ).toBe(true);
+  });
+});
+
+describe("needsRender with blurs", () => {
+  it("renders so the file has the blur in it", () => {
+    const blur = {
+      ...DEFAULT_BLUR_STYLES.blur,
+      id: "a",
+      kind: "blur" as const,
+      x: 0,
+      y: 0,
+      width: 1,
+      height: 1,
+      startMs: 0,
+      endMs: 1000,
+      strength: 50,
+    };
+    expect(
+      needsRender({ ...DEFAULT_RECORDING_CONFIG, blurs: [blur] }, false),
     ).toBe(true);
   });
 });

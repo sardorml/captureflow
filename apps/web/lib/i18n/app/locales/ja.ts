@@ -799,6 +799,8 @@ const messages: AppMessages = {
     backgroundBadType: "PNG、JPEG、WebPのいずれかの画像を使ってください",
     backgroundFailed:
       "画像をアップロードできませんでした。もう一度お試しください。",
+    originalNotReady:
+      "「完了」を押し、ぼかし入りの動画ができてからもう一度お試しください。",
     invalidVisibility: "公開範囲が無効です",
     deleteVideoFailed: "動画ファイルを削除できませんでした: {reason}",
     transcriptNotFound: "文字起こしが見つかりません",
@@ -883,6 +885,22 @@ const messages: AppMessages = {
       failedDescription:
         "リンクは作成されましたが、動画が届きませんでした。しばらくしてからリンクをもう一度開くか、新しく録画してください。",
       comment: "コメント",
+    },
+    processing: {
+      title: "この動画は処理中です",
+      description: "準備ができるとここに表示されます。",
+      making: "ぼかし入りの動画を作成中… {percent}%",
+      nowNothing: "完了するまで、視聴者は動画を見られません。",
+      nowEarlier:
+        "今は以前のバージョンが表示されています。ぼかした部分はすべて隠れたままです。",
+      keepOpen: "このタブは開いたままにしてください。",
+      failed: "ぼかし入りの動画を作成できませんでした",
+      unsupported:
+        "このブラウザでは作成できません。パソコンの Chrome または Edge でこのページを開いてください。",
+      limit:
+        "短時間に作成した回数が多すぎます。しばらくしてからお試しください。",
+      elsewhere: "ぼかし入りの動画を別のタブで作成中です",
+      retry: "もう一度試す",
     },
     upgradeBanner: {
       message:
@@ -1215,6 +1233,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "文字起こし",
         design: "デザイン",
+        blur: "エフェクト",
         camera: "カメラ",
         audio: "サウンド",
         details: "詳細",
@@ -1222,6 +1241,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "文字起こしを隠す",
         design: "デザインを隠す",
+        blur: "「エフェクト」パネルを閉じる",
         camera: "カメラを隠す",
         audio: "サウンドを隠す",
         details: "詳細を隠す",
@@ -1229,6 +1249,7 @@ const messages: AppMessages = {
       show: {
         transcript: "文字起こしを表示",
         design: "デザインを表示",
+        blur: "「エフェクト」パネルを開く",
         camera: "カメラを表示",
         audio: "サウンドを表示",
         details: "詳細を表示",
@@ -1279,6 +1300,93 @@ const messages: AppMessages = {
       padding: "余白",
       corners: "角の丸み",
       shadow: "影",
+    },
+    blur: {
+      title: "エフェクト",
+      add: { blur: "ぼかしを追加", highlight: "ハイライトを追加" },
+      detect: {
+        start: { blur: "個人情報を検出", highlight: "ハイライトを検出" },
+        hint: "ぼかしやハイライトを自動で追加します。動画はこのブラウザ内で確認され、どこにも送信されません。",
+        running: "動画を確認中… {percent}%",
+        cancel: "キャンセル",
+        close: "閉じる",
+        failed: "動画を確認できませんでした。",
+        none: {
+          blur: "個人情報は見つかりませんでした",
+          highlight: "ハイライトする場面は見つかりませんでした",
+        },
+        nothingNew: "新しいものは見つかりませんでした",
+        added: {
+          blur: "追加したぼかし: {n}",
+          highlight: "追加したハイライト: {n}",
+        },
+        check: {
+          blur: "名前、顔、読みにくい文字などの個人情報は見落とされることがあります。共有する前に動画全体を確認してください。",
+          highlight: "下のリストで順番に開き、不要なものを削除してください。",
+        },
+        left: "追加できなかった数: {n}。録画ごとに追加できるエフェクトは{max}個までです。",
+        removeAll: "これらをすべて削除",
+        maybes: "個人情報の可能性があります。クリックして確認してください。",
+        accept: "ぼかす",
+        dismiss: "無視",
+        spoken:
+          "音声で話されています。ぼかしでは音声を隠せないため、個人情報の場合はこの部分をカットしてください。",
+        types: {
+          email: "メール",
+          phone: "電話番号",
+          card: "カード番号",
+          bank: "銀行情報",
+          key: "キーまたはトークン",
+          password: "パスワード",
+          address: "住所",
+          id: "ID番号",
+        },
+      },
+      draw: "ドラッグで描画",
+      hint: "動画の上をドラッグして枠を描きます。ぼかしは枠の中を隠し、ハイライトは枠線で囲みます。表示する時間はタイムラインのバーをドラッグして変更できます。",
+      follow: "内容に追従",
+      following: "追従を計算中… {percent}%",
+      followFailed: "追従できなかったため、枠は同じ位置に留まります。",
+      retry: "再試行",
+      lostHint: {
+        blur: "ここでは内容が見つかりません。ぼかしは最後に見えた位置に留まり、そこが画面の外なら何も隠しません。時刻を開いて枠を戻してください。",
+        highlight:
+          "ここでは内容が見つからないため、ハイライトは非表示です。時刻を開いて枠を戻してください。",
+      },
+      putBack: "枠を戻す",
+      playPause: "再生または一時停止",
+      items: { blur: "ぼかし {n}", highlight: "ハイライト {n}" },
+      remove: "削除",
+      kinds: { blur: "ぼかし", highlight: "ハイライト" },
+      strength: "強さ",
+      fill: "塗りつぶし",
+      fillColor: "塗りつぶしの色",
+      opacity: "不透明度",
+      border: "枠線",
+      off: "オフ",
+      borderColor: "枠線の色",
+      borderWidth: "太さ",
+      start: "開始",
+      end: "終了",
+      here: { start: "ここから開始", end: "ここで終了" },
+      hereHint: {
+        start: "動画の現在の位置から開始",
+        end: "動画の現在の位置で終了",
+      },
+      privacyNote:
+        "「完了」を押すと、ぼかした部分を取り除いた新しい動画が視聴者に表示されます。準備ができるまでは「処理中」と表示されます。ぼかした文字は推測されることがあるため、パスワードには不透明度100%の塗りつぶしを使ってください。音声と文字起こしは隠れません。すでにダウンロードされた動画は取り消せません。",
+      original: {
+        kept: "元の動画を開けるのは自分だけです。ぼかしは後から変更や削除ができます。",
+        delete: "元の動画を削除",
+        notReady:
+          "元の動画を削除するには、先に「完了」を押し、ぼかし入りの動画ができるまでお待ちください。",
+        confirmTitle: "元の動画を削除しますか？",
+        confirmBody:
+          "この操作は取り消せません。ぼかし入りの動画だけが残り、そのぼかしは変更も削除もできなくなります。",
+        cancel: "キャンセル",
+        deleted:
+          "元の動画は削除されました。それまでのぼかしは動画の一部になっているため、変更できません。",
+      },
     },
     camera: {
       title: "カメラ",

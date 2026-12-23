@@ -21,6 +21,9 @@ type Props = {
   onBack: () => void;
   onFinish: () => void;
   status: SaveStatus;
+  // Shown instead of the save status while a box's path is worked out.
+  busy: string | null;
+  finishing: boolean;
   saveError: string | null;
   canUndo: boolean;
   canRedo: boolean;
@@ -34,6 +37,8 @@ export function EditorTopBar({
   onBack,
   onFinish,
   status,
+  busy,
+  finishing,
   saveError,
   canUndo,
   canRedo,
@@ -55,12 +60,12 @@ export function EditorTopBar({
         status === "error" ? "text-destructive" : "text-fg-muted",
       )}
     >
-      {status === "saving" ? (
+      {busy || status === "saving" ? (
         <Spinner />
       ) : (
         <Smile className="h-4 w-4" aria-hidden />
       )}
-      <span>{statusLabel[status]}</span>
+      <span>{busy ?? statusLabel[status]}</span>
     </span>
   );
 
@@ -130,7 +135,8 @@ export function EditorTopBar({
         >
           <Redo2 className="h-4 w-4" />
         </button>
-        <Button onClick={onFinish} className="ml-1">
+        <Button onClick={onFinish} disabled={finishing} className="ml-1">
+          {finishing ? <Spinner /> : null}
           {t.finish}
         </Button>
       </div>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRecording } from "@/lib/recording/db";
+import { viewerRecording } from "@/lib/recording/safe-copy";
 import { isValidSlug } from "@/lib/recording/slug";
 import { optionsResponse, withCors } from "@/lib/recording/cors";
 import type { RecordingApiError } from "@/lib/recording/types";
@@ -27,6 +28,7 @@ export async function GET(req: NextRequest) {
     NextResponse.json({
       state: row.state,
       visibility: row.visibility,
+      processing: row.state === "ready" && viewerRecording(row) === null,
     }),
   );
 }

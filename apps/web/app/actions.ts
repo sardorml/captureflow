@@ -15,7 +15,7 @@ import {
   updateTranscriptEditsForUser,
   type RecordingVisibility,
 } from "@/lib/recordings-db";
-import { getTranscript } from "@/lib/recording/db";
+import { getRecording, getTranscript } from "@/lib/recording/db";
 import { isValidSlug } from "@/lib/recording/slug";
 import {
   hydrateTranscriptEdits,
@@ -40,7 +40,9 @@ import {
 import {
   audioPartPrefixFor,
   objectKeysFor,
+  originalsPrefixFor,
   screenshotObjectKeysFor,
+  shareImagePrefixFor,
   sourceKeyFor,
   stateKeyFor,
 } from "@captureflow/shared/object-keys";
@@ -52,7 +54,14 @@ import {
   type RecordingConfig,
 } from "@/lib/recording-config";
 import { newStorageId, viewerMediaUrl } from "@/lib/recording/media-url";
+import { runInBackground } from "@/lib/cf-env";
+import { hidesPicture } from "@/lib/recording/blurs";
+import {
+  hideRecordingOriginal,
+  originalEnv,
+} from "@/lib/recording/private-media";
 import { deleteObjectPrefix } from "@/lib/recording/r2";
+import { deleteOriginal } from "@/lib/recording/safe-job";
 import { purgeCachedMedia } from "@/lib/recording/remove";
 import { revokeDeviceToken } from "@/lib/device-tokens";
 import { getAppI18n } from "@/lib/i18n/app/server";
@@ -164,6 +173,10 @@ export async function deleteRecordingAction(slug: string): Promise<{
       .filter((key) => key !== row.storageKey)
       .map((key) => deleteObject(key)),
     deleteObjectPrefix(audioPartPrefixFor(row.storageKey)),
+    deleteObjectPrefix(shareImagePrefixFor(row.storageKey)),
+    ...(row.originalsId
+      ? [deleteObjectPrefix(originalsPrefixFor(row.originalsId))]
+      : []),
   ]);
   await purgeCachedMedia(row);
   await deleteRecordingForAdmin(userId, cleanSlug);
@@ -195,8 +208,12 @@ export async function saveRecordingConfigAction(
     userId,
     cleanSlug,
     JSON.stringify(config),
+    hidesPicture(config.blurs),
   );
   if (!ok) return { error: t.recordingNotFound };
+  if (hidesPicture(config.blurs)) {
+    await runInBackground(hideRecordingOriginal(cleanSlug));
+  }
   // A picture replaced by another upload is deleted; one swapped for a colour stays, so the editor can switch back to it.
   const previous = recordingBackgroundImageFile(
     parseRecordingConfigJson(row.configJson).background,
@@ -207,6 +224,25 @@ export async function saveRecordingConfigAction(
   }
   logUserEvent({ userId, action: "recording.edit", slug: cleanSlug });
   revalidatePath(`/recordings/${cleanSlug}/edit`);
+  revalidatePath("/");
+  return { error: null };
+}
+
+// Leaves only the blurred copy. There is no way back from this one.
+export async function deleteOriginalAction(
+  slug: string,
+): Promise<{ error: string | null }> {
+  const userId = await requireUserId();
+  const t = await actionCopy();
+  if (!isValidSlug(slug)) return { error: t.missingSlug };
+  const row = await getRecording(slug);
+  if (!row || row.userId !== userId) return { error: t.recordingNotFound };
+  const env = await originalEnv();
+  if (!env || !(await deleteOriginal(env, row))) {
+    return { error: t.originalNotReady };
+  }
+  logUserEvent({ userId, action: "recording.delete_original", slug });
+  revalidatePath(`/recordings/${slug}/edit`);
   revalidatePath("/");
   return { error: null };
 }

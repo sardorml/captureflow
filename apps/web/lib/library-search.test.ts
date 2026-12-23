@@ -16,12 +16,14 @@ beforeEach(() => {
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec(`
     CREATE TABLE recordings (slug TEXT, title TEXT, poster_key TEXT,
-      created_at INTEGER, user_id TEXT, state TEXT);
+      created_at INTEGER, user_id TEXT, state TEXT, config_json TEXT,
+      safe_copy_json TEXT);
     CREATE TABLE screenshots (id TEXT, title TEXT, created_at INTEGER,
       user_id TEXT, state TEXT);
   `);
   const rec = sqlite.prepare(
-    `INSERT INTO recordings VALUES (?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO recordings (slug, title, poster_key, created_at, user_id, state)
+     VALUES (?, ?, ?, ?, ?, ?)`,
   );
   rec.run("r1", "Onboarding demo", "posters/r1.jpg", 10, "me", "ready");
   rec.run("r2", "Demo 100% done", null, 30, "me", "ready");

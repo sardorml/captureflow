@@ -230,6 +230,12 @@ export async function initRecording(
     configJson: null,
     summaryChaptersJson: null,
     captureJson: null,
+    sourceKey: null,
+    originalsId: null,
+    hideDueAt: null,
+    safeCopyJson: null,
+    safeJobJson: null,
+    originalDeletedAt: null,
   });
 
   const response: InitResponse = {

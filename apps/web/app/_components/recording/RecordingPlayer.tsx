@@ -15,6 +15,7 @@ import type { VideoPlayerStore } from "@videojs/core/dom";
 import { I18nProvider, selectFullscreen } from "@videojs/react";
 import { Video, VideoPlayer, usePlayer } from "@videojs/react/video";
 import { useAppLocale, useAppMessages } from "@/components/app-i18n-provider";
+import { hidesPicture, type PlacedBlurs } from "@/lib/recording/blurs";
 import type { RecordingConfig } from "@/lib/recording-config";
 import { chapterCues, cuesToTrackUrl } from "@/lib/recording/chapter-cues";
 import { snapOutOfCuts, type RecordingCut } from "@/lib/recording/cuts";
@@ -25,6 +26,7 @@ import { RecordingSkin, type ProgressOverlayInfo } from "./RecordingSkin";
 import { useCaptionPrefs } from "./use-caption-prefs";
 import { useCutSkipper } from "./use-cut-skipper";
 import { useWebcamSync } from "./use-webcam-sync";
+import { watchFrames } from "./watch-frames";
 import { splitMute, type SplitMute } from "@/lib/recording/split-mute";
 
 export type { ProgressOverlayInfo } from "./RecordingSkin";
@@ -45,6 +47,8 @@ export type RecordingPlayerHandle = {
   seek(seconds: number): void;
   // Play if paused, pause if playing; the page's space bar outside the player.
   togglePlay(): void;
+  // Calls back with the recording time of each frame as it is shown.
+  watchFrames(onFrame: (ms: number) => void): () => void;
 };
 
 type Props = {
@@ -90,6 +94,10 @@ type Props = {
   // Takes the whole of its parent instead of sizing from the aspect; the
   // video letterboxes on the background (the editor's canvas).
   fill?: boolean;
+  // Laid over the video's own picture in place of the controls, for editing on it.
+  stageOverlay?: ReactNode;
+  // Called as the blurs are drawn, so what goes with them can move in step.
+  onBlursPlaced?: (placed: PlacedBlurs) => void;
   className?: string;
 };
 
@@ -122,6 +130,8 @@ export const RecordingPlayer = forwardRef<RecordingPlayerHandle, Props>(
       parkInCuts = false,
       landscapeMaxHeightCss,
       fill = false,
+      stageOverlay,
+      onBlursPlaced,
       className,
     },
     handleRef,
@@ -177,6 +187,10 @@ export const RecordingPlayer = forwardRef<RecordingPlayerHandle, Props>(
         },
         seek: (seconds: number) =>
           seekMedia(storeRef, videoRef, seconds, cutsRef.current, parkInCuts),
+        watchFrames: (onFrame) => {
+          const v = videoRef.current;
+          return v ? watchFrames(v, onFrame) : () => {};
+        },
         togglePlay: () => {
           const v = videoRef.current;
           if (!v) return;
@@ -282,6 +296,10 @@ export const RecordingPlayer = forwardRef<RecordingPlayerHandle, Props>(
                   : null
               }
               webcamRef={webcamRef}
+              videoRef={videoRef}
+              blurs={config.blurs}
+              stageOverlay={stageOverlay}
+              onBlursPlaced={onBlursPlaced}
               syncingCamera={syncingCamera}
               compact={compactControls}
               alwaysVisible={controlsAlwaysVisible}
@@ -312,6 +330,9 @@ export const RecordingPlayer = forwardRef<RecordingPlayerHandle, Props>(
                 // the container bg instead of cropping content.
                 className="block h-full w-full object-contain"
                 playsInline
+                // Both show the bare file, without the blurs drawn over it.
+                disablePictureInPicture={hidesPicture(config.blurs)}
+                disableRemotePlayback={hidesPicture(config.blurs)}
                 // With the preview loop fetching the opening seconds of the same
                 // file, buffering here too would download them twice.
                 preload={previewLoop ? "metadata" : "auto"}

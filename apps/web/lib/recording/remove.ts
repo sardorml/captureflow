@@ -4,6 +4,7 @@ import { deleteRecording } from "./db";
 import {
   audioPartPrefixFor,
   objectKeysFor,
+  originalsPrefixFor,
   segmentPrefixFor,
   shareImagePrefixFor,
 } from "@captureflow/shared/object-keys";
@@ -33,6 +34,9 @@ export async function removeRecording(row: RecordingRow): Promise<void> {
     deleteObjectPrefix(audioPartPrefixFor(row.storageKey)),
     deleteObjectPrefix(segmentPrefixFor(row.storageKey)),
     deleteObjectPrefix(shareImagePrefixFor(row.storageKey)),
+    ...(row.originalsId
+      ? [deleteObjectPrefix(originalsPrefixFor(row.originalsId))]
+      : []),
     ...(row.webcamStorageKey
       ? [deleteObjectPrefix(segmentPrefixFor(row.webcamStorageKey))]
       : []),

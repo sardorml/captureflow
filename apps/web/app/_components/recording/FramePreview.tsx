@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createBlurPainter } from "@/lib/recording/blur-canvas";
+import type { RecordingBlur } from "@/lib/recording/blurs";
 import { frameIndexAt } from "@/lib/recording/frame-strip";
 import { cn } from "@/lib/utils";
-import type { FrameStrip } from "./use-frame-strip";
+import { FRAME_OFFSET_SECONDS, type FrameStrip } from "./use-frame-strip";
 
 type Props = {
   strip: FrameStrip | null;
+  blurs: readonly RecordingBlur[];
   // Media time under a point of the slider, as a fraction of its width.
   sourceSecondsAt: (fraction: number) => number;
 };
 
 // The frame under the pointer, shown in the slider's preview popup.
-export function FramePreview({ strip, sourceSecondsAt }: Props) {
+export function FramePreview({ strip, blurs, sourceSecondsAt }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawnRef = useRef(-1);
 
@@ -22,6 +25,7 @@ export function FramePreview({ strip, sourceSecondsAt }: Props) {
     const ctx = canvas?.getContext("2d");
     if (!strip || !canvas || !root || !ctx) return;
     drawnRef.current = -1;
+    const paintBlurs = blurs.length > 0 ? createBlurPainter() : null;
     const draw = (e: PointerEvent): void => {
       const rect = root.getBoundingClientRect();
       if (rect.width <= 0) return;
@@ -35,6 +39,8 @@ export function FramePreview({ strip, sourceSecondsAt }: Props) {
       drawnRef.current = idx;
       try {
         ctx.drawImage(tile, 0, 0);
+        const seconds = strip.times[idx]! + FRAME_OFFSET_SECONDS;
+        paintBlurs?.(ctx, blurs, seconds * 1000);
       } catch {
         drawnRef.current = -1;
       }
@@ -45,7 +51,7 @@ export function FramePreview({ strip, sourceSecondsAt }: Props) {
       root.removeEventListener("pointermove", draw);
       root.removeEventListener("pointerdown", draw);
     };
-  }, [strip, sourceSecondsAt]);
+  }, [strip, blurs, sourceSecondsAt]);
 
   if (!strip) return null;
   return (

@@ -6,6 +6,7 @@ import openNextWorker from "./.open-next/worker.js";
 import { Container } from "@cloudflare/containers";
 import {
   backfillPosterDerivatives,
+  hideOriginals,
   retryCdnPurges,
   runDailyRetentionSweep,
   runHourlyMultipartGc,
@@ -323,6 +324,7 @@ const handler: ExportedHandler<Env> = {
     switch (event.cron) {
       case "*/5 * * * *":
         ctx.waitUntil(refreshRepoStats(env.BUCKET, env.GITHUB_TOKEN));
+        ctx.waitUntil(hideOriginals(env));
         break;
       case "0 * * * *":
         ctx.waitUntil(runHourlyMultipartGc(env));

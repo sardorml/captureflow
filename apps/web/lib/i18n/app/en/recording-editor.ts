@@ -32,6 +32,7 @@ export const RECORDING_EDITOR = {
     tabs: {
       transcript: "Transcript",
       design: "Design",
+      blur: "Effects",
       camera: "Camera",
       audio: "Sound",
       details: "Details",
@@ -39,6 +40,7 @@ export const RECORDING_EDITOR = {
     hide: {
       transcript: "Hide transcript",
       design: "Hide design",
+      blur: "Close the effects panel",
       camera: "Hide camera",
       audio: "Hide sound",
       details: "Hide details",
@@ -46,6 +48,7 @@ export const RECORDING_EDITOR = {
     show: {
       transcript: "Show transcript",
       design: "Show design",
+      blur: "Open the effects panel",
       camera: "Show camera",
       audio: "Show sound",
       details: "Show details",
@@ -96,6 +99,94 @@ export const RECORDING_EDITOR = {
     padding: "Padding",
     corners: "Corners",
     shadow: "Shadow",
+  },
+  blur: {
+    title: "Effects",
+    add: { blur: "Add blur", highlight: "Add highlight" },
+    detect: {
+      start: {
+        blur: "Detect private data",
+        highlight: "Detect highlights",
+      },
+      hint: "Adds blurs or highlights for you. The video is checked in this browser and is not sent anywhere.",
+      running: "Checking the video… {percent}%",
+      cancel: "Cancel",
+      close: "Close",
+      failed: "The video could not be checked.",
+      none: {
+        blur: "No private data found",
+        highlight: "No moments to highlight found",
+      },
+      nothingNew: "Nothing new found",
+      added: { blur: "Blurs added: {n}", highlight: "Highlights added: {n}" },
+      check: {
+        blur: "Private data can be missed, such as names, faces and text that is hard to read. Watch the whole video before you share it.",
+        highlight:
+          "Open each one in the list below and delete those you don't need.",
+      },
+      left: "Not added: {n}. A recording can have up to {max} effects.",
+      removeAll: "Delete all of these",
+      maybes: "These might be private. Click one to see it.",
+      accept: "Blur",
+      dismiss: "Ignore",
+      spoken:
+        "Said out loud. A blur can't hide sound, so cut these parts if they are private.",
+      types: {
+        email: "Email",
+        phone: "Phone number",
+        card: "Card number",
+        bank: "Bank details",
+        key: "Key or token",
+        password: "Password",
+        address: "Address",
+        id: "ID number",
+      },
+    },
+    draw: "Drag to draw",
+    hint: "Drag on the video to draw a box. A blur hides what is under it, a highlight puts a border around it. Drag its bar on the timeline to change when it shows.",
+    follow: "Follow content",
+    following: "Following… {percent}%",
+    followFailed: "Couldn't follow this, so the box stays in one place.",
+    retry: "Try again",
+    lostHint: {
+      blur: "The content could not be found here. The blur stays where it last saw it, and hides nothing if that is out of view. Open a moment and put the box back.",
+      highlight:
+        "The content could not be found here, so the highlight is hidden. Open a moment and move the box back.",
+    },
+    putBack: "Put the box back",
+    playPause: "Play or pause",
+    items: { blur: "Blur {n}", highlight: "Highlight {n}" },
+    remove: "Delete",
+    kinds: { blur: "Blur", highlight: "Highlight" },
+    strength: "Strength",
+    fill: "Fill",
+    fillColor: "Fill color",
+    opacity: "Opacity",
+    border: "Border",
+    off: "Off",
+    borderColor: "Border color",
+    borderWidth: "Width",
+    start: "Start",
+    end: "End",
+    here: { start: "Start here", end: "End here" },
+    hereHint: {
+      start: "Start at the moment the video is on now",
+      end: "End at the moment the video is on now",
+    },
+    privacyNote:
+      "After you press Finish, viewers get a new video with the blurred areas removed. Until it is ready, they see that it is being processed. For passwords, turn on Fill at 100%, since blurred text can sometimes be guessed. Sound and transcript are not hidden, and copies people already downloaded can't be recalled.",
+    original: {
+      kept: "Only you can open the original, so you can still change or remove blurs.",
+      delete: "Delete the original",
+      notReady:
+        "To delete the original, press Finish and wait for the blurred video first.",
+      confirmTitle: "Delete the original video?",
+      confirmBody:
+        "This can't be undone. The blurred video becomes the only one, and its blurs can't be changed or removed anymore.",
+      cancel: "Cancel",
+      deleted:
+        "The original was deleted. The blurs made before that are part of the video and can't be changed.",
+    },
   },
   camera: {
     title: "Camera",

@@ -1,3 +1,4 @@
+import { isPrivateKey } from "@captureflow/shared/object-keys";
 import { getAppWebEnv } from "@/lib/cf-env";
 import { sealMediaLink } from "@/lib/media-link";
 import {
@@ -6,6 +7,7 @@ import {
 } from "@/lib/recording-config";
 import type { ExportSources } from "./export-plan";
 import { publicUrlFor } from "./r2";
+import { mediaKeyOf, sourceUrl } from "./safe-copy";
 
 /*
  * Where a viewer fetches a recording's media. Public media comes from the CDN;
@@ -14,9 +16,25 @@ import { publicUrlFor } from "./r2";
  * Callers must have checked the viewer with canViewResource first.
  */
 export async function viewerMediaUrl(
-  row: { visibility: string },
+  row: {
+    slug: string;
+    visibility: string;
+    posterKey?: string | null;
+    posterThumbKey?: string | null;
+  },
   storageKey: string,
 ): Promise<string> {
+  // An original is checked on each request; a link to it would outlive a blur.
+  if (isPrivateKey(storageKey)) {
+    return sourceUrl(
+      row.slug,
+      storageKey === row.posterKey
+        ? "poster"
+        : storageKey === row.posterThumbKey
+          ? "thumb"
+          : "video",
+    );
+  }
   if (row.visibility === "public") return publicUrlFor(storageKey);
   return sealedMediaUrl(storageKey);
 }
@@ -33,7 +51,9 @@ export async function sealedMediaUrl(storageKey: string): Promise<string> {
 
 export async function exportSourcesFor(
   row: {
+    slug: string;
     storageKey: string;
+    sourceKey: string | null;
     webcamStorageKey: string | null;
     webcamState: string | null;
   },
@@ -41,7 +61,9 @@ export async function exportSourcesFor(
 ): Promise<ExportSources> {
   const image = recordingBackgroundImageFile(background);
   const [videoUrl, webcamUrl, backgroundImageUrl] = await Promise.all([
-    sealedMediaUrl(row.storageKey),
+    isPrivateKey(mediaKeyOf(row))
+      ? sourceUrl(row.slug, "video")
+      : sealedMediaUrl(mediaKeyOf(row)),
     row.webcamStorageKey && row.webcamState === "ready"
       ? sealedMediaUrl(row.webcamStorageKey)
       : null,
@@ -71,7 +93,7 @@ export function posterMimeOf(posterKey: string | null): string {
 
 // Where the uploaded picture a background names is served, under the same rules as the recording's own media.
 export async function backgroundImageUrlFor(
-  row: { visibility: string },
+  row: { slug: string; visibility: string },
   background: string,
 ): Promise<string | null> {
   const file = recordingBackgroundImageFile(background);

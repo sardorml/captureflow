@@ -2,6 +2,7 @@
 
 import {
   Captions,
+  Blend,
   Info,
   Palette,
   Video,
@@ -11,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Tabs as TabsPrimitive } from "radix-ui";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useAppMessages } from "@/components/app-i18n-provider";
 import { TabsContent } from "@/components/ui/tabs";
 import type { RecordingConfig } from "@/lib/recording-config";
@@ -24,12 +25,17 @@ import {
   DetailsList,
   type RecordingDetails,
 } from "./EditorControls";
+import { EditorBlurPanel, type EditorBlurPanelProps } from "./EditorBlurPanel";
 import {
   EditorTranscriptPanel,
   type EditorTranscriptPanelProps,
 } from "./EditorTranscriptPanel";
 
 type Props = {
+  panel: string;
+  onPanel: (panel: string) => void;
+  open: boolean;
+  onOpen: (open: boolean) => void;
   config: RecordingConfig;
   onConfig: (patch: Partial<RecordingConfig>) => void;
   backgroundImage: {
@@ -41,6 +47,7 @@ type Props = {
   aspect: number;
   details: RecordingDetails;
   transcript: EditorTranscriptPanelProps;
+  blur: EditorBlurPanelProps;
   stage: ReactNode;
   timeline: ReactNode;
 };
@@ -48,6 +55,7 @@ type Props = {
 const PANELS = [
   { value: "transcript", icon: Captions },
   { value: "design", icon: Palette },
+  { value: "blur", icon: Blend },
   { value: "camera", icon: Video },
   { value: "audio", icon: Volume2 },
   { value: "details", icon: Info },
@@ -67,6 +75,10 @@ const PANEL_CLASS = "flex min-h-0 flex-1 flex-col p-0 outline-hidden";
  * this owns the layout and takes the stage and timeline as slots.
  */
 export function EditorInspector({
+  panel,
+  onPanel,
+  open,
+  onOpen,
   config,
   onConfig,
   backgroundImage,
@@ -74,11 +86,10 @@ export function EditorInspector({
   aspect,
   details,
   transcript,
+  blur,
   stage,
   timeline,
 }: Props) {
-  const [panel, setPanel] = useState<string>("transcript");
-  const [open, setOpen] = useState(true);
   const m = useAppMessages();
   const t = m.recordingEditor;
   const panels = PANELS.filter((p) => hasWebcam || p.value !== "camera");
@@ -91,7 +102,7 @@ export function EditorInspector({
   return (
     <TabsPrimitive.Root
       value={shownPanel}
-      onValueChange={setPanel}
+      onValueChange={onPanel}
       orientation="vertical"
       activationMode="manual"
       className="flex min-h-0 flex-1"
@@ -131,6 +142,10 @@ export function EditorInspector({
                     </Section>
                   ) : null}
                 </div>
+              </TabsContent>
+
+              <TabsContent value="blur" className={PANEL_CLASS}>
+                <EditorBlurPanel {...blur} />
               </TabsContent>
 
               <TabsContent value="camera" className={PANEL_CLASS}>
@@ -189,7 +204,7 @@ export function EditorInspector({
             <TabsPrimitive.Trigger
               key={value}
               value={value}
-              onClick={() => setOpen(true)}
+              onClick={() => onOpen(true)}
               className={cn(
                 RAIL_ITEM_CLASS,
                 open &&
@@ -203,7 +218,7 @@ export function EditorInspector({
         </TabsPrimitive.List>
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => onOpen(!open)}
           aria-expanded={open}
           aria-label={toggleLabel}
           title={toggleLabel}

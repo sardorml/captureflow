@@ -814,6 +814,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Le immagini possono pesare fino a 5 MB",
     backgroundBadType: "Usa un’immagine PNG, JPEG o WebP",
     backgroundFailed: "Impossibile caricare l’immagine. Riprova.",
+    originalNotReady:
+      "Premi Fine e attendi che il video sfocato sia pronto, poi riprova.",
     invalidVisibility: "Visibilità non valida",
     deleteVideoFailed: "Impossibile eliminare il file video: {reason}",
     transcriptNotFound: "Trascrizione non trovata",
@@ -905,6 +907,21 @@ const messages: AppMessages = {
       failedDescription:
         "Il link è stato creato ma il video non è mai arrivato. Riprova il link tra un minuto, oppure fai una nuova registrazione.",
       comment: "Commenta",
+    },
+    processing: {
+      title: "Questo video è in elaborazione",
+      description: "Apparirà qui quando sarà pronto.",
+      making: "Creazione del video sfocato… {percent}%",
+      nowNothing: "Nessun altro può guardarlo finché non è pronto.",
+      nowEarlier:
+        "Per ora si vede la versione precedente, che nasconde comunque tutto ciò che hai sfocato.",
+      keepOpen: "Tieni aperta questa scheda.",
+      failed: "Impossibile creare il video sfocato",
+      unsupported:
+        "Questo browser non può crearlo. Apri questa pagina in Chrome o Edge su un computer.",
+      limit: "È stato creato troppe volte nell'ultima ora. Riprova più tardi.",
+      elsewhere: "Il video sfocato è in creazione in un'altra scheda",
+      retry: "Riprova",
     },
     upgradeBanner: {
       message:
@@ -1238,6 +1255,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Trascrizione",
         design: "Design",
+        blur: "Effetti",
         camera: "Videocamera",
         audio: "Suono",
         details: "Dettagli",
@@ -1245,6 +1263,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Nascondi la trascrizione",
         design: "Nascondi il design",
+        blur: "Chiudi il pannello Effetti",
         camera: "Nascondi la videocamera",
         audio: "Nascondi il suono",
         details: "Nascondi i dettagli",
@@ -1252,6 +1271,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Mostra la trascrizione",
         design: "Mostra il design",
+        blur: "Apri il pannello Effetti",
         camera: "Mostra la videocamera",
         audio: "Mostra il suono",
         details: "Mostra i dettagli",
@@ -1302,6 +1322,98 @@ const messages: AppMessages = {
       padding: "Margine",
       corners: "Angoli",
       shadow: "Ombra",
+    },
+    blur: {
+      title: "Effetti",
+      add: { blur: "Aggiungi sfocatura", highlight: "Aggiungi evidenziazione" },
+      detect: {
+        start: {
+          blur: "Rileva dati privati",
+          highlight: "Rileva momenti chiave",
+        },
+        hint: "Aggiunge sfocature o evidenziazioni per te. Il video viene controllato in questo browser e non viene inviato da nessuna parte.",
+        running: "Controllo del video… {percent}%",
+        cancel: "Annulla",
+        close: "Chiudi",
+        failed: "Impossibile controllare il video.",
+        none: {
+          blur: "Nessun dato privato trovato",
+          highlight: "Nessun momento da evidenziare trovato",
+        },
+        nothingNew: "Niente di nuovo trovato",
+        added: {
+          blur: "Sfocature aggiunte: {n}",
+          highlight: "Evidenziazioni aggiunte: {n}",
+        },
+        check: {
+          blur: "Alcuni dati privati possono sfuggire, come nomi, volti e testo difficile da leggere. Guarda tutto il video prima di condividerlo.",
+          highlight:
+            "Apri ognuna nell’elenco qui sotto ed elimina quelle che non ti servono.",
+        },
+        left: "Non aggiunti: {n}. Una registrazione può avere fino a {max} effetti.",
+        removeAll: "Elimina tutti questi",
+        maybes: "Questi dati potrebbero essere privati. Fai clic per vederli.",
+        accept: "Sfoca",
+        dismiss: "Ignora",
+        spoken:
+          "Detto ad alta voce. Una sfocatura non nasconde l’audio, quindi taglia queste parti se sono private.",
+        types: {
+          email: "Email",
+          phone: "Numero di telefono",
+          card: "Numero di carta",
+          bank: "Dati bancari",
+          key: "Chiave o token",
+          password: "Password",
+          address: "Indirizzo",
+          id: "Numero di documento",
+        },
+      },
+      draw: "Trascina per disegnare",
+      hint: "Trascina sul video per disegnare un riquadro. Una sfocatura nasconde ciò che c'è sotto, un'evidenziazione lo circonda con un bordo. Trascina la sua barra sulla timeline per cambiare quando appare.",
+      follow: "Segui il contenuto",
+      following: "Seguo… {percent}%",
+      followFailed:
+        "Non è stato possibile seguirlo, quindi il riquadro resta fermo.",
+      retry: "Riprova",
+      lostHint: {
+        blur: "Qui il contenuto non è stato trovato. La sfocatura resta dove l'ha visto l'ultima volta e non nasconde nulla se quel punto è fuori dall'immagine. Apri un momento e rimetti a posto il riquadro.",
+        highlight:
+          "Qui il contenuto non è stato trovato, quindi l'evidenziazione è nascosta. Apri un momento e rimetti a posto il riquadro.",
+      },
+      putBack: "Rimetti a posto il riquadro",
+      playPause: "Riproduci o metti in pausa",
+      items: { blur: "Sfocatura {n}", highlight: "Evidenziazione {n}" },
+      remove: "Elimina",
+      kinds: { blur: "Sfocatura", highlight: "Evidenziazione" },
+      strength: "Intensità",
+      fill: "Riempimento",
+      fillColor: "Colore di riempimento",
+      opacity: "Opacità",
+      border: "Bordo",
+      off: "No",
+      borderColor: "Colore del bordo",
+      borderWidth: "Spessore",
+      start: "Inizio",
+      end: "Fine",
+      here: { start: "Inizia qui", end: "Finisci qui" },
+      hereHint: {
+        start: "Inizia dal punto in cui si trova ora il video",
+        end: "Finisci nel punto in cui si trova ora il video",
+      },
+      privacyNote:
+        "Quando premi Fine, chi guarda riceve un nuovo video senza le aree sfocate. Finché non è pronto, vede che è in elaborazione. Per le password attiva il riempimento al 100%, perché a volte un testo sfocato si può indovinare. L'audio e la trascrizione non vengono nascosti e le copie già scaricate non si possono ritirare.",
+      original: {
+        kept: "Solo tu puoi aprire l'originale, quindi puoi ancora modificare o rimuovere le sfocature.",
+        delete: "Elimina l'originale",
+        notReady:
+          "Per eliminare l'originale, premi prima Fine e attendi che il video sfocato sia pronto.",
+        confirmTitle: "Eliminare il video originale?",
+        confirmBody:
+          "L'operazione non può essere annullata. Resterà solo il video sfocato e le sue sfocature non potranno più essere modificate o rimosse.",
+        cancel: "Annulla",
+        deleted:
+          "L'originale è stato eliminato. Le sfocature aggiunte prima fanno parte del video e non si possono modificare.",
+      },
     },
     camera: {
       title: "Videocamera",

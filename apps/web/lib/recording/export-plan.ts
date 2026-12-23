@@ -221,6 +221,7 @@ export function needsRender(
   return (
     config.background !== "transparent" ||
     config.cuts.length > 0 ||
+    config.blurs.length > 0 ||
     config.systemMuted ||
     hasWebcam
   );

@@ -825,6 +825,8 @@ const messages: AppMessages = {
     backgroundTooLarge: "Obraz może mieć maksymalnie 5 MB",
     backgroundBadType: "Użyj obrazu PNG, JPEG lub WebP",
     backgroundFailed: "Nie udało się przesłać obrazu. Spróbuj ponownie.",
+    originalNotReady:
+      "Kliknij Zakończ i poczekaj na rozmyte wideo, a potem spróbuj ponownie.",
     invalidVisibility: "Nieprawidłowa widoczność",
     deleteVideoFailed: "Nie udało się usunąć pliku wideo: {reason}",
     transcriptNotFound: "Nie znaleziono transkrypcji",
@@ -913,6 +915,22 @@ const messages: AppMessages = {
       failedDescription:
         "Link został utworzony, ale wideo nigdy nie dotarło. Spróbuj otworzyć link ponownie za minutę albo nagraj nowe.",
       comment: "Skomentuj",
+    },
+    processing: {
+      title: "To wideo jest przetwarzane",
+      description: "Pojawi się tutaj, gdy będzie gotowe.",
+      making: "Tworzenie wideo z rozmyciem… {percent}%",
+      nowNothing: "Do tego czasu widzowie nie mogą go obejrzeć.",
+      nowEarlier:
+        "Na razie widzowie widzą poprzednią wersję. Ona też ukrywa wszystko, co zostało rozmyte.",
+      keepOpen: "Nie zamykaj tej karty.",
+      failed: "Nie udało się utworzyć wideo z rozmyciem",
+      unsupported:
+        "Ta przeglądarka nie może go utworzyć. Otwórz tę stronę w Chrome lub Edge na komputerze.",
+      limit:
+        "W ciągu ostatniej godziny utworzono je zbyt wiele razy. Spróbuj później.",
+      elsewhere: "Wideo z rozmyciem powstaje w innej karcie",
+      retry: "Spróbuj ponownie",
     },
     upgradeBanner: {
       message:
@@ -1247,6 +1265,7 @@ const messages: AppMessages = {
       tabs: {
         transcript: "Transkrypcja",
         design: "Wygląd",
+        blur: "Efekty",
         camera: "Kamera",
         audio: "Dźwięk",
         details: "Szczegóły",
@@ -1254,6 +1273,7 @@ const messages: AppMessages = {
       hide: {
         transcript: "Ukryj transkrypcję",
         design: "Ukryj wygląd",
+        blur: "Zamknij panel Efekty",
         camera: "Ukryj kamerę",
         audio: "Ukryj dźwięk",
         details: "Ukryj szczegóły",
@@ -1261,6 +1281,7 @@ const messages: AppMessages = {
       show: {
         transcript: "Pokaż transkrypcję",
         design: "Pokaż wygląd",
+        blur: "Otwórz panel Efekty",
         camera: "Pokaż kamerę",
         audio: "Pokaż dźwięk",
         details: "Pokaż szczegóły",
@@ -1311,6 +1332,98 @@ const messages: AppMessages = {
       padding: "Odstęp",
       corners: "Narożniki",
       shadow: "Cień",
+    },
+    blur: {
+      title: "Efekty",
+      add: { blur: "Dodaj rozmycie", highlight: "Dodaj wyróżnienie" },
+      detect: {
+        start: {
+          blur: "Wykryj dane prywatne",
+          highlight: "Wykryj ważne momenty",
+        },
+        hint: "Dodaje rozmycia lub wyróżnienia za Ciebie. Wideo jest sprawdzane w tej przeglądarce i nigdzie nie jest wysyłane.",
+        running: "Sprawdzanie wideo… {percent}%",
+        cancel: "Anuluj",
+        close: "Zamknij",
+        failed: "Nie udało się sprawdzić wideo.",
+        none: {
+          blur: "Nie znaleziono danych prywatnych",
+          highlight: "Nie znaleziono momentów do wyróżnienia",
+        },
+        nothingNew: "Nie znaleziono nic nowego",
+        added: {
+          blur: "Dodane rozmycia: {n}",
+          highlight: "Dodane wyróżnienia: {n}",
+        },
+        check: {
+          blur: "Niektóre dane prywatne mogą zostać pominięte, na przykład imiona i nazwiska, twarze i trudny do odczytania tekst. Obejrzyj całe wideo, zanim je udostępnisz.",
+          highlight:
+            "Otwórz każde z listy poniżej i usuń te, których nie potrzebujesz.",
+        },
+        left: "Nie dodano: {n}. Nagranie może mieć maksymalnie {max} efektów.",
+        removeAll: "Usuń wszystkie te",
+        maybes: "To mogą być dane prywatne. Kliknij, aby zobaczyć.",
+        accept: "Rozmyj",
+        dismiss: "Ignoruj",
+        spoken:
+          "Powiedziane na głos. Rozmycie nie ukrywa dźwięku, więc wytnij te fragmenty, jeśli są prywatne.",
+        types: {
+          email: "E-mail",
+          phone: "Numer telefonu",
+          card: "Numer karty",
+          bank: "Dane bankowe",
+          key: "Klucz lub token",
+          password: "Hasło",
+          address: "Adres",
+          id: "Numer dokumentu",
+        },
+      },
+      draw: "Przeciągnij, by dodać",
+      hint: "Przeciągnij po filmie, aby narysować ramkę. Rozmycie ukrywa to, co jest pod spodem, a wyróżnienie otacza to obramowaniem. Przeciągnij pasek na osi czasu, aby zmienić czas wyświetlania.",
+      follow: "Podążaj za treścią",
+      following: "Śledzenie… {percent}%",
+      followFailed:
+        "Nie udało się za tym podążać, więc ramka zostaje w miejscu.",
+      retry: "Spróbuj ponownie",
+      lostHint: {
+        blur: "Nie znaleziono tu treści. Rozmycie zostaje tam, gdzie ostatnio była widoczna, i niczego nie zasłania, jeśli to miejsce jest poza obrazem. Otwórz moment i przesuń ramkę z powrotem.",
+        highlight:
+          "Nie znaleziono tu treści, więc wyróżnienie jest ukryte. Otwórz moment i przesuń ramkę z powrotem.",
+      },
+      putBack: "Przywróć ramkę",
+      playPause: "Odtwórz lub wstrzymaj",
+      items: { blur: "Rozmycie {n}", highlight: "Wyróżnienie {n}" },
+      remove: "Usuń",
+      kinds: { blur: "Rozmycie", highlight: "Wyróżnienie" },
+      strength: "Siła",
+      fill: "Wypełnienie",
+      fillColor: "Kolor wypełnienia",
+      opacity: "Krycie",
+      border: "Obramowanie",
+      off: "Wył.",
+      borderColor: "Kolor obramowania",
+      borderWidth: "Grubość",
+      start: "Początek",
+      end: "Koniec",
+      here: { start: "Zacznij tutaj", end: "Zakończ tutaj" },
+      hereHint: {
+        start: "Zacznij w miejscu, w którym jest teraz film",
+        end: "Zakończ w miejscu, w którym jest teraz film",
+      },
+      privacyNote:
+        "Po kliknięciu Zakończ widzowie dostają nowe wideo z usuniętymi rozmytymi obszarami. Dopóki nie będzie gotowe, widzą, że trwa przetwarzanie. Do haseł użyj wypełnienia 100%, bo rozmyty tekst czasem da się odgadnąć. Dźwięk i transkrypcja nie są ukrywane, a pobranych już kopii nie można cofnąć.",
+      original: {
+        kept: "Tylko Ty możesz otworzyć oryginał, więc nadal możesz zmieniać i usuwać rozmycia.",
+        delete: "Usuń oryginał",
+        notReady:
+          "Aby usunąć oryginał, najpierw kliknij Zakończ i poczekaj na wideo z rozmyciem.",
+        confirmTitle: "Usunąć oryginalne wideo?",
+        confirmBody:
+          "Tego nie można cofnąć. Zostanie tylko wideo z rozmyciem, a jego rozmyć nie będzie można już zmienić ani usunąć.",
+        cancel: "Anuluj",
+        deleted:
+          "Oryginał został usunięty. Wcześniejsze rozmycia są częścią wideo i nie można ich zmienić.",
+      },
     },
     camera: {
       title: "Kamera",

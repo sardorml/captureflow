@@ -1,11 +1,14 @@
 export type CronJob = { cron: string; run: () => Promise<void> };
 
-// Only the minute and hour fields are honored ("0 * * * *", "0 4 * * *"),
+// Only the minute and hour fields are honored, as a number, * or */n,
 // which covers every schedule in the wrangler configs. Times are UTC, as on Cloudflare.
 export function cronMatches(cron: string, at: Date): boolean {
   const [minute, hour] = cron.trim().split(/\s+/);
-  const field = (spec: string | undefined, value: number) =>
-    spec === "*" || Number(spec) === value;
+  const field = (spec: string | undefined, value: number) => {
+    const step = /^\*\/(\d+)$/.exec(spec ?? "")?.[1];
+    if (step) return value % Number(step) === 0;
+    return spec === "*" || Number(spec) === value;
+  };
   return field(minute, at.getUTCMinutes()) && field(hour, at.getUTCHours());
 }
 

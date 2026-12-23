@@ -13,6 +13,13 @@ import {
   recordingBackgroundImageKey,
 } from "@/lib/recording-config";
 import { getTranscript } from "@/lib/recording/db";
+import { withVersion } from "@/lib/recording/media-url";
+import {
+  isCurrentCopy,
+  isOriginalPrivate,
+  parseSafeCopy,
+  sourceUrl,
+} from "@/lib/recording/safe-copy";
 import { resolveTranscript } from "@/lib/recording/transcript";
 import { CDN_BASE_URL, viewUrlFor } from "@/lib/site";
 import { RecordingEditor } from "./RecordingEditor";
@@ -50,9 +57,10 @@ export default async function RecordingEditPage({
     status: transcriptStatus,
   } = resolveTranscript(transcriptRow);
 
-  const videoUrl = `${CDN_BASE_URL}/${recording.storageKey}?v=${recording.sizeBytes}`;
+  // Always the original, by an address that stays good when a blur moves the file.
+  const videoUrl = withVersion(sourceUrl(id, "video"), recording.sizeBytes);
   const posterUrl = recording.posterKey
-    ? `${CDN_BASE_URL}/${recording.posterKey}?v=${recording.sizeBytes}`
+    ? withVersion(sourceUrl(id, "poster"), recording.sizeBytes)
     : undefined;
   const webcamUrl =
     recording.webcamStorageKey && recording.webcamState === "ready"
@@ -88,6 +96,14 @@ export default async function RecordingEditPage({
       transcriptStatus={transcriptStatus}
       transcriptHasEdits={hasEdits}
       initialState={recording.state}
+      originalDeleted={recording.originalDeletedAt !== null}
+      canDeleteOriginal={
+        isOriginalPrivate(recording) &&
+        isCurrentCopy(
+          parseSafeCopy(recording.safeCopyJson),
+          initialConfig.blurs,
+        )
+      }
       workspaceName={workspaceRow?.name ?? null}
       allowPublicLinks={workspaceRow?.allow_public_links ?? true}
     />

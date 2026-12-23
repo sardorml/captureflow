@@ -20,6 +20,7 @@ import {
 } from "../../_components/recording/layout";
 import { DEFAULT_REACTIONS } from "@/lib/recording/reactions";
 import { ViewCount } from "./ViewCount";
+import { SafeCopyMaker } from "./SafeCopyMaker";
 
 type PendingViewer = {
   userId: string;
@@ -40,9 +41,12 @@ type PendingRecordingProps = {
   height: number | null;
   // Made by an agent: the wait is the video being generated, not an upload.
   generated: boolean;
+  // Uploaded, but a blur has to be painted in before anyone may watch it.
+  processing?: { failed: boolean };
 };
 
 const POLL_INTERVAL_MS = 1500;
+const PROCESSING_POLL_MS = 5000;
 /*
  * ~10 min cap: the extension lands viewers here right at stop, so a long tail
  * upload on a slow uplink is still in flight well past two minutes. A pending
@@ -64,6 +68,7 @@ export function PendingRecording({
   width,
   height,
   generated,
+  processing,
 }: PendingRecordingProps) {
   const m = useAppMessages();
   const copy = m.viewer.pending;
@@ -71,6 +76,7 @@ export function PendingRecording({
   const [exhausted, setExhausted] = useState(false);
   const [failed, setFailed] = useState(false);
   const attemptsRef = useRef(0);
+  const waitsForCopy = !!processing;
 
   useEffect(() => {
     let cancelled = false;
@@ -88,8 +94,9 @@ export function PendingRecording({
         if (res.ok) {
           const body = (await res.json()) as {
             state: "pending" | "ready" | "failed" | "missing";
+            processing?: boolean;
           };
-          if (body.state === "ready") {
+          if (body.state === "ready" && !body.processing) {
             router.refresh();
             return;
           }
@@ -100,6 +107,10 @@ export function PendingRecording({
         }
       } catch {
         // Fall through to the retry.
+      }
+      if (waitsForCopy) {
+        setTimeout(tick, PROCESSING_POLL_MS);
+        return;
       }
       if (attemptsRef.current >= MAX_ATTEMPTS) {
         setExhausted(true);
@@ -112,7 +123,7 @@ export function PendingRecording({
       cancelled = true;
       clearTimeout(t);
     };
-  }, [slug, router]);
+  }, [slug, router, waitsForCopy]);
 
   const showRetry = exhausted || failed;
 
@@ -165,7 +176,23 @@ export function PendingRecording({
             )}
           >
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-              {showRetry ? (
+              {processing && isOwner ? (
+                <SafeCopyMaker
+                  slug={slug}
+                  failed={processing.failed}
+                  variant="player"
+                />
+              ) : processing ? (
+                <>
+                  <Spinner className="size-6" />
+                  <p className="mt-1 text-base font-semibold text-fg">
+                    {m.viewer.processing.title}
+                  </p>
+                  <p className="max-w-xs text-sm text-fg-muted">
+                    {m.viewer.processing.description}
+                  </p>
+                </>
+              ) : showRetry ? (
                 <>
                   <p className="text-base font-semibold text-fg">
                     {copy.failedTitle}

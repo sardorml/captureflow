@@ -102,6 +102,10 @@ const SERVER_LABELS: Record<string, [ActivityKind, string]> = {
   "recording.transcript_reset": ["recording", "Reset a transcript"],
   "recording.chapters_edit": ["recording", "Edited chapters"],
   "recording.delete": ["recording", "Deleted a recording"],
+  "recording.delete_original": [
+    "recording",
+    "Deleted the original of a blurred recording",
+  ],
   "recording.discard": ["recording", "Discarded a recording"],
   "comment.delete": ["recording", "Deleted a comment"],
   "reaction.remove": ["recording", "Removed a reaction"],
